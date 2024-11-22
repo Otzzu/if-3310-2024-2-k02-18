@@ -1,12 +1,20 @@
 {
-  "name": "wbd-backend",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "backend",
   "type": "module",
   "scripts": {
-    "start": "node index.js"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc"
   },
-  "author": "WBD",
-  "license": "ISC",
-  "description": ""
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@hono/swagger-ui": "^0.4.1",
+    "@hono/zod-openapi": "^0.18.0",
+    "hono": "^4.6.11",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "tsx": "^4.7.1",
+    "typescript": "^5.6.3"
+  }
 }

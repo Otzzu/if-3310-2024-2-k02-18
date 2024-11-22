@@ -48,4 +48,4 @@ networks:
 
 
 volumes:
-  wbd-volume:
+  wbd-volume: 
