@@ -23,7 +23,7 @@ services:
     networks:
       - wbd-network
   db:
-    image: postgres:latest-alpine
+    image: postgres:alpine
     restart: always
     ports:
       - "5433:5432" 
@@ -33,15 +33,16 @@ services:
       POSTGRES_DB: mydb
     volumes:
       - wbd-volume:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
-      - app-network
+      - wbd-network
   redis:
-    image: redis:latest-alpine
+    image: redis:alpine
     restart: always
     ports:
       - "6379:6379" 
     networks:
-      - app-network
+      - wbd-network
 
 networks:
   wbd-network:

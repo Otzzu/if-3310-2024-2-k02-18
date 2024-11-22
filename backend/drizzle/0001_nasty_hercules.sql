@@ -1,0 +1,4 @@
+ALTER TABLE "users" ALTER COLUMN "id" SET MAXVALUE 9223372036854776000;--> statement-breakpoint
+ALTER TABLE "feed" ALTER COLUMN "id" SET MAXVALUE 9223372036854776000;--> statement-breakpoint
+ALTER TABLE "chat" ALTER COLUMN "id" SET MAXVALUE 9223372036854776000;--> statement-breakpoint
+ALTER TABLE "users" ADD COLUMN "profile_img" text;

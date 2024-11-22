@@ -4,6 +4,7 @@ CREATE TABLE "users" (
   username varchar(255) NOT NULL UNIQUE,
   email varchar(255) NOT NULL UNIQUE,
   password_hash varchar(255) NOT NULL,
+  profile_img text,
   created_at timestamptz NOT NULL DEFAULT NOW(),
   updated_at timestamptz NOT NULL,
   PRIMARY KEY (id)
