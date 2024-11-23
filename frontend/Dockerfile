@@ -30,7 +30,7 @@ FROM nginx:stable-alpine as production
 
 COPY --from=build /usr/src/app/nginx /etc/nginx/conf.d
 
-COPY --from=build /usr/src/app/dist /usr/share/nginx/html
+COPY --from=build /usr/src/app/dist/client /usr/share/nginx/html
 
 EXPOSE 80
 
