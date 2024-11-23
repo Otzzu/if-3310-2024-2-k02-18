@@ -1,27 +1,40 @@
-import { serve } from '@hono/node-server'
-import { swaggerUI } from '@hono/swagger-ui'
-import { OpenAPIHono } from '@hono/zod-openapi'
+import { serve } from "@hono/node-server";
+import { swaggerUI } from "@hono/swagger-ui";
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { apiRouter } from "./route/api.route.js";
 
-const app = new OpenAPIHono()
+const app = new OpenAPIHono();
 
 app.doc("/doc", {
   openapi: "3.1.0",
   info: {
-      version: "1.0.0",
-      title: "Tubes 2 WBD API",
+    version: "1.0.0",
+    title: "Tubes 2 WBD API",
   },
+  tags: [
+    { name: "auth", description: "Auth API" },
+    { name: "profile", description: "Profile API" },
+  ],
 });
 
-app.get('/swagger', swaggerUI({ url: '/doc' }))
+app.openAPIRegistry.registerComponent("securitySchemes", "Bearer", {
+  type: "http",
+  scheme: "bearer",
+  bearerFormat: "JWT",
+});
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+app.get("/swagger", swaggerUI({ url: "/doc" }));
 
-const port = 3000
-console.log(`Server is running on http://localhost:${port}`)
+app.route("/api", apiRouter());
+
+app.get("/", (c) => {
+  return c.text("Hello Hono!");
+});
+
+const port = 3000;
+console.log(`Server is running on http://localhost:${port}`);
 
 serve({
   fetch: app.fetch,
-  port
-})
+  port,
+});

@@ -26,7 +26,6 @@ export const users = pgTable(
     username: varchar({ length: 255 }).notNull(),
     email: varchar({ length: 255 }).notNull(),
     passwordHash: varchar("password_hash", { length: 255 }).notNull(),
-    profileImg: text("profile_img"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "string" })
       .defaultNow()
       .notNull(),
@@ -39,6 +38,24 @@ export const users = pgTable(
     return [
       unique("users_username_key").on(table.username),
       unique("users_email_key").on(table.email),
+    ];
+  }
+);
+
+export const usersData = pgTable(
+  "users_data",
+  {
+    userId: bigint("user_id", { mode: "number" }).primaryKey().notNull(),
+    name: varchar({ length: 255 }).notNull(),
+    profileImg: text("profile_img"),
+  },
+  (table) => {
+    return [
+      foreignKey({
+        columns: [table.userId],
+        foreignColumns: [users.id],
+        name: "users_data_user_id_fkey",
+      }).onDelete("cascade"),
     ];
   }
 );
@@ -190,14 +207,19 @@ export const connection = pgTable(
   }
 );
 
-export const feedRelations = relations(feed, ({ one }) => ({
-  user: one(users, {
-    fields: [feed.userId],
-    references: [users.id],
-  }),
-}));
+export const pushSubscriptionsRelations = relations(
+  pushSubscriptions,
+  ({ one }) => ({
+    user: one(users, {
+      fields: [pushSubscriptions.userId],
+      references: [users.id],
+    }),
+  })
+);
 
 export const usersRelations = relations(users, ({ many }) => ({
+  pushSubscriptions: many(pushSubscriptions),
+  usersData: many(usersData),
   feeds: many(feed),
   chats_fromId: many(chat, {
     relationName: "chat_fromId_users_id",
@@ -205,7 +227,6 @@ export const usersRelations = relations(users, ({ many }) => ({
   chats_toId: many(chat, {
     relationName: "chat_toId_users_id",
   }),
-  pushSubscriptions: many(pushSubscriptions),
   connectionRequests_fromId: many(connectionRequest, {
     relationName: "connectionRequest_fromId_users_id",
   }),
@@ -217,6 +238,20 @@ export const usersRelations = relations(users, ({ many }) => ({
   }),
   connections_toId: many(connection, {
     relationName: "connection_toId_users_id",
+  }),
+}));
+
+export const usersDataRelations = relations(usersData, ({ one }) => ({
+  user: one(users, {
+    fields: [usersData.userId],
+    references: [users.id],
+  }),
+}));
+
+export const feedRelations = relations(feed, ({ one }) => ({
+  user: one(users, {
+    fields: [feed.userId],
+    references: [users.id],
   }),
 }));
 
@@ -232,16 +267,6 @@ export const chatRelations = relations(chat, ({ one }) => ({
     relationName: "chat_toId_users_id",
   }),
 }));
-
-export const pushSubscriptionsRelations = relations(
-  pushSubscriptions,
-  ({ one }) => ({
-    user: one(users, {
-      fields: [pushSubscriptions.userId],
-      references: [users.id],
-    }),
-  })
-);
 
 export const connectionRequestRelations = relations(
   connectionRequest,

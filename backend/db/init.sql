@@ -4,10 +4,18 @@ CREATE TABLE "users" (
   username varchar(255) NOT NULL UNIQUE,
   email varchar(255) NOT NULL UNIQUE,
   password_hash varchar(255) NOT NULL,
-  profile_img text,
   created_at timestamptz NOT NULL DEFAULT NOW(),
   updated_at timestamptz NOT NULL,
   PRIMARY KEY (id)
+);
+
+-- Table structure for table "user_data"
+-- ini tambahan untuk menampung informasi seperti name dan profile image
+CREATE TABLE "users_data" (
+  user_id bigint PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  profile_img TEXT,
+  FOREIGN KEY (user_id) REFERENCES "users"(id) ON DELETE CASCADE
 );
 
 -- Table structure for table "feed"

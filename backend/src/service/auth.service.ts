@@ -1,0 +1,96 @@
+import { UsersRepository } from "../repository/users.repository.js";
+import * as bycrypt from "bcrypt";
+import { error } from "console";
+import { sign } from "hono/jwt";
+
+export class AuthService {
+  public constructor(private userRepo: UsersRepository) {}
+
+  public validateEmail(email: string) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return emailPattern.test(email);
+  }
+  public async login(identifier: string, password: string) {
+    let user;
+    if (this.validateEmail(identifier)) {
+      user = await this.userRepo.findByEmail(identifier);
+    } else {
+      user = await this.userRepo.findByUsername(identifier);
+    }
+
+    if (!user || !(await bycrypt.compare(password, user.passwordHash))) {
+      return undefined;
+    }
+
+    const currentTime = Math.floor(Date.now() / 1000);
+    const payload = {
+      userId: user.id,
+      email: user.email,
+      iat: currentTime,
+      exp: currentTime + 3600,
+    };
+
+    const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
+
+    return jwtToken;
+  }
+
+  public async register(
+    email: string,
+    name: string,
+    username: string,
+    password: string
+  ) {
+    if (!this.validateEmail(email)) {
+      return {
+        success: false,
+        error: {
+          email: "Email is not valid",
+        },
+      };
+    }
+
+    let userExist = await this.userRepo.findByUsername(username);
+
+    if (userExist) {
+      return {
+        success: false,
+        error: {
+          username: "Username has been used",
+        },
+      };
+    }
+
+    userExist = await this.userRepo.findByEmail(email);
+
+    if (userExist) {
+      return {
+        success: false,
+        error: {
+          email: "Email has been used",
+        },
+      };
+    }
+
+    const passwordHash = await bycrypt.hash(password, 10);
+
+    const isCreated = await this.userRepo.create({
+      email,
+      name,
+      username,
+      passwordHash,
+      updatedAt: new Date().toISOString(),
+    });
+
+    if (isCreated) {
+      return {
+        success: true,
+      };
+    } else {
+      return {
+        success: false,
+      };
+    }
+  }
+}
