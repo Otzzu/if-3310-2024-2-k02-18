@@ -18,31 +18,33 @@ export class UsersRepository {
     });
   }
 
- 
-
   public async create(newUser: UserInsertSchema) {
     try {
-      await this.db.transaction(async (tx) => {
+      return await this.db.transaction(async (tx) => {
         const newUserData = await tx
           .insert(users)
           .values({
             email: newUser.email,
             username: newUser.username,
             passwordHash: newUser.passwordHash,
-            updatedAt: newUser.updatedAt,
+            updatedAt: (new Date()).toISOString(),
           })
           .returning()
           .then((d) => d[0]);
 
-        await tx.insert(usersData).values({
-          name: newUser.name,
-          userId: newUserData.id,
-        });
-      });
+        const newUserDataData = await tx
+          .insert(usersData)
+          .values({
+            name: newUser.name,
+            userId: newUserData.id,
+          })
+          .returning()
+          .then((d) => d[0]);
 
-      return true;
+        return { ...newUserDataData, ...newUserData };
+      });
     } catch (err) {
-      return false;
+      return undefined;
     }
   }
 }

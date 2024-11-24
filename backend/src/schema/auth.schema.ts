@@ -27,12 +27,4 @@ export const RegisterReqSchema = z.object({
   password: z.string().min(8).max(10),
 });
 
-export const ErrResSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  error: z
-    .object({
-      fieldsError: z.record(z.string()).optional(),
-    })
-    .optional(),
-});
+

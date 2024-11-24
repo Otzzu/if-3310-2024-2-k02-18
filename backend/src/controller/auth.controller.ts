@@ -122,7 +122,7 @@ export function registerController(route: OpenAPIHono) {
             success: false,
             message: "Error create user!!",
           },
-          400
+          500
         );
       }
     }

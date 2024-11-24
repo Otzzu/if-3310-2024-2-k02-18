@@ -1,0 +1,239 @@
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import {
+  createFeedRoute,
+  deleteFeedRoute,
+  getFeedRoute,
+  updateFeedRoute,
+} from "../route/feed.route.js";
+import { feedService } from "../lib/container.js";
+
+export function createFeedController(route: OpenAPIHono) {
+  route.openapi(createFeedRoute, async (c) => {
+    const { content } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
+
+    if (!content) {
+      return c.json(
+        {
+          success: false,
+          message: "Input data not valid!!",
+          error: {
+            fieldsError: {
+              content: "Content is required.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    if (content.length > 280) {
+      return c.json(
+        {
+          success: false,
+          message: "Input data not valid!!",
+          error: {
+            fieldsError: {
+              content: "Content must be less than 280.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const newFeed = await feedService.create(content, payload.userId);
+
+    if (!newFeed) {
+      return c.json(
+        {
+          success: false,
+          message: "Error create feed!!",
+        },
+        500
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Create feed successfull",
+        body: {
+          data: newFeed,
+        },
+      },
+      200
+    );
+  });
+}
+
+export function updateFeedController(route: OpenAPIHono) {
+  route.openapi(updateFeedRoute, async (c) => {
+    const { post_id } = c.req.valid("param");
+
+    if (!post_id) {
+      return c.json(
+        {
+          success: false,
+          message: "Post id not given in url!!",
+          error: {
+            fieldsError: {
+              post_id: "post_id is required.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const { content } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
+
+    if (!content) {
+      return c.json(
+        {
+          success: false,
+          message: "Input data not valid!!",
+          error: {
+            fieldsError: {
+              content: "Content is required.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    if (content.length > 280) {
+      return c.json(
+        {
+          success: false,
+          message: "Input data not valid!!",
+          error: {
+            fieldsError: {
+              content: "Content must be less than 280.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const newFeed = await feedService.update(content, payload.userId, post_id);
+    if (newFeed.type !== 0) {
+      if (newFeed.type === 1) {
+        return c.json(
+          {
+            success: false,
+            message: newFeed.error!,
+          },
+          404
+        );
+      } else if (newFeed.type === 2) {
+        return c.json(
+          {
+            success: false,
+            message: newFeed.error!,
+          },
+          401
+        );
+      } else {
+        return c.json(
+          {
+            success: false,
+            message: newFeed.error!,
+          },
+          500
+        );
+      }
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Update feed successfull",
+        body: {
+          data: newFeed.data!,
+        },
+      },
+      200
+    );
+  });
+}
+
+export function deleteFeedController(route: OpenAPIHono) {
+  route.openapi(deleteFeedRoute, async (c) => {
+    const { post_id } = c.req.valid("param");
+
+    if (!post_id) {
+      return c.json(
+        {
+          success: false,
+          message: "Post id not given in url!!",
+          error: {
+            fieldsError: {
+              post_id: "post_id is required.",
+            },
+          },
+        },
+        400
+      );
+    }
+    const payload = c.get("jwtPayload");
+
+    const deletedFeed = await feedService.delete(post_id, payload.userId);
+    if (deletedFeed.type !== 0) {
+      if (deletedFeed.type === 1) {
+        return c.json(
+          {
+            success: false,
+            message: deletedFeed.error!,
+          },
+          404
+        );
+      } else if (deletedFeed.type === 2) {
+        return c.json(
+          {
+            success: false,
+            message: deletedFeed.error!,
+          },
+          401
+        );
+      } else {
+        return c.json(
+          {
+            success: false,
+            message: deletedFeed.error!,
+          },
+          500
+        );
+      }
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Delete feed successfull",
+        body: {
+          data: deletedFeed.data!,
+        },
+      },
+      200
+    );
+  });
+}
+
+export function getFeedController(route: OpenAPIHono) {
+  route.openapi(getFeedRoute, (c) => {
+    return c.json(
+      {
+        success: true,
+        message: "Delete feed successfull",
+        body: {
+          data: [],
+        },
+      },
+      200
+    );
+  });
+}

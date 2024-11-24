@@ -4,8 +4,8 @@ import {
   LoginReqSchema,
   LoginResSchema,
   RegisterReqSchema,
-  ErrResSchema,
 } from "../schema/auth.schema.js";
+import { ErrResSchema } from "../schema/default.schema.js";
 import {
   loginController,
   registerController,
@@ -132,6 +132,18 @@ export const registerRoute = createRoute({
                 email: "Email has been used",
               },
             },
+          },
+        },
+      },
+    },
+    500: {
+      description: "Error create user",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Register failed!!",
           },
         },
       },

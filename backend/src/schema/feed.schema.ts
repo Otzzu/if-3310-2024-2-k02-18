@@ -1,0 +1,68 @@
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { z } from "zod";
+import { feed } from "../db/schema.js";
+
+export const SelectFeedSSchemaZod = createSelectSchema(feed);
+
+export const FeedResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.object({
+    data: SelectFeedSSchemaZod,
+  }),
+});
+
+export const FeedReqSchema = z.object({
+  content: z.string().min(1, "Content is required").max(230),
+});
+
+export const InsertFeedSchemaZod = createInsertSchema(feed);
+export type InsertFeedSchema = Omit<
+  z.infer<typeof InsertFeedSchemaZod>,
+  "id" | "createdAt" | "updatedAt"
+>;
+
+export type UpdateFeedSchema = Omit<
+  z.infer<typeof InsertFeedSchemaZod>,
+  "id" | "createdAt" | "updatedAt" | "userId"
+>;
+
+export const UpdateFeedParamsSchema = z.object({
+  post_id: z.number().openapi({
+    param: {
+      name: "post_id",
+      in: "path",
+    },
+    example: 1212121,
+  }),
+});
+
+export const GetFeedParamsSchema = z.object({
+  
+  limit: z.number().openapi({
+    param: {
+      name: "limit",
+      in: "query",
+    },
+    example: 10,
+  }),
+  cursor: z
+    .number()
+    .optional()
+    .openapi({
+      param: {
+        name: "cursor",
+        in: "query",
+        required: false,
+      },
+      example: 10,
+    }),
+});
+
+export const GetFeedResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.object({
+    data: z.array(SelectFeedSSchemaZod),
+  }),
+});

@@ -48,6 +48,7 @@ export const usersData = pgTable(
     userId: bigint("user_id", { mode: "number" }).primaryKey().notNull(),
     name: varchar({ length: 255 }).notNull(),
     profileImg: text("profile_img"),
+    description: text(),
   },
   (table) => {
     return [

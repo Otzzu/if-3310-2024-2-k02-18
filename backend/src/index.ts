@@ -14,6 +14,7 @@ app.doc("/doc", {
   tags: [
     { name: "auth", description: "Auth API" },
     { name: "profile", description: "Profile API" },
+    { name: "feed", description: "Feed API" },
   ],
 });
 

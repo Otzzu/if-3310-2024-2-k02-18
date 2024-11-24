@@ -15,6 +15,8 @@ CREATE TABLE "users_data" (
   user_id bigint PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
   profile_img TEXT,
+  description TEXT,
+  
   FOREIGN KEY (user_id) REFERENCES "users"(id) ON DELETE CASCADE
 );
 

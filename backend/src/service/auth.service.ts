@@ -1,6 +1,5 @@
 import { UsersRepository } from "../repository/users.repository.js";
 import * as bycrypt from "bcrypt";
-import { error } from "console";
 import { sign } from "hono/jwt";
 
 export class AuthService {
@@ -29,6 +28,7 @@ export class AuthService {
       email: user.email,
       iat: currentTime,
       exp: currentTime + 3600,
+      nbf: currentTime,
     };
 
     const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
@@ -80,7 +80,6 @@ export class AuthService {
       name,
       username,
       passwordHash,
-      updatedAt: new Date().toISOString(),
     });
 
     if (isCreated) {

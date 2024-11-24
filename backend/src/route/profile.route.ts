@@ -1,11 +1,11 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
 import { ParamsProfileSchema } from "../schema/profile.schema.js";
-import { ErrResSchema } from "../schema/auth.schema.js";
+import { ErrResSchema } from "../schema/default.schema.js";
 import { getProfileController } from "../controller/profile.controller.js";
 
 export const profileRoute = createRoute({
   method: "get",
-  path: "/profile/{user_id}",
+  path: "/{user_id}",
   tags: ["profile"],
   request: {
     params: ParamsProfileSchema,
