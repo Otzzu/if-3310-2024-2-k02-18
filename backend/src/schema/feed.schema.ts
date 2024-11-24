@@ -28,25 +28,31 @@ export type UpdateFeedSchema = Omit<
 >;
 
 export const UpdateFeedParamsSchema = z.object({
-  post_id: z.number().openapi({
-    param: {
-      name: "post_id",
-      in: "path",
-    },
-    example: 1212121,
-  }),
+  post_id: z
+    .string()
+    .min(1)
+    .openapi({
+      param: {
+        name: "post_id",
+        in: "path",
+      },
+      example: "1212121",
+    }),
 });
 
 export const GetFeedParamsSchema = z.object({
-  limit: z.number().openapi({
-    param: {
-      name: "limit",
-      in: "query",
-    },
-    example: 10,
-  }),
+  limit: z
+    .string()
+    .min(1)
+    .openapi({
+      param: {
+        name: "limit",
+        in: "query",
+      },
+      example: "10",
+    }),
   cursor: z
-    .number()
+    .string()
     .optional()
     .openapi({
       param: {
@@ -54,7 +60,7 @@ export const GetFeedParamsSchema = z.object({
         in: "query",
         required: false,
       },
-      example: 10,
+      example: "10",
     }),
 });
 

@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
+  GetProfileResSchema,
   ParamsProfileSchema,
   UpdateProfileReqSchema,
   UpdateProfileResSchema,
@@ -9,6 +10,8 @@ import {
   getProfileController,
   updateProfileController,
 } from "../controller/profile.controller.js";
+import { getProfileMiddleware } from "../middleware/profile.middleware.js";
+import type { Variables } from "../index.js";
 
 export const profileRoute = createRoute({
   method: "get",
@@ -17,54 +20,108 @@ export const profileRoute = createRoute({
   request: {
     params: ParamsProfileSchema,
   },
-  security: [
-    {
-      Bearer: [],
-    },
-  ],
+  // security: [
+  //   {
+  //     Bearer: [],
+  //   },
+  // ],
   responses: {
     200: {
       description: "Login successful",
       content: {
         "application/json": {
-          schema: {},
-          example: {
-            success: true,
-            message: "Login successful",
-            body: {
-              token:
-                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqb2huX2RvZSIsImVtYWlsIjoiam9obi5kb2VAZXhhbXBsZS5jb20iLCJpYXQiOjE2NzQ0MDMwNjAsImV4cCI6MTY3NDQwNjY2MH0.7XPrR-JXa8OVhFbHI5P_AplrNQax9qrqDnWf8v9M_sI",
+          schema: GetProfileResSchema,
+          examples: {
+            "4": {
+              success: true,
+              message: "Login successful",
+              body: {
+                username: "johndoe",
+                name: "John Doe",
+                work_history:
+                  "Software Engineer at Company A; Senior Developer at Company B",
+                skills: "JavaScript, React, Node.js",
+                connection_count: 150,
+                profile_photo: "/images/profiles/johndoe.jpg",
+                relevant_posts: [
+                  {
+                    content: "This is my first post!",
+                    id: 1,
+                    createdAt: "2023-11-23T14:35:42.123Z",
+                    updatedAt: "2023-11-23T14:40:00.000Z",
+                    userId: 1,
+                  },
+                  {
+                    content: "Loving my journey as a developer.",
+                    id: 2,
+                    createdAt: "2023-11-23T15:00:00.000Z",
+                    updatedAt: "2023-11-23T15:10:00.000Z",
+                    userId: 1,
+                  },
+                ],
+              },
+            },
+            "3": {
+              success: true,
+              message: "Login successful",
+              body: {
+                name: "John Doe",
+                work_history:
+                  "Software Engineer at Company A; Senior Developer at Company B",
+                connection_count: 150,
+                profile_photo: "/images/profiles/johndoe.jpg",
+              },
+            },
+            "2": {
+              success: true,
+              message: "Login successful",
+              body: {
+                name: "John Doe",
+                connection_count: 150,
+                profile_photo: "/images/profiles/johndoe.jpg",
+              },
             },
           },
         },
       },
     },
     400: {
-      description: "Invalid credentials",
+      description: "Invalid input data",
       content: {
         "application/json": {
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "Invalid credentials.",
+            message: "Post id not given in url!!",
+            error: {
+              fieldsError: {
+                user_id: "user_id is required.",
+              },
+            },
           },
         },
       },
     },
     401: {
-      description: "Identifer or password empty",
+      description: "Unauthorized invalid jwt",
       content: {
         "application/json": {
-          schema: {},
+          schema: ErrResSchema,
           example: {
             success: false,
-            message: "Login failed!!",
-            error: {
-              fieldsError: {
-                identifier: "Identifier is required",
-                password: "Password is required",
-              },
-            },
+            message: "Unautorized!!",
+          },
+        },
+      },
+    },
+    500: {
+      description: "Failed get profile data",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Error get profile data",
           },
         },
       },
@@ -113,16 +170,16 @@ export const updateProfileRoute = createRoute({
       },
     },
     400: {
-      description: "Input url not valid",
+      description: "Input data not valid",
       content: {
         "application/json": {
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "user_id not add in url!!",
-            error: {
+            message: "Input data invalid",
+            errot: {
               fieldsError: {
-                user_id: "User id is required",
+                profile_photo: "File type is not allowed (jpg, png, jpeg)",
               },
             },
           },
@@ -143,25 +200,25 @@ export const updateProfileRoute = createRoute({
       },
     },
     404: {
-      description: "No feed found with the id given",
+      description: "No user found with the id given",
       content: {
         "application/json": {
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "Feed not found!!",
+            message: "User not found!!",
           },
         },
       },
     },
     500: {
-      description: "Failed update feed",
+      description: "Failed update profile",
       content: {
         "application/json": {
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "Error updated feed!!",
+            message: "Error updated profile!!",
           },
         },
       },
@@ -169,10 +226,19 @@ export const updateProfileRoute = createRoute({
   },
 });
 
-export function profileRouter() {
-  const profileRoute = new OpenAPIHono();
+export function getProfileRouter() {
+  const profileRoute = new OpenAPIHono<{ Variables: Variables }>();
+
+  profileRoute.use("/*", getProfileMiddleware);
 
   getProfileController(profileRoute);
+
+  return profileRoute;
+}
+
+export function updateProfileRouter() {
+  const profileRoute = new OpenAPIHono();
+
   updateProfileController(profileRoute);
 
   return profileRoute;

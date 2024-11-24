@@ -119,7 +119,11 @@ export function updateFeedController(route: OpenAPIHono) {
       );
     }
 
-    const newFeed = await feedService.update(content, payload.userId, post_id);
+    const newFeed = await feedService.update(
+      content,
+      payload.userId,
+      Number.parseInt(post_id)
+    );
     if (newFeed.type !== 0) {
       if (newFeed.type === 1) {
         return c.json(
@@ -181,7 +185,10 @@ export function deleteFeedController(route: OpenAPIHono) {
     }
     const payload = c.get("jwtPayload");
 
-    const deletedFeed = await feedService.delete(post_id, payload.userId);
+    const deletedFeed = await feedService.delete(
+      Number.parseInt(post_id),
+      payload.userId
+    );
     if (deletedFeed.type !== 0) {
       if (deletedFeed.type === 1) {
         return c.json(
@@ -247,8 +254,8 @@ export function getFeedController(route: OpenAPIHono) {
 
     const feeds = await feedService.getByUserIdAndConnection(
       payload.userId,
-      limit,
-      cursor ? cursor : null
+      Number.parseInt(limit),
+      cursor ? Number.parseInt(cursor) : null
     );
 
     if (feeds === undefined) {

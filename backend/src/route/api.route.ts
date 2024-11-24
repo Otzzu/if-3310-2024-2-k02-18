@@ -1,41 +1,31 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { authRouter } from "./auth.route.js";
-import { profileRouter } from "./profile.route.js";
 import { jwt } from "hono/jwt";
 import { feedRouter } from "./feed.route.js";
+import { getProfileRouter, updateProfileRouter } from "./profile.route.js";
+import { changeResJWTAuth } from "../middleware/default.middleware.js";
+import type { Variables } from "../index.js";
 
 export function apiRouter() {
-  const apiRoute = new OpenAPIHono();
+  const apiRoute = new OpenAPIHono<{ Variables: Variables }>();
 
-  const unprotectedRoute = new OpenAPIHono();
+  const unprotectedRoute = new OpenAPIHono<{ Variables: Variables }>();
 
-  const protectedRoute = new OpenAPIHono();
+  const protectedRoute = new OpenAPIHono<{ Variables: Variables }>();
 
   protectedRoute.use(
     "/*",
-    async (c, next) => {
-      await next();
-      if (c.error) {
-        if (c.res.status === 401) {
-          c.res = undefined;
-          c.res = new Response(
-            JSON.stringify({
-              success: false,
-              message: "Unauthorized",
-            })
-          );
-        }
-      }
-    },
+    changeResJWTAuth,
     jwt({
       secret: process.env.JWT_SECRET,
     })
   );
 
   unprotectedRoute.route("/", authRouter());
-  unprotectedRoute.route("/profile", profileRouter());
+  unprotectedRoute.route("/profile", getProfileRouter());
 
   protectedRoute.route("/feed", feedRouter());
+  protectedRoute.route("/profile", updateProfileRouter());
 
   apiRoute.route("/", unprotectedRoute);
   apiRoute.route("/", protectedRoute);

@@ -2,8 +2,13 @@ import { serve } from "@hono/node-server";
 import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { apiRouter } from "./route/api.route.js";
+import "dotenv/config";
 
-const app = new OpenAPIHono();
+export type Variables = {
+  levelAccess: number
+}
+
+const app = new OpenAPIHono<{ Variables: Variables }>();
 
 app.doc("/doc", {
   openapi: "3.1.0",

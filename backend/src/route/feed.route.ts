@@ -17,6 +17,11 @@ export const createFeedRoute = createRoute({
   method: "post",
   path: "/",
   tags: ["feed"],
+  security: [
+    {
+      Bearer: [],
+    },
+  ],
   request: {
     body: {
       content: {
@@ -99,6 +104,11 @@ export const updateFeedRoute = createRoute({
   method: "put",
   path: "/{post_id}",
   tags: ["feed"],
+  security: [
+    {
+      Bearer: [],
+    },
+  ],
   request: {
     body: {
       content: {
@@ -195,6 +205,11 @@ export const deleteFeedRoute = createRoute({
   method: "delete",
   path: "/{post_id}",
   tags: ["feed"],
+  security: [
+    {
+      Bearer: [],
+    },
+  ],
   request: {
     params: UpdateFeedParamsSchema,
   },
@@ -281,6 +296,11 @@ export const getFeedRoute = createRoute({
   method: "get",
   path: "/{post_id}",
   tags: ["feed"],
+  security: [
+    {
+      Bearer: [],
+    },
+  ],
   request: {
     params: GetFeedParamsSchema,
   },

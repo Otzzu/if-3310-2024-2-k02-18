@@ -1,23 +1,30 @@
 import { createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
-import { users } from "../db/schema.js";
+import { feed, users } from "../db/schema.js";
 
 export const ParamsProfileSchema = z.object({
-  user_id: z.number().openapi({
-    param: {
-      name: "user_id",
-      in: "path",
-    },
-    example: 1,
-  }),
+  user_id: z
+    .string()
+    .min(1)
+    .openapi({
+      param: {
+        name: "user_id",
+        in: "path",
+      },
+      example: "1",
+    }),
 });
 
 export const UpdateProfileReqSchema = z.object({
-  name: z.string().optional(),
-  profile_photo: z.string().openapi({ format: "binary" }).optional(),
-  work_history: z.string().optional(),
-  skills: z.string().optional(),
-  description: z.string().optional(),
+  username: z.string(),
+  name: z.string(),
+  profile_photo: z
+    .union([z.instanceof(File), z.string()])
+    .openapi({ format: "binary", type: "string" }),
+  work_history: z.string(),
+  skills: z.string(),
+  // description: z.string(),
+  // email: z.string(),
 });
 
 const SelectUsersSchemaZod = createSelectSchema(users).omit({
@@ -28,7 +35,23 @@ type SelectUsersSchemaZod = z.infer<typeof SelectUsersSchemaZod>;
 export const UpdateProfileResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
+  body: SelectUsersSchemaZod,
+});
+
+export const GetProfileResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
   body: z.object({
-    data: SelectUsersSchemaZod,
+    // id: z.number(),
+    username: z.string().optional(),
+    // email: z.string().optional(),
+    name: z.string().nullable().optional(),
+    work_history: z.string().nullable().optional(),
+    skills: z.string().nullable().optional(),
+    profile_photo: z.string().optional(),
+    connection_count: z.number(),
+    relevant_posts: z.array(createSelectSchema(feed)),
+    // createdAt: z.string(),
+    // updatedAt: z.string(),}),
   }),
 });

@@ -12,3 +12,8 @@ export type UserInsertSchema = Omit<
   | "skills"
   | "workHistory"
 >;
+
+export type UserUpdateSchema = Omit<
+  z.infer<typeof UserZodSchema>,
+  "id" | "createdAt" | "updatedAt" | "email" | "passwordHash"
+>;
