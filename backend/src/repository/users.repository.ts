@@ -1,6 +1,6 @@
-import { eq, or } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { Database } from "../db/index.js";
-import { users, usersData } from "../db/schema.js";
+import { users } from "../db/schema.js";
 import type { UserInsertSchema } from "../schema/user.schema.js";
 
 export class UsersRepository {
@@ -20,29 +20,18 @@ export class UsersRepository {
 
   public async create(newUser: UserInsertSchema) {
     try {
-      return await this.db.transaction(async (tx) => {
-        const newUserData = await tx
-          .insert(users)
-          .values({
-            email: newUser.email,
-            username: newUser.username,
-            passwordHash: newUser.passwordHash,
-            updatedAt: (new Date()).toISOString(),
-          })
-          .returning()
-          .then((d) => d[0]);
-
-        const newUserDataData = await tx
-          .insert(usersData)
-          .values({
-            name: newUser.name,
-            userId: newUserData.id,
-          })
-          .returning()
-          .then((d) => d[0]);
-
-        return { ...newUserDataData, ...newUserData };
-      });
+      return await this.db
+        .insert(users)
+        .values({
+          email: newUser.email,
+          username: newUser.username,
+          passwordHash: newUser.passwordHash,
+          updatedAt: new Date().toISOString(),
+          profilePhotoPath: "",
+          fullName: newUser.fullName
+        })
+        .returning()
+        .then((d) => d[0]);
     } catch (err) {
       return undefined;
     }

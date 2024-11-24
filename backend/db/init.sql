@@ -13,16 +13,6 @@ CREATE TABLE "users" (
   PRIMARY KEY (id)
 );
 
--- Table structure for table "user_data"
--- ini tambahan untuk menampung informasi seperti name dan profile image
-CREATE TABLE "users_data" (
-  user_id bigint PRIMARY KEY,
-  name VARCHAR(255) NOT NULL,
-  profile_img TEXT,
-  description TEXT,
-  
-  FOREIGN KEY (user_id) REFERENCES "users"(id) ON DELETE CASCADE
-);
 
 -- Table structure for table "feed"
 CREATE TABLE "feed" (

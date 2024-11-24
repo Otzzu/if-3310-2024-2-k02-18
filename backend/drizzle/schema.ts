@@ -1,23 +1,7 @@
-import { pgTable, foreignKey, text, bigint, json, timestamp, unique, varchar, primaryKey } from "drizzle-orm/pg-core"
+import { pgTable, unique, bigint, varchar, text, timestamp, foreignKey, json, primaryKey } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
-
-export const pushSubscriptions = pgTable("push_subscriptions", {
-	endpoint: text().primaryKey().notNull(),
-	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
-	userId: bigint("user_id", { mode: "number" }),
-	keys: json().notNull(),
-	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
-}, (table) => {
-	return {
-		pushSubscriptionsUserIdFk: foreignKey({
-			columns: [table.userId],
-			foreignColumns: [users.id],
-			name: "push_subscriptions_user_id_fk"
-		}).onDelete("set null"),
-	}
-});
 
 export const users = pgTable("users", {
 	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
@@ -25,28 +9,16 @@ export const users = pgTable("users", {
 	username: varchar({ length: 255 }).notNull(),
 	email: varchar({ length: 255 }).notNull(),
 	passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+	fullName: varchar("full_name", { length: 255 }),
+	workHistory: text("work_history"),
+	skills: text(),
+	profilePhotoPath: varchar("profile_photo_path", { length: 255 }).notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }).notNull(),
 }, (table) => {
 	return {
 		usersUsernameKey: unique("users_username_key").on(table.username),
 		usersEmailKey: unique("users_email_key").on(table.email),
-	}
-});
-
-export const usersData = pgTable("users_data", {
-	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
-	userId: bigint("user_id", { mode: "number" }).primaryKey().notNull(),
-	name: varchar({ length: 255 }).notNull(),
-	profileImg: text("profile_img"),
-	description: text(),
-}, (table) => {
-	return {
-		usersDataUserIdFkey: foreignKey({
-			columns: [table.userId],
-			foreignColumns: [users.id],
-			name: "users_data_user_id_fkey"
-		}).onDelete("cascade"),
 	}
 });
 
@@ -89,6 +61,22 @@ export const chat = pgTable("chat", {
 			foreignColumns: [users.id],
 			name: "chat_to_id_fk_user_id"
 		}).onDelete("cascade"),
+	}
+});
+
+export const pushSubscriptions = pgTable("push_subscriptions", {
+	endpoint: text().primaryKey().notNull(),
+	// You can use { mode: "bigint" } if numbers are exceeding js number limitations
+	userId: bigint("user_id", { mode: "number" }),
+	keys: json().notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => {
+	return {
+		pushSubscriptionsUserIdFk: foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "push_subscriptions_user_id_fk"
+		}).onDelete("set null"),
 	}
 });
 

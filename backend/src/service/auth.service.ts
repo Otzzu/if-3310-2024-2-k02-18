@@ -77,7 +77,7 @@ export class AuthService {
 
     const isCreated = await this.userRepo.create({
       email,
-      name,
+      fullName: name,
       username,
       passwordHash,
     });

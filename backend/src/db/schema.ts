@@ -26,6 +26,10 @@ export const users = pgTable(
     username: varchar({ length: 255 }).notNull(),
     email: varchar({ length: 255 }).notNull(),
     passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+    fullName: varchar("full_name", { length: 255 }),
+    workHistory: text("work_history"),
+    skills: text(),
+    profilePhotoPath: varchar("profile_photo_path", { length: 255 }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "string" })
       .defaultNow()
       .notNull(),
@@ -38,25 +42,6 @@ export const users = pgTable(
     return [
       unique("users_username_key").on(table.username),
       unique("users_email_key").on(table.email),
-    ];
-  }
-);
-
-export const usersData = pgTable(
-  "users_data",
-  {
-    userId: bigint("user_id", { mode: "number" }).primaryKey().notNull(),
-    name: varchar({ length: 255 }).notNull(),
-    profileImg: text("profile_img"),
-    description: text(),
-  },
-  (table) => {
-    return [
-      foreignKey({
-        columns: [table.userId],
-        foreignColumns: [users.id],
-        name: "users_data_user_id_fkey",
-      }).onDelete("cascade"),
     ];
   }
 );
@@ -220,7 +205,6 @@ export const pushSubscriptionsRelations = relations(
 
 export const usersRelations = relations(users, ({ many }) => ({
   pushSubscriptions: many(pushSubscriptions),
-  usersData: many(usersData),
   feeds: many(feed),
   chats_fromId: many(chat, {
     relationName: "chat_fromId_users_id",
@@ -239,13 +223,6 @@ export const usersRelations = relations(users, ({ many }) => ({
   }),
   connections_toId: many(connection, {
     relationName: "connection_toId_users_id",
-  }),
-}));
-
-export const usersDataRelations = relations(usersData, ({ one }) => ({
-  user: one(users, {
-    fields: [usersData.userId],
-    references: [users.id],
   }),
 }));
 

@@ -1,16 +1,14 @@
 import { relations } from "drizzle-orm/relations";
-import { users, pushSubscriptions, usersData, feed, chat, connectionRequest, connection } from "./schema";
+import { users, feed, chat, pushSubscriptions, connectionRequest, connection } from "./schema";
 
-export const pushSubscriptionsRelations = relations(pushSubscriptions, ({one}) => ({
+export const feedRelations = relations(feed, ({one}) => ({
 	user: one(users, {
-		fields: [pushSubscriptions.userId],
+		fields: [feed.userId],
 		references: [users.id]
 	}),
 }));
 
 export const usersRelations = relations(users, ({many}) => ({
-	pushSubscriptions: many(pushSubscriptions),
-	usersData: many(usersData),
 	feeds: many(feed),
 	chats_fromId: many(chat, {
 		relationName: "chat_fromId_users_id"
@@ -18,6 +16,7 @@ export const usersRelations = relations(users, ({many}) => ({
 	chats_toId: many(chat, {
 		relationName: "chat_toId_users_id"
 	}),
+	pushSubscriptions: many(pushSubscriptions),
 	connectionRequests_fromId: many(connectionRequest, {
 		relationName: "connectionRequest_fromId_users_id"
 	}),
@@ -32,20 +31,6 @@ export const usersRelations = relations(users, ({many}) => ({
 	}),
 }));
 
-export const usersDataRelations = relations(usersData, ({one}) => ({
-	user: one(users, {
-		fields: [usersData.userId],
-		references: [users.id]
-	}),
-}));
-
-export const feedRelations = relations(feed, ({one}) => ({
-	user: one(users, {
-		fields: [feed.userId],
-		references: [users.id]
-	}),
-}));
-
 export const chatRelations = relations(chat, ({one}) => ({
 	user_fromId: one(users, {
 		fields: [chat.fromId],
@@ -56,6 +41,13 @@ export const chatRelations = relations(chat, ({one}) => ({
 		fields: [chat.toId],
 		references: [users.id],
 		relationName: "chat_toId_users_id"
+	}),
+}));
+
+export const pushSubscriptionsRelations = relations(pushSubscriptions, ({one}) => ({
+	user: one(users, {
+		fields: [pushSubscriptions.userId],
+		references: [users.id]
 	}),
 }));
 
