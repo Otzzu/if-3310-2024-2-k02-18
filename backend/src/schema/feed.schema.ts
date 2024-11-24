@@ -2,13 +2,13 @@ import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
 import { feed } from "../db/schema.js";
 
-export const SelectFeedSSchemaZod = createSelectSchema(feed);
+export const SelectFeedSchemaZod = createSelectSchema(feed);
 
 export const FeedResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
   body: z.object({
-    data: SelectFeedSSchemaZod,
+    data: SelectFeedSchemaZod,
   }),
 });
 
@@ -38,7 +38,6 @@ export const UpdateFeedParamsSchema = z.object({
 });
 
 export const GetFeedParamsSchema = z.object({
-  
   limit: z.number().openapi({
     param: {
       name: "limit",
@@ -63,6 +62,18 @@ export const GetFeedResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
   body: z.object({
-    data: z.array(SelectFeedSSchemaZod),
+    data: z.array(
+      z.object({
+        id: z.number().nullable(),
+        content: z.string().nullable(),
+        createdAt: z.string().nullable(),
+        updatedAt: z.string().nullable(),
+        userId: z.number().nullable(),
+        userFullName: z.string().nullable(),
+        userUsername: z.string().nullable(),
+        userEmail: z.string().nullable(),
+        userProfile: z.string().nullable(),
+      })
+    ),
   }),
 });

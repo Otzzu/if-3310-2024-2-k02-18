@@ -153,7 +153,7 @@ export const updateFeedRoute = createRoute({
     },
     401: {
       description:
-        "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him",
+        "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him/her",
       content: {
         "application/json": {
           schema: ErrResSchema,
@@ -301,6 +301,10 @@ export const getFeedRoute = createRoute({
                   createdAt: "2023-11-23T14:35:42.123Z",
                   updatedAt: "2023-11-23T14:35:42.123Z",
                   userId: 2,
+                  userFullName: "Mesach",
+                  userUsername: "Otzzu",
+                  userEmail: "tes@gmail.com",
+                  userProfile: "",
                 },
                 {
                   id: 2,
@@ -308,6 +312,10 @@ export const getFeedRoute = createRoute({
                   createdAt: "2023-11-23T14:35:42.123Z",
                   updatedAt: "2023-11-23T14:35:42.123Z",
                   userId: 2,
+                  userFullName: "Mesach",
+                  userUsername: "Otzzu",
+                  userEmail: "tes@gmail.com",
+                  userProfile: "",
                 },
               ],
             },

@@ -77,4 +77,12 @@ export class FeedService {
       data: deletedData,
     };
   }
+
+  public async getByUserIdAndConnection(
+    userId: number,
+    limit: number,
+    cursor: number | null
+  ) {
+    return await this.feedRepo.getByUserIdAndConnection(userId, limit, cursor);
+  }
 }

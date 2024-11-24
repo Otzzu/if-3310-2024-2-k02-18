@@ -1,6 +1,15 @@
-import { eq } from "drizzle-orm";
+import {
+  aliasedTable,
+  and,
+  desc,
+  eq,
+  getTableColumns,
+  lt,
+  or,
+  sql,
+} from "drizzle-orm";
 import type { Database } from "../db/index.js";
-import { feed } from "../db/schema.js";
+import { connection, feed, users } from "../db/schema.js";
 import type {
   InsertFeedSchema,
   UpdateFeedSchema,
@@ -53,6 +62,43 @@ export class FeedRepository {
         .where(eq(feed.id, feedId))
         .returning()
         .then((d) => d[0]);
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  public async getByUserIdAndConnection(
+    userId: number,
+    limit: number = 10,
+    cursor: number | null = null
+  ) {
+    try {
+      const c1 = aliasedTable(connection, "c1");
+      const c2 = aliasedTable(connection, "c2");
+      return await this.db
+        .select({
+          ...getTableColumns(feed),
+          userEmail: users.email,
+          userFullName: users.fullName,
+          userProfile: users.profilePhotoPath,
+          userUsername: users.username,
+        })
+        .from(feed)
+        .fullJoin(users, eq(users.id, feed.userId))
+        .leftJoin(c1, and(eq(feed.userId, c1.fromId), eq(c1.toId, userId)))
+        .leftJoin(c2, and(eq(feed.userId, c2.toId), eq(c2.fromId, userId)))
+        .where(
+          and(
+            or(
+              eq(feed.userId, userId),
+              eq(c1.toId, userId),
+              eq(c2.fromId, userId)
+            ),
+            cursor !== null ? lt(feed.id, cursor) : undefined
+          )
+        )
+        .orderBy(desc(feed.createdAt))
+        .limit(limit);
     } catch (err) {
       return undefined;
     }

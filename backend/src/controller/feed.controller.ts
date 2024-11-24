@@ -224,13 +224,49 @@ export function deleteFeedController(route: OpenAPIHono) {
 }
 
 export function getFeedController(route: OpenAPIHono) {
-  route.openapi(getFeedRoute, (c) => {
+  route.openapi(getFeedRoute, async (c) => {
+    const { limit, cursor } = c.req.valid("param");
+    const payload = c.get("jwtPayload");
+
+    if (!limit) {
+      if (!limit) {
+        return c.json(
+          {
+            success: false,
+            message: "Query limit not given in url!!",
+            error: {
+              fieldsError: {
+                limit: "limit is required.",
+              },
+            },
+          },
+          400
+        );
+      }
+    }
+
+    const feeds = await feedService.getByUserIdAndConnection(
+      payload.userId,
+      limit,
+      cursor ? cursor : null
+    );
+
+    if (feeds === undefined) {
+      return c.json(
+        {
+          success: false,
+          message: "Error get feed!!",
+        },
+        500
+      );
+    }
+
     return c.json(
       {
         success: true,
         message: "Delete feed successfull",
         body: {
-          data: [],
+          data: feeds,
         },
       },
       200
