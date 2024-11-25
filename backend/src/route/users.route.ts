@@ -89,11 +89,17 @@ export const getUsersConnectionRoute = createRoute({
                   id: 1,
                   fullName: "John Doe",
                   profilePhotoPath: "/images/profiles/john.jpg",
+                  fromId: 1,
+                  toId: 10,
+                  connCreatedAt: "2023-11-23T15:00:00.000Z"
                 },
                 {
                   id: 2,
                   fullName: null,
                   profilePhotoPath: "/images/profiles/jane.jpg",
+                  fromId: 10,
+                  toId: 2,
+                  connCreatedAt: "2023-11-23T15:00:00.000Z"
                 },
               ],
               id: 10,
@@ -150,16 +156,13 @@ export const getUsersConnectionRoute = createRoute({
 
 export const getUsersConnectionReqRoute = createRoute({
   method: "get",
-  path: "/{user_id}/connection_req",
+  path: "/connection_req",
   tags: ["users"],
   security: [
     {
       CookieAuth: [],
     },
   ],
-  request: {
-    params: GetConnectionParamsSchema,
-  },
   responses: {
     200: {
       description: "Success get connection request data",

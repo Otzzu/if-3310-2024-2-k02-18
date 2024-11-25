@@ -86,25 +86,26 @@ export function getUsersConnectionController(route: OpenAPIHono) {
 
 export function getConnectionReqController(route: OpenAPIHono) {
   route.openapi(getUsersConnectionReqRoute, async (c) => {
-    const { user_id } = c.req.valid("param");
-    if (!user_id) {
-      return c.json(
-        {
-          success: false,
-          message: "user id not given in url!!",
-          error: {
-            fieldsError: {
-              user_id: "user_id is required.",
-            },
-          },
-        },
-        400
-      );
-    }
+    // const { user_id } = c.req.valid("param");
+    // if (!user_id) {
+    //   return c.json(
+    //     {
+    //       success: false,
+    //       message: "user id not given in url!!",
+    //       error: {
+    //         fieldsError: {
+    //           user_id: "user_id is required.",
+    //         },
+    //       },
+    //     },
+    //     400
+    //   );
+    // }
 
-    const res = await usersService.findByUserIdWithConnectionReq(
-      Number.parseInt(user_id)
-    );
+    const payload = c.get("jwtPayload");
+    const user_id: number = payload.userId;
+
+    const res = await usersService.findByUserIdWithConnectionReq(user_id);
 
     if (res.type === 3) {
       return c.json(

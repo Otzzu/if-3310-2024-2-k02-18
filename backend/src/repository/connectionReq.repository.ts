@@ -103,6 +103,12 @@ export class ConnectionRequestRepository {
           createdAt: new Date().toISOString(),
         });
 
+        await tx.insert(connection).values({
+          fromId: toId,
+          toId: fromId,
+          createdAt: new Date().toISOString(),
+        });
+
         await tx
           .delete(connectionRequest)
           .where(

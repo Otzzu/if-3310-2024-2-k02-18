@@ -5,10 +5,10 @@ export async function changeResJWTAuth(
   next: Next
 ) {
   await next();
-  console.log(c.req.header("Cookie"));
+  // console.log(c.req.header("Cookie"));
   if (c.error) {
     if (c.res.status === 401) {
-      console.log(c.res.status, c.error);
+      // console.log(c.res.status, c.error);
       c.res = undefined;
       c.res = new Response(
         JSON.stringify({

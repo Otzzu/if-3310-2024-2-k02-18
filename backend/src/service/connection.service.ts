@@ -39,10 +39,17 @@ export class ConnectionService {
     }
     const connectionExist = await this.connRepo.findByTwoUserId(fromId, toId);
 
-    if (connectionExist) {
+    if (connectionExist === undefined) {
+      return {
+        type: 3,
+        error: "Failed created connection request",
+      };
+    }
+
+    if (connectionExist?.length === 2) {
       return {
         type: 2,
-        error: "You have been has connection with that user",
+        error: "You have been connection with that user",
       };
     }
 
@@ -67,10 +74,17 @@ export class ConnectionService {
   public async deleteConn(fromId: number, toId: number) {
     const connectionExist = await this.connRepo.findByTwoUserId(fromId, toId);
 
-    if (!connectionExist) {
+    if (connectionExist === undefined) {
+      return {
+        type: 3,
+        error: "Failed delete connection",
+      };
+    }
+
+    if (connectionExist?.length !== 2) {
       return {
         type: 1,
-        error: "Connection between user not found",
+        error: "Connection not found",
       };
     }
 
@@ -90,11 +104,12 @@ export class ConnectionService {
   }
 
   public async acceptConnReq(fromId: number, toId: number) {
+    // console.log(fromId, toId);
     const fromExist = await this.userRepo.findById(fromId);
     if (!fromExist) {
       return {
         type: 1,
-        error: "User not found",
+        error: "Connection request not found",
       };
     }
 
@@ -102,7 +117,7 @@ export class ConnectionService {
     if (!toExist) {
       return {
         type: 1,
-        error: "User to connect not found",
+        error: "Connection request not found",
       };
     }
     const success = await this.connReqRepo.accept(fromId, toId);
@@ -125,7 +140,7 @@ export class ConnectionService {
     if (!fromExist) {
       return {
         type: 1,
-        error: "User not found",
+        error: "Connection request not found",
       };
     }
 
@@ -133,7 +148,7 @@ export class ConnectionService {
     if (!toExist) {
       return {
         type: 1,
-        error: "User to connect not found",
+        error: "Connection request not found",
       };
     }
     const success = await this.connReqRepo.reject(fromId, toId);

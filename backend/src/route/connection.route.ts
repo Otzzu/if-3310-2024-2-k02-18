@@ -3,11 +3,17 @@ import {
   AcceptConnReqSchema,
   AccRejReqConnResSchema,
   DeleteConnReqSchema,
+  DeleteConnResSchema,
   ReqConnReqSchema,
   ReqConnResSchema,
 } from "../schema/connection.schema.js";
 import { ErrResSchema } from "../schema/default.schema.js";
-import { acceptConnectionController, deleteConnectionController, reqConnController } from "../controller/connection.controller.js";
+import {
+  acceptConnectionController,
+  deleteConnectionController,
+  rejectConnectionController,
+  reqConnController,
+} from "../controller/connection.controller.js";
 
 export const reqConnectionRoute = createRoute({
   method: "post",
@@ -114,15 +120,11 @@ export const deleteConnectionRoute = createRoute({
       description: "Success delete connection data",
       content: {
         "application/json": {
-          schema: ReqConnResSchema,
+          schema: DeleteConnResSchema,
           example: {
             success: true,
             message: "Success delete connection",
-            body: {
-              fromId: 1,
-              toId: 2,
-              createdAt: "2023-11-23T15:10:00.000Z",
-            },
+            body: true,
           },
         },
       },
@@ -187,7 +189,7 @@ export const acceptConnectionRoute = createRoute({
         "application/json": {
           schema: AcceptConnReqSchema,
           example: {
-            from_id: z.number(),
+            from_id: 1,
           },
         },
       },
@@ -226,7 +228,7 @@ export const acceptConnectionRoute = createRoute({
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "User to connect not found",
+            message: "Connection request not found",
           },
         },
       },
@@ -266,7 +268,7 @@ export const rejectConnectionRoute = createRoute({
         "application/json": {
           schema: AcceptConnReqSchema,
           example: {
-            from_id: z.number(),
+            from_id: 3,
           },
         },
       },
@@ -305,7 +307,7 @@ export const rejectConnectionRoute = createRoute({
           schema: ErrResSchema,
           example: {
             success: false,
-            message: "User to connect not found",
+            message: "Connection request not found",
           },
         },
       },
@@ -320,7 +322,7 @@ export const rejectConnectionRoute = createRoute({
             message: "Body request not valid",
             error: {
               fieldsError: {
-                from_id: "from_id is reuired",
+                from_id: "from_id is required",
               },
             },
           },
@@ -336,5 +338,6 @@ export function connectionRouter() {
   reqConnController(connectionRoute);
   deleteConnectionController(connectionRoute);
   acceptConnectionController(connectionRoute);
+  rejectConnectionController(connectionRoute);
   return connectionRoute;
 }

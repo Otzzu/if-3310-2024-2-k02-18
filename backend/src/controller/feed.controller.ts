@@ -252,6 +252,7 @@ export function getFeedController(route: OpenAPIHono) {
       cursor ? Number.parseInt(cursor) : null
     );
 
+
     if (feeds === undefined) {
       return c.json(
         {
@@ -268,7 +269,7 @@ export function getFeedController(route: OpenAPIHono) {
         message: "Get feed successfull",
         body: {
           data: feeds,
-          nextCursor: feeds.length > 0 ? feeds[-1].id! : undefined,
+          nextCursor: feeds.length > 0 ? feeds[feeds.length - 1].id! : undefined,
         },
       },
       200

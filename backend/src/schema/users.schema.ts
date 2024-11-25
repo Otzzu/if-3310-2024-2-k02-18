@@ -68,6 +68,9 @@ export const GetUserConnResSchema = z.object({
         id: z.number(),
         fullName: z.string().nullable(),
         profilePhotoPath: z.string(),
+        fromId: z.number(),
+        toId: z.number(),
+        connCreatedAt: z.string(),
       })
     ),
     id: z.number(),

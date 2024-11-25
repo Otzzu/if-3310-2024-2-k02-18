@@ -8,7 +8,7 @@ export class ConnectionRepository {
 
   public async findByTwoUserId(userId1: number, userId2: number) {
     try {
-      return await this.db.query.connection.findFirst({
+      return await this.db.query.connection.findMany({
         where: or(
           and(eq(connection.fromId, userId1), eq(connection.toId, userId2)),
           and(eq(connection.fromId, userId2), eq(connection.toId, userId1))
@@ -22,7 +22,7 @@ export class ConnectionRepository {
   public async findByUserIdWithUser(userId: number) {
     try {
       return await this.db.query.connection.findMany({
-        where: or(eq(connection.fromId, userId), eq(connection.toId, userId)),
+        where: eq(connection.fromId, userId),
         with: {
           user_fromId: true,
           user_toId: true,
@@ -47,13 +47,17 @@ export class ConnectionRepository {
 
   public async delete(fromId: number, toId: number) {
     try {
-      return await this.db
+      await this.db
         .delete(connection)
-        .where(and(eq(connection.fromId, fromId), eq(connection.toId, toId)))
-        .returning()
-        .then((d) => d[0]);
+        .where(and(eq(connection.fromId, fromId), eq(connection.toId, toId)));
+
+      await this.db
+        .delete(connection)
+        .where(and(eq(connection.fromId, toId), eq(connection.toId, fromId)));
+
+      return true;
     } catch (err) {
-      return undefined;
+      return false;
     }
   }
 
@@ -71,6 +75,4 @@ export class ConnectionRepository {
       return undefined;
     }
   }
-
-  
 }

@@ -21,6 +21,12 @@ export const ReqConnResSchema = z.object({
   }),
 });
 
+export const DeleteConnResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.boolean(),
+});
+
 export const AccRejReqConnResSchema = z.object({
   success: z.boolean(),
   message: z.string(),

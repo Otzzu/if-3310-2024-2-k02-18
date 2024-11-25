@@ -17,7 +17,7 @@ export class ProfileService {
     workHistory: string,
     skills: string,
     profilePhoto: string | File,
-    userId: number
+    userId: number,
   ) {
     const exist = await this.userRepo.findById(userId);
 
@@ -27,6 +27,7 @@ export class ProfileService {
         error: "User not found",
       };
     }
+
 
     let urlPhoto = "";
     if (profilePhoto instanceof File) {
@@ -87,6 +88,14 @@ export class ProfileService {
   }
 
   public async getWithLevelAccess(levelAccess: number, userId: number) {
+    const exist = await this.userRepo.findById(userId);
+
+    if (!exist) {
+      return {
+        type: 1,
+        error: "User not found",
+      };
+    }
     const access = {
       username: false,
       email: false,
@@ -99,24 +108,26 @@ export class ProfileService {
       passwordHash: false,
     };
 
-    if (levelAccess === 1) {
+    if (levelAccess >= 1) {
       access.fullName = true;
       access.profilePhotoPath = true;
     }
 
-    if (levelAccess === 2) {
+    if (levelAccess >= 2) {
       access.workHistory = true;
     }
 
-    if (levelAccess === 3) {
+    if (levelAccess >= 3) {
       access.skills = true;
       access.feed = true;
     }
 
-    if (levelAccess === 4) {
+    if (levelAccess >= 4) {
       access.username = true;
       access.email = true;
     }
+
+    // console.log(access, levelAccess);
 
     const data = await this.userRepo.getWithLevelAccess(access, userId);
     const dataCount = await this.connectionRepo.countByUserId(userId);

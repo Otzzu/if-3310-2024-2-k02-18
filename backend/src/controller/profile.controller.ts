@@ -38,6 +38,14 @@ export function getProfileController(
         },
         500
       );
+    } else if (data.type === 1) {
+      return c.json(
+        {
+          success: false,
+          message: data.error!,
+        },
+        404
+      );
     }
 
     const resData: {
@@ -67,7 +75,8 @@ export function getProfileController(
         body: {
           id: resData.id,
           username: resData.username,
-          name: resData.fullName,
+          email: resData.email,
+          fullName: resData.fullName,
           work_history: resData.workHistory,
           skills: resData.skills,
           connection_count: resData.connection_count,
@@ -99,6 +108,16 @@ export function updateProfileController(route: OpenAPIHono) {
       );
     }
 
+    // console.log(payload.userId, Number.parseInt(user_id))
+    if (payload.userId !== Number.parseInt(user_id)) {
+      return c.json(
+        {
+          success: false,
+          message: "Unauthorized, this profile not yours!!",
+        },
+        401
+      );
+    }
     const body = await c.req.parseBody();
     if (
       !body["name"] &&
@@ -161,7 +180,7 @@ export function updateProfileController(route: OpenAPIHono) {
       body["work_history"] as string,
       body["skills"] as string,
       body["profile_photo"],
-      payload.userId
+      Number.parseInt(user_id)
     );
 
     if (res.type !== 0) {
@@ -185,11 +204,11 @@ export function updateProfileController(route: OpenAPIHono) {
     }
     return c.json(
       {
-        success: false,
+        success: true,
         message: "Update profile sucessfull",
-        body: res.data,
+        body: res.data!,
       },
-      400
+      200
     );
   });
 }

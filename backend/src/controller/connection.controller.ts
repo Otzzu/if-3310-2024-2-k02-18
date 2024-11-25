@@ -27,6 +27,15 @@ export function reqConnController(route: OpenAPIHono) {
       );
     }
 
+    if (conn_user_id === payload.userId) {
+      return c.json(
+        {
+          success: false,
+          message: "Cannot make connection with yourself",
+        },
+        400
+      );
+    }
     const res = await connectionService.makeConnectionReq(
       payload.userId,
       conn_user_id
@@ -83,7 +92,7 @@ export function deleteConnectionController(route: OpenAPIHono) {
       err.to_id = "to_id is required";
     }
 
-    if (Object.keys.length !== 0) {
+    if (Object.keys(err).length !== 0) {
       return c.json(
         {
           success: false,
@@ -148,7 +157,7 @@ export function acceptConnectionController(route: OpenAPIHono) {
       );
     }
 
-    const res = await connectionService.acceptConnReq(from_id, payload.user_id);
+    const res = await connectionService.acceptConnReq(from_id, payload.userId);
 
     if (res.type === 3) {
       return c.json(
@@ -198,7 +207,7 @@ export function rejectConnectionController(route: OpenAPIHono) {
       );
     }
 
-    const res = await connectionService.rejectConnReq(from_id, payload.user_id);
+    const res = await connectionService.rejectConnReq(from_id, payload.userId);
 
     if (res.type === 3) {
       return c.json(

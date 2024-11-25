@@ -46,6 +46,9 @@ export const getProfileMiddleware = async (
     }
   }
 
+  // console.log(payload);
+  // console.log(levelAccess, userId);
+
   c.set("levelAccess", levelAccess);
   c.set("jwtPayload", payload);
 

@@ -36,9 +36,9 @@ export class UsersService {
       let anotherConn;
 
       if (conn.user_fromId.id === userId) {
-        anotherConn = conn.user_fromId;
-      } else if (conn.user_toId.id === userId) {
         anotherConn = conn.user_toId;
+      } else if (conn.user_toId.id === userId) {
+        anotherConn = conn.user_fromId;
       }
 
       const {
@@ -51,7 +51,12 @@ export class UsersService {
         username,
         ...anotherConnMap
       } = anotherConn!;
-      return anotherConnMap;
+      return {
+        ...anotherConnMap,
+        fromId: conn.fromId,
+        toId: conn.toId,
+        connCreatedAt: conn.createdAt,
+      };
     });
 
     const {

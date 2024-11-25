@@ -36,8 +36,9 @@ export const profileRoute = createRoute({
               success: true,
               message: "Login successful",
               body: {
+                email: "tes@gmail.com",
                 username: "johndoe",
-                name: "John Doe",
+                fullName: "John Doe",
                 work_history:
                   "Software Engineer at Company A; Senior Developer at Company B",
                 skills: "JavaScript, React, Node.js",
@@ -110,6 +111,18 @@ export const profileRoute = createRoute({
           example: {
             success: false,
             message: "Unautorized!!",
+          },
+        },
+      },
+    },
+    404: {
+      description: "User not found",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "User not found",
           },
         },
       },
@@ -229,7 +242,7 @@ export const updateProfileRoute = createRoute({
 export function getProfileRouter() {
   const profileRoute = new OpenAPIHono<{ Variables: Variables }>();
 
-  profileRoute.use("/*", getProfileMiddleware);
+  profileRoute.get("/:user_id/*", getProfileMiddleware);
 
   getProfileController(profileRoute);
 
