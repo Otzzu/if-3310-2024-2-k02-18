@@ -5,10 +5,23 @@ import { apiRouter } from "./route/api.route.js";
 import "dotenv/config";
 
 export type Variables = {
-  levelAccess: number
-}
+  levelAccess: number;
+};
 
-const app = new OpenAPIHono<{ Variables: Variables }>();
+const app = new OpenAPIHono<{ Variables: Variables }>({
+  defaultHook: (result, c) => {
+    if (!result.success) {
+      return c.json(
+        {
+          success: false,
+          message: "Invalid input",
+          errors: result.error.flatten(),
+        },
+        400
+      );
+    }
+  },
+});
 
 app.doc("/doc", {
   openapi: "3.1.0",
@@ -28,7 +41,7 @@ app.doc("/doc", {
 app.openAPIRegistry.registerComponent("securitySchemes", "CookieAuth", {
   type: "apiKey",
   in: "cookie",
-  name: "auth_token"
+  name: "auth_token",
 });
 
 app.get("/swagger", swaggerUI({ url: "/doc" }));

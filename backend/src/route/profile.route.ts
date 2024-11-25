@@ -36,7 +36,6 @@ export const profileRoute = createRoute({
               success: true,
               message: "Login successful",
               body: {
-                email: "tes@gmail.com",
                 username: "johndoe",
                 fullName: "John Doe",
                 work_history:
@@ -95,7 +94,7 @@ export const profileRoute = createRoute({
             success: false,
             message: "Post id not given in url!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 user_id: "user_id is required.",
               },
             },
@@ -191,7 +190,7 @@ export const updateProfileRoute = createRoute({
             success: false,
             message: "Input data invalid",
             errot: {
-              fieldsError: {
+              fieldErrors: {
                 profile_photo: "File type is not allowed (jpg, png, jpeg)",
               },
             },

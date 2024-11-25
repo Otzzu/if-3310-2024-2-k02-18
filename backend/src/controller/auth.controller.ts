@@ -24,7 +24,7 @@ export function loginController(route: OpenAPIHono) {
           success: false,
           message: "Register failed!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               ...error,
             },
           },
@@ -91,7 +91,7 @@ export function registerController(route: OpenAPIHono) {
           success: false,
           message: "Register failed!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               ...error,
             },
           },
@@ -109,7 +109,7 @@ export function registerController(route: OpenAPIHono) {
             success: false,
             message: "Register failed!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 ...res.error,
               },
             },

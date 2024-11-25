@@ -18,7 +18,7 @@ export function createFeedController(route: OpenAPIHono) {
           success: false,
           message: "Input data not valid!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               content: "Content is required.",
             },
           },
@@ -33,7 +33,7 @@ export function createFeedController(route: OpenAPIHono) {
           success: false,
           message: "Input data not valid!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               content: "Content must be less than 280.",
             },
           },
@@ -75,7 +75,7 @@ export function updateFeedController(route: OpenAPIHono) {
           success: false,
           message: "Post id not given in url!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               post_id: "post_id is required.",
             },
           },
@@ -93,7 +93,7 @@ export function updateFeedController(route: OpenAPIHono) {
           success: false,
           message: "Input data not valid!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               content: "Content is required.",
             },
           },
@@ -108,7 +108,7 @@ export function updateFeedController(route: OpenAPIHono) {
           success: false,
           message: "Input data not valid!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               content: "Content must be less than 280.",
             },
           },
@@ -171,7 +171,7 @@ export function deleteFeedController(route: OpenAPIHono) {
           success: false,
           message: "Post id not given in url!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               post_id: "post_id is required.",
             },
           },
@@ -236,7 +236,7 @@ export function getFeedController(route: OpenAPIHono) {
             success: false,
             message: "Query limit not given in url!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 limit: "limit is required.",
               },
             },
@@ -251,7 +251,6 @@ export function getFeedController(route: OpenAPIHono) {
       Number.parseInt(limit),
       cursor ? Number.parseInt(cursor) : null
     );
-
 
     if (feeds === undefined) {
       return c.json(
@@ -269,7 +268,8 @@ export function getFeedController(route: OpenAPIHono) {
         message: "Get feed successfull",
         body: {
           data: feeds,
-          nextCursor: feeds.length > 0 ? feeds[feeds.length - 1].id! : undefined,
+          nextCursor:
+            feeds.length > 0 ? feeds[feeds.length - 1].id! : undefined,
         },
       },
       200

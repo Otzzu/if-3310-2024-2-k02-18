@@ -18,7 +18,7 @@ export function reqConnController(route: OpenAPIHono) {
           success: false,
           message: "Body request not valid",
           error: {
-            fieldsError: {
+            fieldErrors: {
               conn_user_id: "conn_user_id is required",
             },
           },
@@ -98,7 +98,7 @@ export function deleteConnectionController(route: OpenAPIHono) {
           success: false,
           message: "Body request not valid",
           error: {
-            fieldsError: {
+            fieldErrors: {
               ...err,
             },
           },
@@ -148,7 +148,7 @@ export function acceptConnectionController(route: OpenAPIHono) {
           success: false,
           message: "Body request not valid",
           error: {
-            fieldsError: {
+            fieldErrors: {
               from_id: "form_id is required",
             },
           },
@@ -198,7 +198,7 @@ export function rejectConnectionController(route: OpenAPIHono) {
           success: false,
           message: "Body request not valid",
           error: {
-            fieldsError: {
+            fieldErrors: {
               from_id: "form_id is required",
             },
           },

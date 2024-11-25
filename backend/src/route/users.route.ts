@@ -87,24 +87,30 @@ export const getUsersConnectionRoute = createRoute({
               user_connection: [
                 {
                   id: 1,
+                  username: "o",
+                  email: "zes@gmail.com",
                   fullName: "John Doe",
                   profilePhotoPath: "/images/profiles/john.jpg",
                   fromId: 1,
                   toId: 10,
-                  connCreatedAt: "2023-11-23T15:00:00.000Z"
+                  connCreatedAt: "2023-11-23T15:00:00.000Z",
                 },
                 {
                   id: 2,
+                  username: "b",
+                  email: "zes2@gmail.com",
                   fullName: null,
                   profilePhotoPath: "/images/profiles/jane.jpg",
                   fromId: 10,
                   toId: 2,
-                  connCreatedAt: "2023-11-23T15:00:00.000Z"
+                  connCreatedAt: "2023-11-23T15:00:00.000Z",
                 },
               ],
               id: 10,
               fullName: "Main User",
               profilePhotoPath: "/images/profiles/main.jpg",
+              username: "r",
+              email: "zes2e@gmail.com",
             },
           },
         },
@@ -143,7 +149,7 @@ export const getUsersConnectionRoute = createRoute({
             success: false,
             message: "user id not given in url!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 user_id: "user_id is required.",
               },
             },
@@ -232,7 +238,7 @@ export const getUsersConnectionReqRoute = createRoute({
             success: false,
             message: "user id not given in url!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 user_id: "user_id is required.",
               },
             },

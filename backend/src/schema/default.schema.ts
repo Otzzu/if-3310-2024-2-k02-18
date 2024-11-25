@@ -5,7 +5,7 @@ export const ErrResSchema = z.object({
   message: z.string(),
   error: z
     .object({
-      fieldsError: z.record(z.string()).optional(),
+      fieldErrors: z.record(z.string()).optional(),
     })
     .optional(),
 });

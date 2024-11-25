@@ -64,7 +64,7 @@ export const createFeedRoute = createRoute({
             success: false,
             message: "Input data not valid!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 content: "Content must be less than 230",
               },
             },
@@ -150,7 +150,7 @@ export const updateFeedRoute = createRoute({
             success: false,
             message: "Input data not valid!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 content: "Content must be less than 230",
               },
             },
@@ -239,7 +239,7 @@ export const deleteFeedRoute = createRoute({
             success: false,
             message: "Post id not given in url!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 post_id: "post_id is required",
               },
             },
@@ -348,7 +348,7 @@ export const getFeedRoute = createRoute({
             success: false,
             message: "query param not given!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 limit: "limit is required",
               },
             },

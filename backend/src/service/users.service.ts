@@ -47,8 +47,6 @@ export class UsersService {
         passwordHash,
         workHistory,
         skills,
-        email,
-        username,
         ...anotherConnMap
       } = anotherConn!;
       return {
@@ -63,8 +61,6 @@ export class UsersService {
       passwordHash,
       skills,
       workHistory,
-      username,
-      email,
       createdAt,
       updatedAt,
       ...userDataMap

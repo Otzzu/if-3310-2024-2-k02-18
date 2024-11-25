@@ -67,7 +67,7 @@ export const loginRoute = createRoute({
             success: false,
             message: "Login failed!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 identifier: "Identifier is required",
                 password: "Password is required",
               },
@@ -126,7 +126,7 @@ export const registerRoute = createRoute({
             success: false,
             message: "Register failed!!",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 username: "Username required.",
                 password: "Password length must between 8-10",
                 email: "Email has been used",

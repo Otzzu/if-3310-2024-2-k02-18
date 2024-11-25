@@ -42,7 +42,7 @@ export function getUsersConnectionController(route: OpenAPIHono) {
           success: false,
           message: "user id not given in url!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               user_id: "user_id is required.",
             },
           },
@@ -93,7 +93,7 @@ export function getConnectionReqController(route: OpenAPIHono) {
     //       success: false,
     //       message: "user id not given in url!!",
     //       error: {
-    //         fieldsError: {
+    //         fieldErrors: {
     //           user_id: "user_id is required.",
     //         },
     //       },

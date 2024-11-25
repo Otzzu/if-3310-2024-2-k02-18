@@ -66,6 +66,8 @@ export const GetUserConnResSchema = z.object({
     user_connection: z.array(
       z.object({
         id: z.number(),
+        username: z.string(),
+        email: z.string().email(),
         fullName: z.string().nullable(),
         profilePhotoPath: z.string(),
         fromId: z.number(),
@@ -76,6 +78,8 @@ export const GetUserConnResSchema = z.object({
     id: z.number(),
     fullName: z.string().nullable(),
     profilePhotoPath: z.string(),
+    username: z.string(),
+    email: z.string().email(),
   }),
 });
 

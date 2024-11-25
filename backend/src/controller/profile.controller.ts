@@ -16,7 +16,7 @@ export function getProfileController(
           success: false,
           message: "Post id not given in url!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               user_id: "user_id is required.",
             },
           },
@@ -51,7 +51,6 @@ export function getProfileController(
     const resData: {
       id: number;
       username?: string;
-      email?: string;
       fullName?: string | null;
       workHistory?: string | null;
       skills?: string | null;
@@ -75,7 +74,6 @@ export function getProfileController(
         body: {
           id: resData.id,
           username: resData.username,
-          email: resData.email,
           fullName: resData.fullName,
           work_history: resData.workHistory,
           skills: resData.skills,
@@ -99,7 +97,7 @@ export function updateProfileController(route: OpenAPIHono) {
           success: false,
           message: "User id not given in url!!",
           error: {
-            fieldsError: {
+            fieldErrors: {
               user_id: "user_id is required.",
             },
           },
@@ -147,7 +145,7 @@ export function updateProfileController(route: OpenAPIHono) {
             success: false,
             message: "Input data invalid",
             errot: {
-              fieldsError: {
+              fieldErrors: {
                 profile_photo: "File type is not allowed (jpg, png, jpeg)",
               },
             },
@@ -162,7 +160,7 @@ export function updateProfileController(route: OpenAPIHono) {
             success: false,
             message: "Input data invalid",
             errot: {
-              fieldsError: {
+              fieldErrors: {
                 profile_photo: "File to big, file must less than 5MB",
               },
             },

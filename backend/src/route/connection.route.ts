@@ -162,7 +162,7 @@ export const deleteConnectionRoute = createRoute({
             success: false,
             message: "Body request not valid",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 to_id: "to_id is reuired",
                 from_id: "from_id is reuired",
               },
@@ -242,7 +242,7 @@ export const acceptConnectionRoute = createRoute({
             success: false,
             message: "Body request not valid",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 from_id: "from_id is reuired",
               },
             },
@@ -321,7 +321,7 @@ export const rejectConnectionRoute = createRoute({
             success: false,
             message: "Body request not valid",
             error: {
-              fieldsError: {
+              fieldErrors: {
                 from_id: "from_id is required",
               },
             },

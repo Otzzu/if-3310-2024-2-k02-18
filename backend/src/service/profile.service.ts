@@ -97,35 +97,35 @@ export class ProfileService {
       };
     }
     const access = {
-      username: false,
+      username: true,
       email: false,
-      fullName: false,
-      workHistory: false,
-      skills: false,
-      profilePhotoPath: false,
+      fullName: true,
+      workHistory: true,
+      skills: true,
+      profilePhotoPath: true,
 
       feed: false,
       passwordHash: false,
     };
 
-    if (levelAccess >= 1) {
-      access.fullName = true;
-      access.profilePhotoPath = true;
-    }
+    // if (levelAccess >= 1) {
+    //   access.fullName = true;
+    //   access.profilePhotoPath = true;
+    // }
 
     if (levelAccess >= 2) {
-      access.workHistory = true;
-    }
-
-    if (levelAccess >= 3) {
-      access.skills = true;
       access.feed = true;
     }
 
-    if (levelAccess >= 4) {
-      access.username = true;
-      access.email = true;
-    }
+    // if (levelAccess >= 3) {
+    //   access.skills = true;
+    //   access.feed = true;
+    // }
+
+    // if (levelAccess >= 4) {
+    //   access.username = true;
+    //   access.email = true;
+    // }
 
     // console.log(access, levelAccess);
 
