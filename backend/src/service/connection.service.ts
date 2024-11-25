@@ -1,0 +1,91 @@
+import type { ConnectionRepository } from "../repository/connection.repository.js";
+import type { ConnectionRequestRepository } from "../repository/connectionReq.repository.js";
+import type { UsersRepository } from "../repository/users.repository.js";
+
+export class ConnectionService {
+  public constructor(
+    private connRepo: ConnectionRepository,
+    private connReqRepo: ConnectionRequestRepository,
+    private userRepo: UsersRepository
+  ) {}
+
+  public async makeConnectionReq(fromId: number, toId: number) {
+    const fromExist = await this.userRepo.findById(fromId);
+    if (!fromExist) {
+      return {
+        type: 1,
+        error: "User not found",
+      };
+    }
+
+    const toExist = await this.userRepo.findById(toId);
+    if (!toExist) {
+      return {
+        type: 1,
+        error: "User to connect not found",
+      };
+    }
+
+    const connectionReqExist = await this.connReqRepo.findByTwoUserId(
+      fromId,
+      toId
+    );
+
+    if (connectionReqExist) {
+      return {
+        type: 2,
+        error: "You have been make connection request with that user",
+      };
+    }
+    const connectionExist = await this.connRepo.findByTwoUserId(fromId, toId);
+
+    if (connectionExist) {
+      return {
+        type: 2,
+        error: "You have been has connection with that user",
+      };
+    }
+
+    const createdData = await this.connReqRepo.create({
+      fromId,
+      toId,
+    });
+
+    if (createdData === undefined) {
+      return {
+        type: 3,
+        error: "Failed created connection request",
+      };
+    }
+
+    return {
+      type: 0,
+      data: createdData,
+    };
+  }
+
+  public async deleteConn(fromId: number, toId: number) {
+    const connectionExist = await this.connRepo.findByTwoUserId(fromId, toId);
+
+    if (!connectionExist) {
+      return {
+        type: 1,
+        error: "Connection between user not found",
+      };
+    }
+
+    const deletedData = await this.connRepo.delete(fromId, toId);
+
+    if (deletedData === undefined) {
+      return {
+        type: 3,
+        error: "Failed created connection request",
+      };
+    }
+
+    return {
+      type: 0,
+      data: deletedData
+    }
+  }
+}

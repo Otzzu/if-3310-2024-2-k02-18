@@ -1,5 +1,5 @@
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
-import { z } from "zod";
+import { number, z } from "zod";
 import { feed } from "../db/schema.js";
 
 export const SelectFeedSchemaZod = createSelectSchema(feed);
@@ -7,9 +7,7 @@ export const SelectFeedSchemaZod = createSelectSchema(feed);
 export const FeedResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
-  body: z.object({
-    data: SelectFeedSchemaZod,
-  }),
+  body: SelectFeedSchemaZod,
 });
 
 export const FeedReqSchema = z.object({
@@ -81,5 +79,6 @@ export const GetFeedResSchema = z.object({
         userProfile: z.string().nullable(),
       })
     ),
+    nextCursor: z.number().optional(),
   }),
 });

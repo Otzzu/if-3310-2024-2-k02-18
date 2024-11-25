@@ -42,7 +42,7 @@ export const GetProfileResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
   body: z.object({
-    // id: z.number(),
+    id: z.number(),
     username: z.string().optional(),
     // email: z.string().optional(),
     name: z.string().nullable().optional(),

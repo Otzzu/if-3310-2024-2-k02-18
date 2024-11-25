@@ -17,3 +17,27 @@ export type UserUpdateSchema = Omit<
   z.infer<typeof UserZodSchema>,
   "id" | "createdAt" | "updatedAt" | "email" | "passwordHash"
 >;
+
+export const GetUsersParamsSchema = z.object({
+  query: z
+    .string()
+    .optional()
+    .openapi({
+      param: {
+        name: "query",
+        in: "query",
+      },
+      example: "otzzu",
+    }),
+});
+
+
+export const GetConnectionParamsSchema = z.object({
+  user_id: z.string().openapi({
+    param: {
+      name: "query",
+      in: "path",
+    },
+    example: "1",
+  }),
+});

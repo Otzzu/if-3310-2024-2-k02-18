@@ -18,6 +18,20 @@ export class ConnectionRepository {
     }
   }
 
+  public async findByUserIdWithUser(userId: number) {
+    try {
+      return await this.db.query.connection.findMany({
+        where: or(eq(connection.fromId, userId), eq(connection.toId, userId)),
+        with: {
+          user_fromId: true,
+          user_toId: true,
+        },
+      });
+    } catch (err) {
+      return undefined;
+    }
+  }
+
   public async countByUserId(userId: number) {
     try {
       return await this.db
@@ -25,6 +39,18 @@ export class ConnectionRepository {
         .from(connection)
         .where(or(eq(connection.fromId, userId), eq(connection.toId, userId)))
         .then((d) => d[0].count);
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  public async delete(fromId: number, toId: number) {
+    try {
+      return await this.db
+        .delete(connection)
+        .where(and(eq(connection.fromId, fromId), eq(connection.toId, toId)))
+        .returning()
+        .then((d) => d[0]);
     } catch (err) {
       return undefined;
     }

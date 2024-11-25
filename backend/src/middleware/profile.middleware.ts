@@ -3,6 +3,7 @@ import { connectionRepo } from "../lib/container.js";
 import { verify } from "hono/jwt";
 import type { JWTPayload } from "hono/utils/jwt/types";
 import type { Variables } from "../index.js";
+import { getCookie } from "hono/cookie";
 
 export const getProfileMiddleware = async (
   c: Context<{ Variables: Variables }, never, {}>,
@@ -10,21 +11,15 @@ export const getProfileMiddleware = async (
 ) => {
   const userId = c.req.param("user_id")!;
 
-  const headerAuth = c.req.header("Authorization");
-  let jwtToken = null;
-  if (headerAuth) {
-    const arr = headerAuth.split(" ");
-    if (arr.length === 2) {
-      jwtToken = arr[1];
-    }
-  }
+  const headerAuth = getCookie(c, "auth_token");
+
   let levelAccess = -1;
   let payload: JWTPayload | undefined = undefined;
-  if (!jwtToken) {
+  if (!headerAuth) {
     levelAccess = 1;
   } else {
     try {
-      payload = await verify(jwtToken, process.env.JWT_SECRET, "HS512");
+      payload = await verify(headerAuth, process.env.JWT_SECRET, "HS512");
     } catch (error) {
       return c.json(
         {

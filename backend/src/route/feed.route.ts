@@ -44,13 +44,11 @@ export const createFeedRoute = createRoute({
             success: true,
             message: "Create feed succesfull.",
             body: {
-              data: {
-                id: 1,
-                content: "ini contoh",
-                createdAt: "2023-11-23T14:35:42.123Z",
-                updatedAt: "2023-11-23T14:35:42.123Z",
-                userId: 2,
-              },
+              id: 1,
+              content: "ini contoh",
+              createdAt: "2023-11-23T14:35:42.123Z",
+              updatedAt: "2023-11-23T14:35:42.123Z",
+              userId: 2,
             },
           },
         },
@@ -132,13 +130,11 @@ export const updateFeedRoute = createRoute({
             success: true,
             message: "Update feed succesfull.",
             body: {
-              data: {
-                id: 1,
-                content: "ini contoh",
-                createdAt: "2023-11-23T14:35:42.123Z",
-                updatedAt: "2023-11-23T14:35:42.123Z",
-                userId: 2,
-              },
+              id: 1,
+              content: "ini contoh",
+              createdAt: "2023-11-23T14:35:42.123Z",
+              updatedAt: "2023-11-23T14:35:42.123Z",
+              userId: 2,
             },
           },
         },
@@ -223,13 +219,11 @@ export const deleteFeedRoute = createRoute({
             success: true,
             message: "Delete feed succesfull.",
             body: {
-              data: {
-                id: 1,
-                content: "ini contoh",
-                createdAt: "2023-11-23T14:35:42.123Z",
-                updatedAt: "2023-11-23T14:35:42.123Z",
-                userId: 2,
-              },
+              id: 1,
+              content: "ini contoh",
+              createdAt: "2023-11-23T14:35:42.123Z",
+              updatedAt: "2023-11-23T14:35:42.123Z",
+              userId: 2,
             },
           },
         },
@@ -316,7 +310,7 @@ export const getFeedRoute = createRoute({
             body: {
               data: [
                 {
-                  id: 1,
+                  id: 5,
                   content: "ini contoh",
                   createdAt: "2023-11-23T14:35:42.123Z",
                   updatedAt: "2023-11-23T14:35:42.123Z",
@@ -327,7 +321,7 @@ export const getFeedRoute = createRoute({
                   userProfile: "",
                 },
                 {
-                  id: 2,
+                  id: 4,
                   content: "ini contoh 2",
                   createdAt: "2023-11-23T14:35:42.123Z",
                   updatedAt: "2023-11-23T14:35:42.123Z",
@@ -338,6 +332,7 @@ export const getFeedRoute = createRoute({
                   userProfile: "",
                 },
               ],
+              nextCursor: 4,
             },
           },
         },

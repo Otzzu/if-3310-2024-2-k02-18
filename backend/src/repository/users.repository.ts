@@ -1,30 +1,42 @@
-import { eq } from "drizzle-orm";
+import { asc, eq, ilike, or } from "drizzle-orm";
 import type { Database } from "../db/index.js";
 import { users } from "../db/schema.js";
 import type {
   UserInsertSchema,
   UserUpdateSchema,
-} from "../schema/user.schema.js";
+} from "../schema/users.schema.js";
 
 export class UsersRepository {
   public constructor(private db: Database) {}
 
   public async findByEmail(email: string) {
-    return await this.db.query.users.findFirst({
-      where: eq(users.email, email),
-    });
+    try {
+      return await this.db.query.users.findFirst({
+        where: eq(users.email, email),
+      });
+    } catch (err) {
+      return undefined;
+    }
   }
 
   public async findById(id: number) {
-    return await this.db.query.users.findFirst({
-      where: eq(users.id, id),
-    });
+    try {
+      return await this.db.query.users.findFirst({
+        where: eq(users.id, id),
+      });
+    } catch (err) {
+      return undefined;
+    }
   }
 
   public async findByUsername(username: string) {
-    return await this.db.query.users.findFirst({
-      where: eq(users.username, username),
-    });
+    try {
+      return await this.db.query.users.findFirst({
+        where: eq(users.username, username),
+      });
+    } catch (err) {
+      return undefined;
+    }
   }
 
   public async create(newUser: UserInsertSchema) {
@@ -75,6 +87,30 @@ export class UsersRepository {
         })
         .returning()
         .then((d) => d[0]);
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  
+
+  public async getByFilter(query: string) {
+    try {
+      return await this.db.query.users.findMany({
+        orderBy: asc(users.fullName),
+        columns: {
+          id: true,
+          fullName: true,
+          profilePhotoPath: true,
+          username: true,
+          email: true,
+        },
+        where: or(
+          ilike(users.fullName, `%${query}%`),
+          ilike(users.username, `%${query}%`),
+          ilike(users.email, `%${query}%`)
+        ),
+      });
     } catch (err) {
       return undefined;
     }

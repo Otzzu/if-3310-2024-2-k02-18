@@ -20,6 +20,8 @@ app.doc("/doc", {
     { name: "auth", description: "Auth API" },
     { name: "profile", description: "Profile API" },
     { name: "feed", description: "Feed API" },
+    { name: "user", description: "User API" },
+    { name: "connection", description: "Connection API" },
   ],
 });
 

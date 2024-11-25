@@ -1,0 +1,127 @@
+import { connectionService } from "../lib/container.js";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import {
+  deleteConnectionRoute,
+  reqConnectionRoute,
+} from "../route/connection.route.js";
+
+export function reqConnController(route: OpenAPIHono) {
+  route.openapi(reqConnectionRoute, async (c) => {
+    const { conn_user_id } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
+
+    if (conn_user_id === undefined || conn_user_id === null) {
+      return c.json(
+        {
+          success: false,
+          message: "Body request not valid",
+          error: {
+            fieldsError: {
+              conn_user_id: "conn_user_id is required",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const res = await connectionService.makeConnectionReq(
+      payload.userId,
+      conn_user_id
+    );
+
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    } else if (res.type === 2) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        400
+      );
+    } else if (res.type === 1) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        404
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success make connection request",
+        data: res.data,
+      },
+      200
+    );
+  });
+}
+
+export function deleteConnectionController(route: OpenAPIHono) {
+  route.openapi(deleteConnectionRoute, async (c) => {
+    const { from_id, to_id } = c.req.valid("json");
+
+    const err: any = {};
+
+    if (from_id === undefined || from_id === null) {
+      err.from_id = "from_id is required";
+    }
+
+    if (to_id === undefined || to_id === null) {
+      err.to_id = "to_id is required";
+    }
+
+    if (Object.keys.length !== 0) {
+      return c.json(
+        {
+          success: false,
+          message: "Body request not valid",
+          error: {
+            fieldsError: {
+              ...err,
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const res = await connectionService.deleteConn(from_id, to_id);
+
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    } else if (res.type === 1) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        404
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success delete connection request",
+      },
+      200
+    );
+  });
+}

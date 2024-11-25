@@ -1,8 +1,7 @@
-import type { OpenAPIHono, z } from "@hono/zod-openapi";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 import { profileRoute, updateProfileRoute } from "../route/profile.route.js";
 import { profileService } from "../lib/container.js";
 import type { Variables } from "../index.js";
-import type { GetProfileResSchema } from "../schema/profile.schema.js";
 
 export function getProfileController(
   route: OpenAPIHono<{ Variables: Variables }>
@@ -66,6 +65,7 @@ export function getProfileController(
         success: true,
         message: "Get profile data successfull",
         body: {
+          id: resData.id,
           username: resData.username,
           name: resData.fullName,
           work_history: resData.workHistory,
@@ -84,12 +84,11 @@ export function updateProfileController(route: OpenAPIHono) {
   route.openapi(updateProfileRoute, async (c) => {
     const { user_id } = c.req.valid("param");
     const payload = c.get("jwtPayload");
-    console.log("test ", user_id);
     if (!user_id) {
       return c.json(
         {
           success: false,
-          message: "Post id not given in url!!",
+          message: "User id not given in url!!",
           error: {
             fieldsError: {
               user_id: "user_id is required.",

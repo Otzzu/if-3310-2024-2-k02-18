@@ -58,9 +58,7 @@ export function createFeedController(route: OpenAPIHono) {
       {
         success: true,
         message: "Create feed successfull",
-        body: {
-          data: newFeed,
-        },
+        body: newFeed,
       },
       200
     );
@@ -156,9 +154,7 @@ export function updateFeedController(route: OpenAPIHono) {
       {
         success: true,
         message: "Update feed successfull",
-        body: {
-          data: newFeed.data!,
-        },
+        body: newFeed.data!,
       },
       200
     );
@@ -221,9 +217,7 @@ export function deleteFeedController(route: OpenAPIHono) {
       {
         success: true,
         message: "Delete feed successfull",
-        body: {
-          data: deletedFeed.data!,
-        },
+        body: deletedFeed.data!,
       },
       200
     );
@@ -271,9 +265,10 @@ export function getFeedController(route: OpenAPIHono) {
     return c.json(
       {
         success: true,
-        message: "Delete feed successfull",
+        message: "Get feed successfull",
         body: {
           data: feeds,
+          nextCursor: feeds.length > 0 ? feeds[-1].id! : undefined,
         },
       },
       200
