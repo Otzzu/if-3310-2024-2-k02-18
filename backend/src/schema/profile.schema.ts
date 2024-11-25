@@ -10,6 +10,9 @@ export const ParamsProfileSchema = z.object({
       param: {
         name: "user_id",
         in: "path",
+        schema: {
+          type: "number",
+        },
       },
       example: "1",
     }),

@@ -1,6 +1,7 @@
 import { and, count, eq, or } from "drizzle-orm";
 import type { Database } from "../db/index.js";
 import { connection } from "../db/schema.js";
+import type { InsertConnReqSchema } from "../schema/connection.schema.js";
 
 export class ConnectionRepository {
   public constructor(private db: Database) {}
@@ -55,4 +56,21 @@ export class ConnectionRepository {
       return undefined;
     }
   }
+
+  public async create(data: InsertConnReqSchema) {
+    try {
+      return await this.db
+        .insert(connection)
+        .values({
+          ...data,
+          createdAt: new Date().toISOString(),
+        })
+        .returning()
+        .then((d) => d[0]);
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  
 }

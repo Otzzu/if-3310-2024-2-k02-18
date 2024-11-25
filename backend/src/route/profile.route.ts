@@ -22,7 +22,7 @@ export const profileRoute = createRoute({
   },
   // security: [
   //   {
-  //     Bearer: [],
+  //     CookieAuth: [],
   //   },
   // ],
   responses: {

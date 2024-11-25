@@ -1,7 +1,9 @@
 import { connectionService } from "../lib/container.js";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import {
+  acceptConnectionRoute,
   deleteConnectionRoute,
+  rejectConnectionRoute,
   reqConnectionRoute,
 } from "../route/connection.route.js";
 
@@ -60,7 +62,7 @@ export function reqConnController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success make connection request",
-        data: res.data,
+        body: res.data!,
       },
       200
     );
@@ -119,7 +121,108 @@ export function deleteConnectionController(route: OpenAPIHono) {
     return c.json(
       {
         success: true,
-        message: "Success delete connection request",
+        message: "Success delete connection",
+        body: res.data!,
+      },
+      200
+    );
+  });
+}
+
+export function acceptConnectionController(route: OpenAPIHono) {
+  route.openapi(acceptConnectionRoute, async (c) => {
+    const { from_id } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
+    if (from_id === undefined || from_id === null) {
+      return c.json(
+        {
+          success: false,
+          message: "Body request not valid",
+          error: {
+            fieldsError: {
+              from_id: "form_id is required",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const res = await connectionService.acceptConnReq(from_id, payload.user_id);
+
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    } else if (res.type === 1) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        404
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success accept connection request",
+        body: res.data!,
+      },
+      200
+    );
+  });
+}
+
+export function rejectConnectionController(route: OpenAPIHono) {
+  route.openapi(rejectConnectionRoute, async (c) => {
+    const { from_id } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
+    if (from_id === undefined || from_id === null) {
+      return c.json(
+        {
+          success: false,
+          message: "Body request not valid",
+          error: {
+            fieldsError: {
+              from_id: "form_id is required",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const res = await connectionService.rejectConnReq(from_id, payload.user_id);
+
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    } else if (res.type === 1) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        404
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success reject connection request",
+        body: res.data!,
       },
       200
     );

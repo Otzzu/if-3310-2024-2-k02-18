@@ -7,6 +7,7 @@ import { changeResJWTAuth } from "../middleware/default.middleware.js";
 import type { Variables } from "../index.js";
 import { publicUserRouter, userRouter } from "./users.route.js";
 import { connectionRouter } from "./connection.route.js";
+import "dotenv/config";
 
 export function apiRouter() {
   const apiRoute = new OpenAPIHono<{ Variables: Variables }>();
@@ -20,14 +21,15 @@ export function apiRouter() {
     changeResJWTAuth,
     jwt({
       secret: process.env.JWT_SECRET,
-      cookie: "auth_token"
+      cookie: "auth_token",
+      alg: "HS512",
     })
   );
 
   unprotectedRoute.route("/", authRouter());
   unprotectedRoute.route("/profile", getProfileRouter());
   unprotectedRoute.route("/user", publicUserRouter());
-  
+
   protectedRoute.route("/feed", feedRouter());
   protectedRoute.route("/profile", updateProfileRouter());
   protectedRoute.route("/user", userRouter());

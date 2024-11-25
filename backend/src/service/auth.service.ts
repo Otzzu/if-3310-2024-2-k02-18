@@ -1,6 +1,7 @@
 import { UsersRepository } from "../repository/users.repository.js";
 import * as bycrypt from "bcrypt";
 import { sign } from "hono/jwt";
+import "dotenv/config";
 
 export class AuthService {
   public constructor(private userRepo: UsersRepository) {}
@@ -31,6 +32,7 @@ export class AuthService {
       nbf: currentTime,
     };
 
+    console.log("jwt", process.env.JWT_SECRET);
     const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
 
     return jwtToken;
@@ -75,16 +77,27 @@ export class AuthService {
 
     const passwordHash = await bycrypt.hash(password, 10);
 
-    const isCreated = await this.userRepo.create({
+    const userCreated = await this.userRepo.create({
       email,
       fullName: name,
       username,
       passwordHash,
     });
 
-    if (isCreated) {
+    if (userCreated) {
+      const currentTime = Math.floor(Date.now() / 1000);
+      const payload = {
+        userId: userCreated.id,
+        email: userCreated.email,
+        iat: currentTime,
+        exp: currentTime + 3600,
+        nbf: currentTime,
+      };
+
+      const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
       return {
         success: true,
+        data: jwtToken,
       };
     } else {
       return {

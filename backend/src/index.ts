@@ -20,15 +20,15 @@ app.doc("/doc", {
     { name: "auth", description: "Auth API" },
     { name: "profile", description: "Profile API" },
     { name: "feed", description: "Feed API" },
-    { name: "user", description: "User API" },
+    { name: "users", description: "User API" },
     { name: "connection", description: "Connection API" },
   ],
 });
 
-app.openAPIRegistry.registerComponent("securitySchemes", "Bearer", {
-  type: "http",
-  scheme: "bearer",
-  bearerFormat: "JWT",
+app.openAPIRegistry.registerComponent("securitySchemes", "CookieAuth", {
+  type: "apiKey",
+  in: "cookie",
+  name: "auth_token"
 });
 
 app.get("/swagger", swaggerUI({ url: "/doc" }));

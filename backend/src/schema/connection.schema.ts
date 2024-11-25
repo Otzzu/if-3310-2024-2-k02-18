@@ -11,7 +11,29 @@ export const DeleteConnReqSchema = z.object({
   to_id: z.number(),
 });
 
-export const InsertConnReqSchemaZod = createInsertSchema(connectionRequest).omit({
+export const ReqConnResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.object({
+    fromId: z.number(),
+    toId: z.number(),
+    createdAt: z.string(),
+  }),
+});
+
+export const AccRejReqConnResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.boolean(),
+});
+
+export const AcceptConnReqSchema = z.object({
+  from_id: z.number(),
+});
+
+export const InsertConnReqSchemaZod = createInsertSchema(
+  connectionRequest
+).omit({
   createdAt: true,
 });
 

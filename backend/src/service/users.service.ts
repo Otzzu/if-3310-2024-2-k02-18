@@ -40,7 +40,18 @@ export class UsersService {
       } else if (conn.user_toId.id === userId) {
         anotherConn = conn.user_toId;
       }
-      return anotherConn!;
+
+      const {
+        createdAt,
+        updatedAt,
+        passwordHash,
+        workHistory,
+        skills,
+        email,
+        username,
+        ...anotherConnMap
+      } = anotherConn!;
+      return anotherConnMap;
     });
 
     const {
@@ -49,6 +60,8 @@ export class UsersService {
       workHistory,
       username,
       email,
+      createdAt,
+      updatedAt,
       ...userDataMap
     } = userData;
 
@@ -76,7 +89,7 @@ export class UsersService {
     if (data === undefined) {
       return {
         type: 3,
-        error: "Failed get connection data",
+        error: "Failed get connection request data",
       };
     }
 
@@ -84,8 +97,8 @@ export class UsersService {
       passwordHash,
       skills,
       workHistory,
-      username,
-      email,
+      createdAt,
+      updatedAt,
       ...userDataMap
     } = userData;
 

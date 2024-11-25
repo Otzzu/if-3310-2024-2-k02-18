@@ -10,6 +10,7 @@ import { ErrResSchema } from "../schema/default.schema.js";
 import {
   createFeedController,
   deleteFeedController,
+  getFeedController,
   updateFeedController,
 } from "../controller/feed.controller.js";
 
@@ -19,7 +20,7 @@ export const createFeedRoute = createRoute({
   tags: ["feed"],
   security: [
     {
-      Bearer: [],
+      CookieAuth: [],
     },
   ],
   request: {
@@ -104,7 +105,7 @@ export const updateFeedRoute = createRoute({
   tags: ["feed"],
   security: [
     {
-      Bearer: [],
+      CookieAuth: [],
     },
   ],
   request: {
@@ -203,7 +204,7 @@ export const deleteFeedRoute = createRoute({
   tags: ["feed"],
   security: [
     {
-      Bearer: [],
+      CookieAuth: [],
     },
   ],
   request: {
@@ -288,25 +289,25 @@ export const deleteFeedRoute = createRoute({
 
 export const getFeedRoute = createRoute({
   method: "get",
-  path: "/{post_id}",
+  path: "/",
   tags: ["feed"],
   security: [
     {
-      Bearer: [],
+      CookieAuth: [],
     },
   ],
   request: {
-    params: GetFeedParamsSchema,
+    query: GetFeedParamsSchema,
   },
   responses: {
     200: {
-      description: "Delete feed successfull",
+      description: "Get feed successfull",
       content: {
         "application/json": {
           schema: GetFeedResSchema,
           example: {
             success: true,
-            message: "Delete feed succesfull.",
+            message: "Get feed succesfull.",
             body: {
               data: [
                 {
@@ -390,5 +391,6 @@ export function feedRouter() {
   createFeedController(feedRoute);
   updateFeedController(feedRoute);
   deleteFeedController(feedRoute);
+  getFeedController(feedRoute);
   return feedRoute;
 }

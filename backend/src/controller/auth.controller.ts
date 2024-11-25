@@ -127,12 +127,17 @@ export function registerController(route: OpenAPIHono) {
       }
     }
 
+    setCookie(c, "auth_token", res.data!, {
+      maxAge: 3600,
+      sameSite: "strict",
+    });
+
     return c.json(
       {
         message: "Register sucessfull",
         success: true,
         body: {
-          token: "token",
+          token: res.data!,
         },
       },
       200

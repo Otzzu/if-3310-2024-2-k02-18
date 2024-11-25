@@ -18,6 +18,20 @@ export type UserUpdateSchema = Omit<
   "id" | "createdAt" | "updatedAt" | "email" | "passwordHash"
 >;
 
+export const GetUsersSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.array(
+    z.object({
+      id: z.number(),
+      username: z.string(),
+      email: z.string(),
+      fullName: z.string().nullable(),
+      profilePhotoPath: z.string(),
+    })
+  ),
+});
+
 export const GetUsersParamsSchema = z.object({
   query: z
     .string()
@@ -26,18 +40,59 @@ export const GetUsersParamsSchema = z.object({
       param: {
         name: "query",
         in: "query",
+        required: false,
       },
       example: "otzzu",
     }),
 });
 
-
 export const GetConnectionParamsSchema = z.object({
   user_id: z.string().openapi({
     param: {
-      name: "query",
+      name: "user_id",
       in: "path",
+      schema: {
+        type: "number",
+      },
     },
     example: "1",
+  }),
+});
+
+export const GetUserConnResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.object({
+    user_connection: z.array(
+      z.object({
+        id: z.number(),
+        fullName: z.string().nullable(),
+        profilePhotoPath: z.string(),
+      })
+    ),
+    id: z.number(),
+    fullName: z.string().nullable(),
+    profilePhotoPath: z.string(),
+  }),
+});
+
+export const GetUserConnReqResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: z.object({
+    connection_req: z.array(
+      z.object({
+        id: z.number(),
+        username: z.string(),
+        email: z.string(),
+        fullName: z.string().nullable(),
+        profilePhotoPath: z.string(),
+      })
+    ),
+    id: z.number(),
+    username: z.string(),
+    email: z.string(),
+    fullName: z.string().nullable(),
+    profilePhotoPath: z.string(),
   }),
 });

@@ -1,13 +1,17 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   GetConnectionParamsSchema,
+  GetUserConnReqResSchema,
+  GetUserConnResSchema,
   GetUsersParamsSchema,
+  GetUsersSchema,
 } from "../schema/users.schema.js";
 import {
   getConnectionReqController,
   getUsersConnectionController,
   getUsersController,
 } from "../controller/users.controller.js";
+import { ErrResSchema } from "../schema/default.schema.js";
 
 export const getUsersRoute = createRoute({
   method: "get",
@@ -16,18 +20,46 @@ export const getUsersRoute = createRoute({
 
   security: [
     {
-      Bearer: [],
+      CookieAuth: [],
     },
   ],
   request: {
-    params: GetUsersParamsSchema,
+    query: GetUsersParamsSchema,
   },
   responses: {
     200: {
       description: "Success get users data",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: GetUsersSchema,
+          example: [
+            {
+              id: 1,
+              username: "john_doe",
+              email: "john.doe@example.com",
+              fullName: "John Doe",
+              profilePhotoPath: "/images/profiles/john.jpg",
+            },
+            {
+              id: 2,
+              username: "jane_doe",
+              email: "jane.doe@example.com",
+              fullName: null,
+              profilePhotoPath: "/images/profiles/jane.jpg",
+            },
+          ],
+        },
+      },
+    },
+    500: {
+      description: "Failed get users data",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Failed get users data",
+          },
         },
       },
     },
@@ -47,7 +79,28 @@ export const getUsersConnectionRoute = createRoute({
       description: "Success get connection data",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: GetUserConnResSchema,
+          example: {
+            success: true,
+            message: "Success get connection data",
+            body: {
+              user_connection: [
+                {
+                  id: 1,
+                  fullName: "John Doe",
+                  profilePhotoPath: "/images/profiles/john.jpg",
+                },
+                {
+                  id: 2,
+                  fullName: null,
+                  profilePhotoPath: "/images/profiles/jane.jpg",
+                },
+              ],
+              id: 10,
+              fullName: "Main User",
+              profilePhotoPath: "/images/profiles/main.jpg",
+            },
+          },
         },
       },
     },
@@ -55,15 +108,11 @@ export const getUsersConnectionRoute = createRoute({
       description: "Failed get connection data",
       content: {
         "application/json": {
-          schema: z.any(),
-        },
-      },
-    },
-    400: {
-      description: "Invalid given url",
-      content: {
-        "application/json": {
-          schema: z.any(),
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Failed get connection data",
+          },
         },
       },
     },
@@ -71,7 +120,28 @@ export const getUsersConnectionRoute = createRoute({
       description: "User not found",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "User not found",
+          },
+        },
+      },
+    },
+    400: {
+      description: "Invalid given url",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "user id not given in url!!",
+            error: {
+              fieldsError: {
+                user_id: "user_id is required.",
+              },
+            },
+          },
         },
       },
     },
@@ -82,24 +152,59 @@ export const getUsersConnectionReqRoute = createRoute({
   method: "get",
   path: "/{user_id}/connection_req",
   tags: ["users"],
-
+  security: [
+    {
+      CookieAuth: [],
+    },
+  ],
   request: {
     params: GetConnectionParamsSchema,
   },
   responses: {
     200: {
-      description: "Success get connection data",
+      description: "Success get connection request data",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: GetUserConnReqResSchema,
+          example: {
+            success: true,
+            message: "Success get connection request data",
+            body: {
+              connection_req: [
+                {
+                  id: 1,
+                  username: "john_doe",
+                  email: "john@example.com",
+                  fullName: "John Doe",
+                  profilePhotoPath: "/images/profiles/john.jpg",
+                },
+                {
+                  id: 2,
+                  username: "jane_doe",
+                  email: "jane@example.com",
+                  fullName: null,
+                  profilePhotoPath: "/images/profiles/jane.jpg",
+                },
+              ],
+              id: 10,
+              username: "main_user",
+              email: "main_user@example.com",
+              fullName: "Main User",
+              profilePhotoPath: "/images/profiles/main.jpg",
+            },
+          },
         },
       },
     },
     500: {
-      description: "Failed get connection data",
+      description: "Failed get connection request data",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Failed get connection request data",
+          },
         },
       },
     },
@@ -107,7 +212,11 @@ export const getUsersConnectionReqRoute = createRoute({
       description: "User not found",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "User not found",
+          },
         },
       },
     },
@@ -115,7 +224,16 @@ export const getUsersConnectionReqRoute = createRoute({
       description: "Invalid given url",
       content: {
         "application/json": {
-          schema: z.any(),
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "user id not given in url!!",
+            error: {
+              fieldsError: {
+                user_id: "user_id is required.",
+              },
+            },
+          },
         },
       },
     },

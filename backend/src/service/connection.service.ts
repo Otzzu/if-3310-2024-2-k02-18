@@ -79,13 +79,75 @@ export class ConnectionService {
     if (deletedData === undefined) {
       return {
         type: 3,
-        error: "Failed created connection request",
+        error: "Failed delete connection",
       };
     }
 
     return {
       type: 0,
-      data: deletedData
+      data: deletedData,
+    };
+  }
+
+  public async acceptConnReq(fromId: number, toId: number) {
+    const fromExist = await this.userRepo.findById(fromId);
+    if (!fromExist) {
+      return {
+        type: 1,
+        error: "User not found",
+      };
     }
+
+    const toExist = await this.userRepo.findById(toId);
+    if (!toExist) {
+      return {
+        type: 1,
+        error: "User to connect not found",
+      };
+    }
+    const success = await this.connReqRepo.accept(fromId, toId);
+
+    if (!success) {
+      return {
+        type: 3,
+        error: "Failed accept connection",
+      };
+    }
+
+    return {
+      type: 0,
+      data: success,
+    };
+  }
+
+  public async rejectConnReq(fromId: number, toId: number) {
+    const fromExist = await this.userRepo.findById(fromId);
+    if (!fromExist) {
+      return {
+        type: 1,
+        error: "User not found",
+      };
+    }
+
+    const toExist = await this.userRepo.findById(toId);
+    if (!toExist) {
+      return {
+        type: 1,
+        error: "User to connect not found",
+      };
+    }
+    const success = await this.connReqRepo.reject(fromId, toId);
+
+    if (!success) {
+      return {
+        type: 3,
+        error: "Failed reject connection",
+      };
+    }
+
+    return {
+      type: 0,
+      data: success,
+    };
   }
 }

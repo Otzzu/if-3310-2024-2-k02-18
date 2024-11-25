@@ -1,7 +1,7 @@
 import { and, count, eq, or } from "drizzle-orm";
 import type { Database } from "../db/index.js";
 import type { InsertConnReqSchema } from "../schema/connection.schema.js";
-import { connectionRequest } from "../db/schema.js";
+import { connection, connectionRequest } from "../db/schema.js";
 
 export class ConnectionRequestRepository {
   public constructor(private db: Database) {}
@@ -61,6 +61,78 @@ export class ConnectionRequestRepository {
       });
     } catch (err) {
       return undefined;
+    }
+  }
+
+  public async findByFromUserIdWithUser(userId: number) {
+    try {
+      return await this.db.query.connectionRequest.findMany({
+        where: eq(connectionRequest.fromId, userId),
+        with: {
+          user_fromId: true,
+        },
+      });
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  public async delete(fromId: number, toId: number) {
+    try {
+      return await this.db
+        .delete(connectionRequest)
+        .where(
+          and(
+            eq(connectionRequest.fromId, fromId),
+            eq(connectionRequest.toId, toId)
+          )
+        )
+        .returning()
+        .then((d) => d[0]);
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  public async accept(fromId: number, toId: number) {
+    try {
+      await this.db.transaction(async (tx) => {
+        await tx.insert(connection).values({
+          fromId,
+          toId,
+          createdAt: new Date().toISOString(),
+        });
+
+        await tx
+          .delete(connectionRequest)
+          .where(
+            and(
+              eq(connectionRequest.fromId, fromId),
+              eq(connectionRequest.toId, toId)
+            )
+          );
+      });
+
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  public async reject(fromId: number, toId: number) {
+    try {
+      await this.db
+        .delete(connectionRequest)
+        .where(
+          and(
+            eq(connectionRequest.fromId, fromId),
+            eq(connectionRequest.toId, toId)
+          )
+        );
+
+      return true;
+    } catch (err) {
+      return false;
     }
   }
 }

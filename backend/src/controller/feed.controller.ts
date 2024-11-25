@@ -226,7 +226,7 @@ export function deleteFeedController(route: OpenAPIHono) {
 
 export function getFeedController(route: OpenAPIHono) {
   route.openapi(getFeedRoute, async (c) => {
-    const { limit, cursor } = c.req.valid("param");
+    const { limit, cursor } = c.req.valid("query");
     const payload = c.get("jwtPayload");
 
     if (!limit) {

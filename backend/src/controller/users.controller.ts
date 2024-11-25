@@ -8,7 +8,7 @@ import { usersService } from "../lib/container.js";
 
 export function getUsersController(route: OpenAPIHono) {
   route.openapi(getUsersRoute, async (c) => {
-    const { query } = c.req.valid("param");
+    const { query } = c.req.valid("query");
     const data = await usersService.findByFilter(query || "");
 
     if (data === undefined) {
@@ -17,7 +17,7 @@ export function getUsersController(route: OpenAPIHono) {
           success: false,
           message: "Failed get users data",
         },
-        200
+        500
       );
     }
 
@@ -77,7 +77,7 @@ export function getUsersConnectionController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success get connection data",
-        body: data.data,
+        body: data.data!,
       },
       200
     );
@@ -128,7 +128,7 @@ export function getConnectionReqController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success get connection data",
-        body: res.data,
+        body: res.data!,
       },
       200
     );

@@ -33,6 +33,9 @@ export const UpdateFeedParamsSchema = z.object({
       param: {
         name: "post_id",
         in: "path",
+        schema: {
+          type: "number",
+        },
       },
       example: "1212121",
     }),
@@ -46,6 +49,9 @@ export const GetFeedParamsSchema = z.object({
       param: {
         name: "limit",
         in: "query",
+        schema: {
+          type: "number",
+        },
       },
       example: "10",
     }),
@@ -57,6 +63,9 @@ export const GetFeedParamsSchema = z.object({
         name: "cursor",
         in: "query",
         required: false,
+        schema: {
+          type: "number",
+        },
       },
       example: "10",
     }),
