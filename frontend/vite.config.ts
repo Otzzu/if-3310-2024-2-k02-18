@@ -4,13 +4,14 @@ import { defineConfig } from "vite";
 import { reactRouter } from "@react-router/dev/vite";
 import autoprefixer from "autoprefixer";
 import tailwindcss from "tailwindcss";
+import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
   css: {
     postcss: {
-      plugins: [autoprefixer, tailwindcss]
-    }
+      plugins: [autoprefixer, tailwindcss],
+    },
   },
   plugins: [reactRouter(), tsconfigPaths()],
   server: {
@@ -20,5 +21,10 @@ export default defineConfig({
     host: true,
     strictPort: true,
     port: 5173,
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
   },
 });
