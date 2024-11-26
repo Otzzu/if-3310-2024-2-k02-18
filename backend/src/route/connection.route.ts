@@ -21,6 +21,7 @@ export const checkConnRoute = createRoute({
   method: "get",
   path: "/check",
   tags: ["connection"],
+  operationId: "checkConnection",
   security: [
     {
       CookieAuth: [],
@@ -88,6 +89,7 @@ export const reqConnectionRoute = createRoute({
   method: "post",
   path: "/",
   tags: ["connection"],
+  operationId: "makeConnection",
   security: [
     {
       CookieAuth: [],
@@ -166,6 +168,7 @@ export const deleteConnectionRoute = createRoute({
   method: "delete",
   path: "/",
   tags: ["connection"],
+  operationId: "deleteConnection",
   security: [
     {
       CookieAuth: [],
@@ -245,6 +248,7 @@ export const acceptConnectionRoute = createRoute({
   method: "post",
   path: "/accept",
   tags: ["connection"],
+  operationId: "acceptConnection",
   security: [
     {
       CookieAuth: [],
@@ -324,6 +328,8 @@ export const rejectConnectionRoute = createRoute({
   method: "post",
   path: "/reject",
   tags: ["connection"],
+  operationId: "rejectConnection",
+
   security: [
     {
       CookieAuth: [],

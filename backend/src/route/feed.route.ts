@@ -18,6 +18,7 @@ export const createFeedRoute = createRoute({
   method: "post",
   path: "/",
   tags: ["feed"],
+  operationId: "createFeed",
   security: [
     {
       CookieAuth: [],
@@ -103,6 +104,8 @@ export const updateFeedRoute = createRoute({
   method: "put",
   path: "/{post_id}",
   tags: ["feed"],
+  operationId: "updateFeed",
+
   security: [
     {
       CookieAuth: [],
@@ -202,6 +205,8 @@ export const deleteFeedRoute = createRoute({
   method: "delete",
   path: "/{post_id}",
   tags: ["feed"],
+  operationId: "deleteFeed",
+
   security: [
     {
       CookieAuth: [],
@@ -291,6 +296,8 @@ export const getFeedRoute = createRoute({
   method: "get",
   path: "/",
   tags: ["feed"],
+  operationId: "getFeeds",
+
   security: [
     {
       CookieAuth: [],

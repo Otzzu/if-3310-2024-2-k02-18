@@ -1,0 +1,3620 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+      "version": "1.0.0",
+      "title": "Tubes 2 WBD API"
+    },
+    "tags": [
+      {
+        "name": "auth",
+        "description": "Auth API"
+      },
+      {
+        "name": "profile",
+        "description": "Profile API"
+      },
+      {
+        "name": "feed",
+        "description": "Feed API"
+      },
+      {
+        "name": "users",
+        "description": "User API"
+      },
+      {
+        "name": "connection",
+        "description": "Connection API"
+      }
+    ],
+    "components": {
+      "securitySchemes": {
+        "CookieAuth": {
+          "type": "apiKey",
+          "in": "cookie",
+          "name": "auth_token"
+        }
+      },
+      "schemas": {
+  
+      },
+      "parameters": {
+  
+      }
+    },
+    "paths": {
+      "/api/login": {
+        "post": {
+          "tags": [
+            "auth"
+          ],
+          "operationId": "login",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "password": {
+                      "type": "string",
+                      "minLength": 8,
+                      "maxLength": 10
+                    }
+                  },
+                  "required": [
+                    "identifier",
+                    "password"
+                  ]
+                },
+                "example": {
+                  "identifier": "otzzu",
+                  "password": "12345678"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Login successful",
+              "headers": {
+                "set-cookie": {
+                  "schema": {
+                    "type": "string",
+                    "example": "auth_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InVzZXIiLCJpYXQiOjE2NzQ0MDQwNjAsImV4cCI6MTY3NDQwNzY2MH0.m0FjKPrtbHJmQW8MSF5BGLOHkh6XqkfhXtFP5IwPXzI; SameSite=Strict; Max-Age=3600"
+                  },
+                  "required": true
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "token"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Login successful",
+                    "body": {
+                      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqb2huX2RvZSIsImVtYWlsIjoiam9obi5kb2VAZXhhbXBsZS5jb20iLCJpYXQiOjE2NzQ0MDMwNjAsImV4cCI6MTY3NDQwNjY2MH0.7XPrR-JXa8OVhFbHI5P_AplrNQax9qrqDnWf8v9M_sI"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Identifer or password empty",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Login failed!!",
+                    "error": {
+                      "fieldErrors": {
+                        "identifier": "Identifier is required",
+                        "password": "Password is required"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Invalid credentials",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Invalid credentials."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/register": {
+        "post": {
+          "tags": [
+            "auth"
+          ],
+          "operationId": "register",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "password": {
+                      "type": "string",
+                      "minLength": 8,
+                      "maxLength": 10
+                    }
+                  },
+                  "required": [
+                    "username",
+                    "email",
+                    "name",
+                    "password"
+                  ]
+                },
+                "example": {
+                  "username": "otzzu",
+                  "password": "12345678",
+                  "email": "tes@gmail.com",
+                  "name": "mesach harmasendro"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Register successful and auto login",
+              "headers": {
+                "set-cookie": {
+                  "schema": {
+                    "type": "string",
+                    "example": "auth_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InVzZXIiLCJpYXQiOjE2NzQ0MDQwNjAsImV4cCI6MTY3NDQwNzY2MH0.m0FjKPrtbHJmQW8MSF5BGLOHkh6XqkfhXtFP5IwPXzI; SameSite=Strict; Max-Age=3600"
+                  },
+                  "required": true
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "token"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Register successful",
+                    "body": {
+                      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqb2huX2RvZSIsImVtYWlsIjoiam9obi5kb2VAZXhhbXBsZS5jb20iLCJpYXQiOjE2NzQ0MDMwNjAsImV4cCI6MTY3NDQwNjY2MH0.7XPrR-JXa8OVhFbHI5P_AplrNQax9qrqDnWf8v9M_sI"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "There some input data that not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Register failed!!",
+                    "error": {
+                      "fieldErrors": {
+                        "username": "Username required.",
+                        "password": "Password length must between 8-10",
+                        "email": "Email has been used"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Error create user",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Register failed!!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/profile/{user_id}": {
+        "get": {
+          "tags": [
+            "profile"
+          ],
+          "operationId": "getProfile",
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "user_id",
+              "in": "path"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Login successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "username": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "work_history": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "skills": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "profile_photo": {
+                            "type": "string"
+                          },
+                          "connection_count": {
+                            "type": "number"
+                          },
+                          "relevant_posts": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                },
+                                "createdAt": {
+                                  "type": "string"
+                                },
+                                "updatedAt": {
+                                  "type": "string"
+                                },
+                                "content": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "createdAt",
+                                "updatedAt",
+                                "content",
+                                "userId"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "connection_count",
+                          "relevant_posts"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "examples": {
+                    "2": {
+                      "success": true,
+                      "message": "Login successful",
+                      "body": {
+                        "name": "John Doe",
+                        "connection_count": 150,
+                        "profile_photo": "/images/profiles/johndoe.jpg"
+                      }
+                    },
+                    "3": {
+                      "success": true,
+                      "message": "Login successful",
+                      "body": {
+                        "name": "John Doe",
+                        "work_history": "Software Engineer at Company A; Senior Developer at Company B",
+                        "connection_count": 150,
+                        "profile_photo": "/images/profiles/johndoe.jpg"
+                      }
+                    },
+                    "4": {
+                      "success": true,
+                      "message": "Login successful",
+                      "body": {
+                        "username": "johndoe",
+                        "fullName": "John Doe",
+                        "work_history": "Software Engineer at Company A; Senior Developer at Company B",
+                        "skills": "JavaScript, React, Node.js",
+                        "connection_count": 150,
+                        "profile_photo": "/images/profiles/johndoe.jpg",
+                        "relevant_posts": [
+                          {
+                            "content": "This is my first post!",
+                            "id": 1,
+                            "createdAt": "2023-11-23T14:35:42.123Z",
+                            "updatedAt": "2023-11-23T14:40:00.000Z",
+                            "userId": 1
+                          },
+                          {
+                            "content": "Loving my journey as a developer.",
+                            "id": 2,
+                            "createdAt": "2023-11-23T15:00:00.000Z",
+                            "updatedAt": "2023-11-23T15:10:00.000Z",
+                            "userId": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid input data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Post id not given in url!!",
+                    "error": {
+                      "fieldErrors": {
+                        "user_id": "user_id is required."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized invalid jwt",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unautorized!!"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "User not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed get profile data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error get profile data"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "profile"
+          ],
+          "operationId": "updateProfile",
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "user_id",
+              "in": "path"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "profile_photo": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "work_history": {
+                      "type": "string"
+                    },
+                    "skills": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "username",
+                    "name",
+                    "profile_photo",
+                    "work_history",
+                    "skills"
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Update profile successfull",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "username": {
+                            "type": "string",
+                            "maxLength": 255
+                          },
+                          "email": {
+                            "type": "string",
+                            "maxLength": 255
+                          },
+                          "fullName": {
+                            "type": "string",
+                            "nullable": true,
+                            "maxLength": 255
+                          },
+                          "workHistory": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "skills": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "profilePhotoPath": {
+                            "type": "string",
+                            "maxLength": 255
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "username",
+                          "email",
+                          "fullName",
+                          "workHistory",
+                          "skills",
+                          "profilePhotoPath",
+                          "createdAt",
+                          "updatedAt"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Update profile succesfull.",
+                    "body": {
+                      "data": {
+                        "id": 1,
+                        "username": "john_doe",
+                        "email": "john.doe@example.com",
+                        "fullName": "John Doe",
+                        "workHistory": "Worked at Company A for 3 years.",
+                        "skills": "JavaScript, React, Node.js",
+                        "profilePhotoPath": "/images/profiles/john_doe.jpg",
+                        "createdAt": "2023-11-23T14:35:42.123Z",
+                        "updatedAt": "2023-11-23T14:45:00.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Input data not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Input data invalid",
+                    "errot": {
+                      "fieldErrors": {
+                        "profile_photo": "File type is not allowed (jpg, png, jpeg)"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Cannot update profile for unauthorized user or trying to update a profile that doesn't belong to him/her",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unauthorized!!"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "No user found with the id given",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User not found!!"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed update profile",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error updated profile!!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/user/{user_id}/connection": {
+        "get": {
+          "tags": [
+            "users"
+          ],
+          "operationId": "getUserConnections",
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "user_id",
+              "in": "path"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success get connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "user_connection": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                },
+                                "username": {
+                                  "type": "string"
+                                },
+                                "email": {
+                                  "type": "string",
+                                  "format": "email"
+                                },
+                                "fullName": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "profilePhotoPath": {
+                                  "type": "string"
+                                },
+                                "fromId": {
+                                  "type": "number"
+                                },
+                                "toId": {
+                                  "type": "number"
+                                },
+                                "connCreatedAt": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "username",
+                                "email",
+                                "fullName",
+                                "profilePhotoPath",
+                                "fromId",
+                                "toId",
+                                "connCreatedAt"
+                              ]
+                            }
+                          },
+                          "id": {
+                            "type": "number"
+                          },
+                          "fullName": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "profilePhotoPath": {
+                            "type": "string"
+                          },
+                          "username": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email"
+                          }
+                        },
+                        "required": [
+                          "user_connection",
+                          "id",
+                          "fullName",
+                          "profilePhotoPath",
+                          "username",
+                          "email"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success get connection data",
+                    "body": {
+                      "user_connection": [
+                        {
+                          "id": 1,
+                          "username": "o",
+                          "email": "zes@gmail.com",
+                          "fullName": "John Doe",
+                          "profilePhotoPath": "/images/profiles/john.jpg",
+                          "fromId": 1,
+                          "toId": 10,
+                          "connCreatedAt": "2023-11-23T15:00:00.000Z"
+                        },
+                        {
+                          "id": 2,
+                          "username": "b",
+                          "email": "zes2@gmail.com",
+                          "fullName": null,
+                          "profilePhotoPath": "/images/profiles/jane.jpg",
+                          "fromId": 10,
+                          "toId": 2,
+                          "connCreatedAt": "2023-11-23T15:00:00.000Z"
+                        }
+                      ],
+                      "id": 10,
+                      "fullName": "Main User",
+                      "profilePhotoPath": "/images/profiles/main.jpg",
+                      "username": "r",
+                      "email": "zes2e@gmail.com"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid given url",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "user id not given in url!!",
+                    "error": {
+                      "fieldErrors": {
+                        "user_id": "user_id is required."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "User not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed get connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed get connection data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/feed": {
+        "post": {
+          "tags": [
+            "feed"
+          ],
+          "operationId": "createFeed",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 230
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ]
+                },
+                "example": {
+                  "content": "Ini contoh"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Create feed successfull",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdAt",
+                          "updatedAt",
+                          "content",
+                          "userId"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Create feed succesfull.",
+                    "body": {
+                      "id": 1,
+                      "content": "ini contoh",
+                      "createdAt": "2023-11-23T14:35:42.123Z",
+                      "updatedAt": "2023-11-23T14:35:42.123Z",
+                      "userId": 2
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Input data not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Input data not valid!!",
+                    "error": {
+                      "fieldErrors": {
+                        "content": "Content must be less than 230"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Cannot create feed for unauthorized user",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unauthorized!!"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed create feed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error created feed!!"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "tags": [
+            "feed"
+          ],
+          "operationId": "getFeeds",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "limit",
+              "in": "query"
+            },
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": false,
+              "name": "cursor",
+              "in": "query"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Get feed successfull",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "data": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "content": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "userId": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "userFullName": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "userUsername": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "userEmail": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "userProfile": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "content",
+                                "createdAt",
+                                "updatedAt",
+                                "userId",
+                                "userFullName",
+                                "userUsername",
+                                "userEmail",
+                                "userProfile"
+                              ]
+                            }
+                          },
+                          "nextCursor": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "data"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Get feed succesfull.",
+                    "body": {
+                      "data": [
+                        {
+                          "id": 5,
+                          "content": "ini contoh",
+                          "createdAt": "2023-11-23T14:35:42.123Z",
+                          "updatedAt": "2023-11-23T14:35:42.123Z",
+                          "userId": 2,
+                          "userFullName": "Mesach",
+                          "userUsername": "Otzzu",
+                          "userEmail": "tes@gmail.com",
+                          "userProfile": ""
+                        },
+                        {
+                          "id": 4,
+                          "content": "ini contoh 2",
+                          "createdAt": "2023-11-23T14:35:42.123Z",
+                          "updatedAt": "2023-11-23T14:35:42.123Z",
+                          "userId": 2,
+                          "userFullName": "Mesach",
+                          "userUsername": "Otzzu",
+                          "userEmail": "tes@gmail.com",
+                          "userProfile": ""
+                        }
+                      ],
+                      "nextCursor": 4
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Input url not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "query param not given!!",
+                    "error": {
+                      "fieldErrors": {
+                        "limit": "limit is required"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unauthorized!!"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed get feed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error get feed!!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/feed/{post_id}": {
+        "put": {
+          "tags": [
+            "feed"
+          ],
+          "operationId": "updateFeed",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "post_id",
+              "in": "path"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 230
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ]
+                },
+                "example": {
+                  "content": "Ini contoh"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Update feed successfull",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdAt",
+                          "updatedAt",
+                          "content",
+                          "userId"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Update feed succesfull.",
+                    "body": {
+                      "id": 1,
+                      "content": "ini contoh",
+                      "createdAt": "2023-11-23T14:35:42.123Z",
+                      "updatedAt": "2023-11-23T14:35:42.123Z",
+                      "userId": 2
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Input data not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Input data not valid!!",
+                    "error": {
+                      "fieldErrors": {
+                        "content": "Content must be less than 230"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him/her",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unauthorized!!"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "No feed found with the id given",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Feed not found!!"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed update feed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error updated feed!!"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "feed"
+          ],
+          "operationId": "deleteFeed",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "number"
+              },
+              "required": true,
+              "name": "post_id",
+              "in": "path"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Delete feed successfull",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdAt",
+                          "updatedAt",
+                          "content",
+                          "userId"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Delete feed succesfull.",
+                    "body": {
+                      "id": 1,
+                      "content": "ini contoh",
+                      "createdAt": "2023-11-23T14:35:42.123Z",
+                      "updatedAt": "2023-11-23T14:35:42.123Z",
+                      "userId": 2
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Input url not valid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Post id not given in url!!",
+                    "error": {
+                      "fieldErrors": {
+                        "post_id": "post_id is required"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Unauthorized!!"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "No feed found with the id given",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Feed not found!!"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed update feed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Error deleted feed!!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/user": {
+        "get": {
+          "tags": [
+            "users"
+          ],
+          "operationId": "getUsers",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "string",
+                "example": "otzzu"
+              },
+              "required": false,
+              "name": "query",
+              "in": "query"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success get users data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "number"
+                            },
+                            "username": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "fullName": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "profilePhotoPath": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "email",
+                            "fullName",
+                            "profilePhotoPath"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": [
+                    {
+                      "id": 1,
+                      "username": "john_doe",
+                      "email": "john.doe@example.com",
+                      "fullName": "John Doe",
+                      "profilePhotoPath": "/images/profiles/john.jpg"
+                    },
+                    {
+                      "id": 2,
+                      "username": "jane_doe",
+                      "email": "jane.doe@example.com",
+                      "fullName": null,
+                      "profilePhotoPath": "/images/profiles/jane.jpg"
+                    }
+                  ]
+                }
+              }
+            },
+            "500": {
+              "description": "Failed get users data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed get users data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/user/connection_req": {
+        "get": {
+          "tags": [
+            "users"
+          ],
+          "operationId": "getUserConnectionReqs",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success get connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "connection_req": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "number"
+                                },
+                                "username": {
+                                  "type": "string"
+                                },
+                                "email": {
+                                  "type": "string"
+                                },
+                                "fullName": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "profilePhotoPath": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "username",
+                                "email",
+                                "fullName",
+                                "profilePhotoPath"
+                              ]
+                            }
+                          },
+                          "id": {
+                            "type": "number"
+                          },
+                          "username": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "fullName": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "profilePhotoPath": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "connection_req",
+                          "id",
+                          "username",
+                          "email",
+                          "fullName",
+                          "profilePhotoPath"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success get connection request data",
+                    "body": {
+                      "connection_req": [
+                        {
+                          "id": 1,
+                          "username": "john_doe",
+                          "email": "john@example.com",
+                          "fullName": "John Doe",
+                          "profilePhotoPath": "/images/profiles/john.jpg"
+                        },
+                        {
+                          "id": 2,
+                          "username": "jane_doe",
+                          "email": "jane@example.com",
+                          "fullName": null,
+                          "profilePhotoPath": "/images/profiles/jane.jpg"
+                        }
+                      ],
+                      "id": 10,
+                      "username": "main_user",
+                      "email": "main_user@example.com",
+                      "fullName": "Main User",
+                      "profilePhotoPath": "/images/profiles/main.jpg"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid given url",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "user id not given in url!!",
+                    "error": {
+                      "fieldErrors": {
+                        "user_id": "user_id is required."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "User not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed get connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed get connection request data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/user/self": {
+        "get": {
+          "tags": [
+            "users"
+          ],
+          "operationId": "self",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success get users data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "username": {
+                            "type": "string",
+                            "maxLength": 255
+                          },
+                          "email": {
+                            "type": "string",
+                            "maxLength": 255
+                          },
+                          "fullName": {
+                            "type": "string",
+                            "nullable": true,
+                            "maxLength": 255
+                          },
+                          "profilePhotoPath": {
+                            "type": "string",
+                            "maxLength": 255
+                          }
+                        },
+                        "required": [
+                          "username",
+                          "email",
+                          "profilePhotoPath"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "success get self data",
+                    "body": {
+                      "id": 1,
+                      "username": "john_doe",
+                      "email": "john.doe@example.com",
+                      "fullName": "John Doe",
+                      "profilePhotoPath": "/images/profiles/john.jpg"
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Failed get users data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User not found"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/connection": {
+        "post": {
+          "tags": [
+            "connection"
+          ],
+          "operationId": "makeConnection",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "conn_user_id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "conn_user_id"
+                  ]
+                },
+                "example": {
+                  "conn_user_id": 33
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Success make request connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "fromId": {
+                            "type": "number"
+                          },
+                          "toId": {
+                            "type": "number"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "fromId",
+                          "toId",
+                          "createdAt"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success make connection request",
+                    "body": {
+                      "fromId": 1,
+                      "toId": 2,
+                      "createdAt": "2023-11-23T15:10:00.000Z"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid body request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "You have been make connection request with that user"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "User not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "User to connect not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed make request connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed created connection request"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "connection"
+          ],
+          "operationId": "deleteConnection",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from_id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "from_id"
+                  ]
+                },
+                "example": {
+                  "from_id": 1
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Success delete connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success delete connection",
+                    "body": true
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid body request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Body request not valid",
+                    "error": {
+                      "fieldErrors": {
+                        "from_id": "from_id is reuired"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Connection not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Connection between user not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed delete connection data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed delete connection"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/connection/accept": {
+        "post": {
+          "tags": [
+            "connection"
+          ],
+          "operationId": "acceptConnection",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from_id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "from_id"
+                  ]
+                },
+                "example": {
+                  "from_id": 1
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Success accept connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success accept connection request",
+                    "body": true
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid body request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Body request not valid",
+                    "error": {
+                      "fieldErrors": {
+                        "from_id": "from_id is reuired"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Connection request not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Connection request not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed accept connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed accept connection"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/connection/reject": {
+        "post": {
+          "tags": [
+            "connection"
+          ],
+          "operationId": "rejectConnection",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from_id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "from_id"
+                  ]
+                },
+                "example": {
+                  "from_id": 3
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Success reject connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success reject connection request",
+                    "body": true
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid body request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Body request not valid",
+                    "error": {
+                      "fieldErrors": {
+                        "from_id": "from_id is required"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Connection request not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Connection request not found"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed reject connection request data",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed reject connection"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/connection/check": {
+        "get": {
+          "tags": [
+            "connection"
+          ],
+          "operationId": "checkConnection",
+          "security": [
+            {
+              "CookieAuth": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from_id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "from_id"
+                  ]
+                },
+                "example": {
+                  "from_id": 1
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Success check connection",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message",
+                      "body"
+                    ]
+                  },
+                  "example": {
+                    "success": true,
+                    "message": "Success delete connection",
+                    "body": "CONNECT"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid body request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Body request not valid",
+                    "error": {
+                      "fieldErrors": {
+                        "from_id": "from_id is reuired"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Failed check connection",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "object",
+                        "properties": {
+                          "fieldErrors": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "message"
+                    ]
+                  },
+                  "example": {
+                    "success": false,
+                    "message": "Failed check connection"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
