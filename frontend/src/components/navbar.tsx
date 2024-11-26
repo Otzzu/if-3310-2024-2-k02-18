@@ -1,0 +1,186 @@
+import { Menu } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { NavLink } from "react-router";
+import { cn } from "@/lib/utils";
+import { SelfBodyRes } from "@/api";
+import userTemplate from "@/assets/user.png";
+import { Separator } from "./ui/separator";
+const NavItems = [
+  {
+    icon: (
+      <div className="w-6 h-6">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          data-supported-dps="24x24"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path d="M23 9v2h-2v7a3 3 0 01-3 3h-4v-6h-4v6H6a3 3 0 01-3-3v-7H1V9l11-7 5 3.18V2h3v5.09z"></path>
+        </svg>
+      </div>
+    ),
+    label: "Home",
+    href: "/",
+  },
+  {
+    icon: (
+      <div className="w-6 h-6">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          data-supported-dps="24x24"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path d="M12 16v6H3v-6a3 3 0 013-3h3a3 3 0 013 3zm5.5-3A3.5 3.5 0 1014 9.5a3.5 3.5 0 003.5 3.5zm1 2h-2a2.5 2.5 0 00-2.5 2.5V22h7v-4.5a2.5 2.5 0 00-2.5-2.5zM7.5 2A4.5 4.5 0 1012 6.5 4.49 4.49 0 007.5 2z"></path>
+        </svg>
+      </div>
+    ),
+    label: "Network",
+    href: "/network",
+  },
+  {
+    icon: (
+      <div className="w-6 h-6">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          data-supported-dps="24x24"
+          fill="currentColor"
+          width="24"
+          height="24"
+          focusable="false"
+        >
+          <path d="M16 4H8a7 7 0 000 14h4v4l8.16-5.39A6.78 6.78 0 0023 11a7 7 0 00-7-7zm-8 8.25A1.25 1.25 0 119.25 11 1.25 1.25 0 018 12.25zm4 0A1.25 1.25 0 1113.25 11 1.25 1.25 0 0112 12.25zm4 0A1.25 1.25 0 1117.25 11 1.25 1.25 0 0116 12.25z"></path>
+        </svg>
+      </div>
+    ),
+    label: "Messaging",
+    href: "/messaging",
+  },
+];
+
+export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
+  return (
+    <nav className="border-b border-[#00000020] bg-white fixed top-0 left-0 right-0 z-50">
+      <div className="max-w-[1100px] flex items-center justify-between px-4 py-2 mx-auto">
+        <a
+          href="#"
+          className="text-white bg-blue-600 font-bold text-[24px] px-1 py-0 rounded-md"
+        >
+          ur
+        </a>
+
+        <div className="flex-row hidden md:flex items-center gap-2">
+          {NavItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.href}
+              className={({ isActive }) =>
+                cn(
+                  "w-[60px] flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
+                  isActive && "text-[#000000e6]"
+                )
+              }
+            >
+              {item.icon}
+              <span className="text-xs">{item.label}</span>
+            </NavLink>
+          ))}
+          <Separator orientation="vertical" className="h-[40px] w-[2px] mx-3" />
+          {data ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="flex px-0 flex-col items-center h-full py-0 text-[#00000099] hover:text-[#000000e6] justify-between  "
+                >
+                  <img
+                    src={data?.profilePhotoPath || userTemplate}
+                    className="w-6 h-6 rounded-full "
+                  />
+                  <div className="flex text-xs flex-row justify-center items-center gap-[1px]">
+                    Me
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      data-supported-dps="16x16"
+                      fill="currentColor"
+                      focusable="false"
+                    >
+                      <path d="M8 11L3 6h10z" fill-rule="evenodd"></path>
+                    </svg>
+                  </div>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <NavLink to="/profile">View Profile</NavLink>
+                </DropdownMenuItem>
+                <DropdownMenuItem>Sign Out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <div className="flex items-center gap-3">
+              <NavLink
+                to="/login"
+                className="text-blue-600 border border-blue-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-100"
+              >
+                Sign In
+              </NavLink>
+              <NavLink
+                to="/register"
+                className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700"
+              >
+                Join Now
+              </NavLink>
+            </div>
+          )}
+        </div>
+
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden text-[#00000099] border-none outline-none"
+            >
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right">
+            <nav className="flex flex-col gap-4">
+              {NavItems.map((item) => (
+                <NavLink
+                  key={item.label}
+                  to={item.href}
+                  className="w-full justify-start text-[#00000099] hover:text-[#000000e6]"
+                >
+                  {item.icon}
+                  {item.label}
+                </NavLink>
+              ))}
+              <NavLink
+                to="/profile"
+                className="w-full justify-start text-[#00000099] hover:text-[#000000e6]"
+              >
+                <div className="w-4 h-4 rounded-full bg-[#dce6f1] mr-2" />
+                View Profile
+              </NavLink>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </nav>
+  );
+}

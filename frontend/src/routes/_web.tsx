@@ -1,3 +1,4 @@
+import Navbar from "@/components/navbar";
 import { client } from "@/lib/client";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet } from "react-router";
@@ -10,9 +11,7 @@ export default function Layout() {
 
   return (
     <div className="flex flex-col  items-center min-h-screen w-full pt-10">
-      <div className="absolute bg-blue-400 top-0 left-0 right-0">
-        ini navbar {query.isSuccess ? " ini udah login" : ""}
-      </div>
+      <Navbar data={query.isSuccess ? query.data.body : undefined} />
       <Outlet />
     </div>
   );
