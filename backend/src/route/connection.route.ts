@@ -2,6 +2,7 @@ import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   AcceptConnReqSchema,
   AccRejReqConnResSchema,
+  CheckConnResSchema,
   DeleteConnReqSchema,
   DeleteConnResSchema,
   ReqConnReqSchema,
@@ -10,10 +11,78 @@ import {
 import { ErrResSchema } from "../schema/default.schema.js";
 import {
   acceptConnectionController,
+  checkConnectionController,
   deleteConnectionController,
   rejectConnectionController,
   reqConnController,
 } from "../controller/connection.controller.js";
+
+export const checkConnRoute = createRoute({
+  method: "get",
+  path: "/check",
+  tags: ["connection"],
+  security: [
+    {
+      CookieAuth: [],
+    },
+  ],
+  request: {
+    body: {
+      content: {
+        "application/json": {
+          schema: AcceptConnReqSchema,
+          example: {
+            from_id: 1,
+          },
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: "Success check connection",
+      content: {
+        "application/json": {
+          schema: CheckConnResSchema,
+          example: {
+            success: true,
+            message: "Success delete connection",
+            body: "CONNECT",
+          },
+        },
+      },
+    },
+    400: {
+      description: "Invalid body request",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Body request not valid",
+            error: {
+              fieldErrors: {
+                from_id: "from_id is reuired",
+              },
+            },
+          },
+        },
+      },
+    },
+    500: {
+      description: "Failed check connection",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Failed check connection",
+          },
+        },
+      },
+    },
+  },
+});
 
 export const reqConnectionRoute = createRoute({
   method: "post",
@@ -106,10 +175,9 @@ export const deleteConnectionRoute = createRoute({
     body: {
       content: {
         "application/json": {
-          schema: DeleteConnReqSchema,
+          schema: AcceptConnReqSchema,
           example: {
             from_id: 1,
-            to_id: 3,
           },
         },
       },
@@ -163,7 +231,6 @@ export const deleteConnectionRoute = createRoute({
             message: "Body request not valid",
             error: {
               fieldErrors: {
-                to_id: "to_id is reuired",
                 from_id: "from_id is reuired",
               },
             },
@@ -339,5 +406,6 @@ export function connectionRouter() {
   deleteConnectionController(connectionRoute);
   acceptConnectionController(connectionRoute);
   rejectConnectionController(connectionRoute);
+  checkConnectionController(connectionRoute);
   return connectionRoute;
 }

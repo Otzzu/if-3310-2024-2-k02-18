@@ -5,13 +5,60 @@ import {
   GetUserConnResSchema,
   GetUsersParamsSchema,
   GetUsersSchema,
+  SelfResSchema,
 } from "../schema/users.schema.js";
 import {
   getConnectionReqController,
+  getSelfController,
   getUsersConnectionController,
   getUsersController,
 } from "../controller/users.controller.js";
 import { ErrResSchema } from "../schema/default.schema.js";
+
+export const getSelfRoute = createRoute({
+  method: "get",
+  path: "/self",
+  tags: ["users"],
+
+  security: [
+    {
+      CookieAuth: [],
+    },
+  ],
+  responses: {
+    200: {
+      description: "Success get users data",
+      content: {
+        "application/json": {
+          schema: SelfResSchema,
+          example: {
+            success: true,
+            message: "success get self data",
+            body: {
+              id: 1,
+              username: "john_doe",
+              email: "john.doe@example.com",
+              fullName: "John Doe",
+              profilePhotoPath: "/images/profiles/john.jpg",
+            },
+          },
+        },
+      },
+    },
+    404: {
+      description: "Failed get users data",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "User not found",
+          },
+        },
+      },
+    },
+  },
+});
 
 export const getUsersRoute = createRoute({
   method: "get",
@@ -253,6 +300,7 @@ export function userRouter() {
   const userRoute = new OpenAPIHono();
   getUsersController(userRoute);
   getConnectionReqController(userRoute);
+  getSelfController(userRoute);
   return userRoute;
 }
 

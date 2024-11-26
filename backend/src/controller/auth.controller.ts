@@ -48,6 +48,7 @@ export function loginController(route: OpenAPIHono) {
     setCookie(c, "auth_token", token, {
       maxAge: 3600,
       sameSite: "strict",
+      httpOnly: true,
     });
 
     return c.json(
@@ -130,6 +131,7 @@ export function registerController(route: OpenAPIHono) {
     setCookie(c, "auth_token", res.data!, {
       maxAge: 3600,
       sameSite: "strict",
+      httpOnly: true,
     });
 
     return c.json(

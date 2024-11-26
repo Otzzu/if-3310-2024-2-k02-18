@@ -2,6 +2,7 @@ import { connectionService } from "../lib/container.js";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import {
   acceptConnectionRoute,
+  checkConnRoute,
   deleteConnectionRoute,
   rejectConnectionRoute,
   reqConnectionRoute,
@@ -80,16 +81,13 @@ export function reqConnController(route: OpenAPIHono) {
 
 export function deleteConnectionController(route: OpenAPIHono) {
   route.openapi(deleteConnectionRoute, async (c) => {
-    const { from_id, to_id } = c.req.valid("json");
+    const { from_id } = c.req.valid("json");
+    const payload = c.get("jwtPayload");
 
     const err: any = {};
 
     if (from_id === undefined || from_id === null) {
       err.from_id = "from_id is required";
-    }
-
-    if (to_id === undefined || to_id === null) {
-      err.to_id = "to_id is required";
     }
 
     if (Object.keys(err).length !== 0) {
@@ -107,7 +105,7 @@ export function deleteConnectionController(route: OpenAPIHono) {
       );
     }
 
-    const res = await connectionService.deleteConn(from_id, to_id);
+    const res = await connectionService.deleteConn(from_id, payload.userId);
 
     if (res.type === 3) {
       return c.json(
@@ -181,6 +179,51 @@ export function acceptConnectionController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success accept connection request",
+        body: res.data!,
+      },
+      200
+    );
+  });
+}
+
+export function checkConnectionController(route: OpenAPIHono) {
+  route.openapi(checkConnRoute, async (c) => {
+    const payload = c.get("jwtPayload");
+    const { from_id } = c.req.valid("json");
+    if (from_id === undefined || from_id === null) {
+      return c.json(
+        {
+          success: false,
+          message: "Body request not valid",
+          error: {
+            fieldErrors: {
+              from_id: "form_id is required",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const res = await connectionService.checkConnection(
+      payload.userId,
+      from_id
+    );
+
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success check connection",
         body: res.data!,
       },
       200

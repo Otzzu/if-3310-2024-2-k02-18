@@ -135,6 +135,38 @@ export class ConnectionService {
     };
   }
 
+  public async checkConnection(userId1: number, userId2: number) {
+    const res = await this.connRepo.findByTwoUserId(userId1, userId2);
+
+    if (res === undefined) {
+      return {
+        type: 3,
+        error: "Failed check connection",
+      };
+    }
+
+    if (res.length === 2) {
+      return {
+        type: 0,
+        data: "CONNECT",
+      };
+    }
+
+    const res2 = await this.connReqRepo.findByTwoUserId(userId1, userId2);
+
+    if (res2) {
+      return {
+        type: 0,
+        data: "PENDING",
+      };
+    }
+
+    return {
+      type: 0,
+      data: "UNCONNECT",
+    };
+  }
+
   public async rejectConnReq(fromId: number, toId: number) {
     const fromExist = await this.userRepo.findById(fromId);
     if (!fromExist) {

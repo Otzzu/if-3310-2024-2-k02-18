@@ -13,6 +13,10 @@ export class UsersService {
     return await this.userRepo.getByFilter(query);
   }
 
+  public async findById(id: number) {
+    return await this.userRepo.findById(id);
+  }
+
   public async findByUserIdWithConnection(userId: number) {
     const userData = await this.userRepo.findById(userId);
 

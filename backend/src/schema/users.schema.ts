@@ -3,6 +3,19 @@ import { users } from "../db/schema.js";
 import { z } from "zod";
 
 const UserZodSchema = createInsertSchema(users);
+const SelfSchema = UserZodSchema.omit({
+  createdAt: true,
+  updatedAt: true,
+  passwordHash: true,
+  skills: true,
+  workHistory: true,
+});
+
+export const SelfResSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  body: SelfSchema,
+});
 export type UserInsertSchema = Omit<
   z.infer<typeof UserZodSchema>,
   | "id"

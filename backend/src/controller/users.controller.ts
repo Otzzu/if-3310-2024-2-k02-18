@@ -1,10 +1,43 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import {
+  getSelfRoute,
   getUsersConnectionReqRoute,
   getUsersConnectionRoute,
   getUsersRoute,
 } from "../route/users.route.js";
 import { usersService } from "../lib/container.js";
+
+export function getSelfController(route: OpenAPIHono) {
+  route.openapi(getSelfRoute, async (c) => {
+    const payload = c.get("jwtPayload");
+    const data = await usersService.findById(payload.userId);
+
+    if (data === undefined) {
+      return c.json(
+        {
+          success: false,
+          message: "Self data not found",
+        },
+        404
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "success get self data",
+        body: {
+          id: data.id,
+          email: data.email,
+          username: data.email,
+          fullName: data.fullName,
+          profilePhotoPath: data.profilePhotoPath,
+        },
+      },
+      200
+    );
+  });
+}
 
 export function getUsersController(route: OpenAPIHono) {
   route.openapi(getUsersRoute, async (c) => {
