@@ -15,14 +15,13 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/cient";
+import { ErrBodyRes } from "@/api";
+import { useNavigate } from "react-router";
 
 const formSchema = z.object({
-  emailUsername: z
-    .string()
-    .min(1, { message: "Identifier is required" })
-    .email({
-      message: "Please enter a valid email address.",
-    }),
+  identifier: z.string().min(1, { message: "Identifier is required" }).email({
+    message: "Please enter a valid email address.",
+  }),
   password: z
     .string()
     .min(8, {
@@ -39,23 +38,40 @@ const LoginForm: React.FC = () => {
       await queryClient.invalidateQueries({ queryKey: ["self"] });
     },
   });
+  const navigate = useNavigate();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      emailUsername: "",
+      identifier: "",
       password: "",
     },
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     console.log(values);
-    await query.mutateAsync({
+    const res = await query.mutateAsync({
       requestBody: {
-        identifier: values.emailUsername,
+        identifier: values.identifier,
         password: values.password,
       },
     });
+
+    if (!res.success) {
+      const resErr = res as ErrBodyRes;
+
+      form.setError("identifier", {
+        message: resErr.error?.fieldErrors?.identifier || resErr.message,
+      });
+      form.setError("password", {
+        message: resErr.error?.fieldErrors?.password || resErr.message,
+      });
+
+      return;
+    }
+
+    navigate("/");
+    return;
   };
 
   return (
@@ -111,7 +127,7 @@ const LoginForm: React.FC = () => {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormField
               control={form.control}
-              name="emailUsername"
+              name="identifier"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Email or Username</FormLabel>

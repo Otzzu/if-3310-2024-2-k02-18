@@ -10,6 +10,11 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
+export type { ErrBodyRes } from './models/ErrBodyRes';
+export type { LoginBodyReq } from './models/LoginBodyReq';
+export type { LoginBodyRes } from './models/LoginBodyRes';
+export type { RegisterBodyReq } from './models/RegisterBodyReq';
+
 export { AuthService } from './services/AuthService';
 export { ConnectionService } from './services/ConnectionService';
 export { FeedService } from './services/FeedService';

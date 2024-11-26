@@ -1,4 +1,13 @@
 import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from "@/components/ui/form";
 
 type FormData = {
   username: string;
@@ -9,50 +18,31 @@ type FormData = {
 };
 
 const RegisterPage: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    username: "",
-    email: "",
-    name: "",
-    password: "",
-    confirmPassword: "",
+  const methods = useForm<FormData>({
+    defaultValues: {
+      username: "",
+      email: "",
+      name: "",
+      password: "",
+      confirmPassword: "",
+    },
   });
 
-  const [errors, setErrors] = useState<Partial<FormData>>({});
+  const {
+    handleSubmit,
+    formState: { errors },
+    control,
+    watch,
+  } = methods;
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const onSubmit = (data: FormData) => {
+    console.log("Form submitted:", data);
   };
 
-  const validate = (): boolean => {
-    const newErrors: Partial<FormData> = {};
-
-    if (!formData.username) newErrors.username = "Username is required.";
-    if (!formData.email) {
-      newErrors.email = "Email is required.";
-    } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
-      newErrors.email = "Invalid email format.";
-    }
-    if (!formData.name) newErrors.name = "Name is required.";
-    if (!formData.password || formData.password.length < 8) {
-      newErrors.password = "Password must be at least 8 characters.";
-    }
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match.";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (validate()) {
-      console.log("Form submitted:", formData);
-    }
-  };
+  const password = watch("password");
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col justify-center items-center">
@@ -62,130 +52,151 @@ const RegisterPage: React.FC = () => {
         </a>
       </header>
       <main className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="username" className="block text-sm font-medium text-gray-700">
-              Username
-            </label>
-            <input
-              id="username"
+        <Form {...methods}>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
               name="username"
-              type="text"
-              value={formData.username}
-              onChange={handleChange}
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
-                errors.username ? "border-red-500" : "border-gray-300"
-              }`}
+              control={control}
+              rules={{ required: "Username is required." }}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Username</FormLabel>
+                  <FormControl>
+                    <input
+                      {...field}
+                      type="text"
+                      className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
+                        errors.username ? "border-red-500" : "border-gray-300"
+                      }`}
+                    />
+                  </FormControl>
+                  <FormMessage>{errors.username?.message}</FormMessage>
+                </FormItem>
+              )}
             />
-            {errors.username && (
-              <p className="text-red-500 text-sm mt-1">{errors.username}</p>
-            )}
-          </div>
 
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-              Email
-            </label>
-            <input
-              id="email"
+            <FormField
               name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
-                errors.email ? "border-red-500" : "border-gray-300"
-              }`}
+              control={control}
+              rules={{
+                required: "Email is required.",
+                pattern: {
+                  value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                  message: "Invalid email format.",
+                },
+              }}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <input
+                      {...field}
+                      type="email"
+                      className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
+                        errors.email ? "border-red-500" : "border-gray-300"
+                      }`}
+                    />
+                  </FormControl>
+                  <FormMessage>{errors.email?.message}</FormMessage>
+                </FormItem>
+              )}
             />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-            )}
-          </div>
 
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-              Full Name
-            </label>
-            <input
-              id="name"
+            <FormField
               name="name"
-              type="text"
-              value={formData.name}
-              onChange={handleChange}
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
-                errors.name ? "border-red-500" : "border-gray-300"
-              }`}
+              control={control}
+              rules={{ required: "Full name is required." }}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Full Name</FormLabel>
+                  <FormControl>
+                    <input
+                      {...field}
+                      type="text"
+                      className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
+                        errors.name ? "border-red-500" : "border-gray-300"
+                      }`}
+                    />
+                  </FormControl>
+                  <FormMessage>{errors.name?.message}</FormMessage>
+                </FormItem>
+              )}
             />
-            {errors.name && (
-              <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-            )}
-          </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-              Password (8+ characters)
-            </label>
-            <div className="relative">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                value={formData.password}
-                onChange={handleChange}
-                className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
-                  errors.password ? "border-red-500" : "border-gray-300"
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3 flex items-center text-blue-500 font-semibold"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">{errors.password}</p>
-            )}
-          </div>
+            <FormField
+              name="password"
+              control={control}
+              rules={{
+                required: "Password is required.",
+                minLength: { value: 8, message: "Password must be at least 8 characters." },
+              }}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Password</FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <input
+                        {...field}
+                        type={showPassword ? "text" : "password"}
+                        className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
+                          errors.password ? "border-red-500" : "border-gray-300"
+                        }`}
+                      />
+                    </FormControl>
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute inset-y-0 right-3 flex items-center text-blue-500 font-semibold"
+                    >
+                      {showPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
+                  <FormMessage>{errors.password?.message}</FormMessage>
+                </FormItem>
+              )}
+            />
 
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700"
+            <FormField
+              name="confirmPassword"
+              control={control}
+              rules={{
+                required: "Please confirm your password.",
+                validate: (value) => value === password || "Passwords do not match.",
+              }}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Confirm Password</FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <input
+                        {...field}
+                        type={showConfirmPassword ? "text" : "password"}
+                        className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
+                          errors.confirmPassword ? "border-red-500" : "border-gray-300"
+                        }`}
+                      />
+                    </FormControl>
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute inset-y-0 right-3 flex items-center text-blue-500 font-semibold"
+                    >
+                      {showConfirmPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
+                  <FormMessage>{errors.confirmPassword?.message}</FormMessage>
+                </FormItem>
+              )}
+            />
+
+            <button
+              type="submit"
+              className="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
             >
-              Confirm Password
-            </label>
-            <div className="relative">
-              <input
-                id="confirmPassword"
-                name="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm ${
-                  errors.confirmPassword ? "border-red-500" : "border-gray-300"
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-3 flex items-center text-blue-500 font-semibold"
-              >
-                {showConfirmPassword ? "Hide" : "Show"}
-              </button>
-            </div>
-            {errors.confirmPassword && (
-              <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
-            )}
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
-          >
-            Agree and Join
-          </button>
-        </form>
+              Agree and Join
+            </button>
+          </form>
+        </Form>
       </main>
       <footer className="mt-8 text-gray-500 text-sm">
         <span>LinkinPurry © 2024</span>

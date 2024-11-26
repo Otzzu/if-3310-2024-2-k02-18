@@ -2,28 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { LoginBodyReq } from '../models/LoginBodyReq';
+import type { LoginBodyRes } from '../models/LoginBodyRes';
+import type { RegisterBodyReq } from '../models/RegisterBodyReq';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class AuthService {
   constructor(public readonly httpRequest: BaseHttpRequest) {}
   /**
-   * @returns any Login successful
+   * @returns LoginBodyRes Login successful
    * @throws ApiError
    */
   public login({
     requestBody,
   }: {
-    requestBody?: {
-      identifier: string;
-      password: string;
-    },
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      token: string;
-    };
-  }> {
+    requestBody?: LoginBodyReq,
+  }): CancelablePromise<LoginBodyRes> {
     return this.httpRequest.request({
       method: 'POST',
       url: '/api/login',
@@ -36,25 +30,14 @@ export class AuthService {
     });
   }
   /**
-   * @returns any Register successful and auto login
+   * @returns LoginBodyRes Register successful and auto login
    * @throws ApiError
    */
   public register({
     requestBody,
   }: {
-    requestBody?: {
-      username: string;
-      email: string;
-      name: string;
-      password: string;
-    },
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      token: string;
-    };
-  }> {
+    requestBody?: RegisterBodyReq,
+  }): CancelablePromise<LoginBodyRes> {
     return this.httpRequest.request({
       method: 'POST',
       url: '/api/register',

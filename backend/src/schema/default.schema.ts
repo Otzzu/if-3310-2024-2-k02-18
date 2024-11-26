@@ -8,4 +8,4 @@ export const ErrResSchema = z.object({
       fieldErrors: z.record(z.string()).optional(),
     })
     .optional(),
-});
+}).openapi("ErrBodyRes");
