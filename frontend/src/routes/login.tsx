@@ -58,7 +58,7 @@ const LoginForm: React.FC = () => {
         </form>
         <div className="text-center mt-6 text-sm">
           New to LinkedIn?{" "}
-          <a href="/auth/register" className="text-blue-600 font-semibold">
+          <a href="register" className="text-blue-600 font-semibold">
             Join now
           </a>
         </div>
