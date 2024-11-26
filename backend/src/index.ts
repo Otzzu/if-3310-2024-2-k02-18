@@ -3,6 +3,7 @@ import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { apiRouter } from "./route/api.route.js";
 import "dotenv/config";
+import { cors } from "hono/cors";
 
 export type Variables = {
   levelAccess: number;
@@ -22,6 +23,16 @@ const app = new OpenAPIHono<{ Variables: Variables }>({
     }
   },
 });
+
+app.use(
+  "*",
+  cors({
+    origin:[ "http://localhost:5173", "http://localhost:3000"], 
+    allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], 
+    allowHeaders: ["Content-Type", "Authorization"],
+    credentials: true, 
+  })
+);
 
 app.doc("/doc", {
   openapi: "3.1.0",
@@ -44,7 +55,7 @@ app.openAPIRegistry.registerComponent("securitySchemes", "CookieAuth", {
   name: "auth_token",
 });
 
-app.get("/swagger", swaggerUI({ url: "/doc" }));
+app.get("/swagger", swaggerUI({ url: "/doc", withCredentials: true }));
 
 app.route("/api", apiRouter());
 

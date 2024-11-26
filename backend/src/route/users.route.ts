@@ -19,7 +19,7 @@ export const getSelfRoute = createRoute({
   method: "get",
   path: "/self",
   tags: ["users"],
-
+  operationId: "self",
   security: [
     {
       CookieAuth: [],
@@ -64,7 +64,7 @@ export const getUsersRoute = createRoute({
   method: "get",
   path: "/",
   tags: ["users"],
-
+  operationId: "getUsers",
   security: [
     {
       CookieAuth: [],
@@ -117,7 +117,7 @@ export const getUsersConnectionRoute = createRoute({
   method: "get",
   path: "/{user_id}/connection",
   tags: ["users"],
-
+  operationId: "getUserConnections",
   request: {
     params: GetConnectionParamsSchema,
   },
@@ -211,6 +211,7 @@ export const getUsersConnectionReqRoute = createRoute({
   method: "get",
   path: "/connection_req",
   tags: ["users"],
+  operationId: "getUserConnectionReqs",
   security: [
     {
       CookieAuth: [],

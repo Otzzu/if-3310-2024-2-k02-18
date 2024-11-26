@@ -17,6 +17,7 @@ export const profileRoute = createRoute({
   method: "get",
   path: "/{user_id}",
   tags: ["profile"],
+  operationId: "getProfile",
   request: {
     params: ParamsProfileSchema,
   },
@@ -145,6 +146,7 @@ export const updateProfileRoute = createRoute({
   method: "put",
   path: "/{user_id}",
   tags: ["profile"],
+  operationId: "updateProfile",
   request: {
     body: {
       content: {
