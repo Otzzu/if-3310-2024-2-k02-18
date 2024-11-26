@@ -3,6 +3,8 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import stylesheet from "./index.css?url";
 import { Route } from "./+types/root";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "./lib/cient";
 
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
@@ -31,5 +33,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Outlet />
+    </QueryClientProvider>
+  );
 }

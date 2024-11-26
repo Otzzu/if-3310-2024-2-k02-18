@@ -60,7 +60,7 @@ export class ProfileService {
     formData?: {
       username: string;
       name: string;
-      profile_photo: Blob;
+      profile_photo: (Blob | string);
       work_history: string;
       skills: string;
     },

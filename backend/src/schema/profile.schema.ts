@@ -21,9 +21,17 @@ export const ParamsProfileSchema = z.object({
 export const UpdateProfileReqSchema = z.object({
   username: z.string(),
   name: z.string(),
-  profile_photo: z
-    .union([z.instanceof(File), z.string()])
-    .openapi({ format: "binary", type: "string" }),
+  profile_photo: z.union([z.instanceof(File), z.string()]).openapi({
+    anyOf: [
+      {
+        type: "string",
+        format: "binary",
+      },
+      {
+        type: "string",
+      },
+    ],
+  }),
   work_history: z.string(),
   skills: z.string(),
   // description: z.string(),
