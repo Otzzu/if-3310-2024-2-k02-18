@@ -1,14 +1,26 @@
+import { useEffect } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { registerSW } from "virtual:pwa-register";
+import stylesheet from "./index.css?url";
+import { Route } from "./+types/root";
+
+export const links: Route.LinksFunction = () => [
+  { rel: "stylesheet", href: stylesheet },
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    registerSW({ immediate: true });
+  }, []);
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
+        {/* <script src="/registerSW.js"></script> */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+        
       </head>
       <body>
         {children}
