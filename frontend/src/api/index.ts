@@ -14,6 +14,7 @@ export type { ErrBodyRes } from './models/ErrBodyRes';
 export type { LoginBodyReq } from './models/LoginBodyReq';
 export type { LoginBodyRes } from './models/LoginBodyRes';
 export type { RegisterBodyReq } from './models/RegisterBodyReq';
+export type { SelfBodyRes } from './models/SelfBodyRes';
 
 export { AuthService } from './services/AuthService';
 export { ConnectionService } from './services/ConnectionService';

@@ -133,6 +133,52 @@
           "name",
           "password"
         ]
+      },
+      "SelfBodyRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "username": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "fullName": {
+                "type": "string",
+                "nullable": true,
+                "maxLength": 255
+              },
+              "profilePhotoPath": {
+                "type": "string",
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "username",
+              "email",
+              "profilePhotoPath"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "body"
+        ]
       }
     },
     "parameters": {
@@ -1889,50 +1935,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "body": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "number"
-                        },
-                        "username": {
-                          "type": "string",
-                          "maxLength": 255
-                        },
-                        "email": {
-                          "type": "string",
-                          "maxLength": 255
-                        },
-                        "fullName": {
-                          "type": "string",
-                          "nullable": true,
-                          "maxLength": 255
-                        },
-                        "profilePhotoPath": {
-                          "type": "string",
-                          "maxLength": 255
-                        }
-                      },
-                      "required": [
-                        "username",
-                        "email",
-                        "profilePhotoPath"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "success",
-                    "message",
-                    "body"
-                  ]
+                  "$ref": "#/components/schemas/SelfBodyRes"
                 },
                 "example": {
                   "success": true,
@@ -1944,6 +1947,20 @@
                     "fullName": "John Doe",
                     "profilePhotoPath": "/images/profiles/john.jpg"
                   }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrBodyRes"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
                 }
               }
             }

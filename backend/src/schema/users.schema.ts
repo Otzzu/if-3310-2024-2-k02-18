@@ -15,7 +15,7 @@ export const SelfResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
   body: SelfSchema,
-});
+}).openapi("SelfBodyRes");
 export type UserInsertSchema = Omit<
   z.infer<typeof UserZodSchema>,
   | "id"

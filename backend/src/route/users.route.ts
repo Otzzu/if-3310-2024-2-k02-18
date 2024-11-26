@@ -57,6 +57,18 @@ export const getSelfRoute = createRoute({
         },
       },
     },
+    401: {
+      description: "Unauthorized",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Unauthorized",
+          },
+        },
+      },
+    },
   },
 });
 

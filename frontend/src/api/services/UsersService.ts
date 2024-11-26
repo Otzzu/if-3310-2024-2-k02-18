@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { SelfBodyRes } from '../models/SelfBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class UsersService {
@@ -111,24 +112,15 @@ export class UsersService {
     });
   }
   /**
-   * @returns any Success get users data
+   * @returns SelfBodyRes Success get users data
    * @throws ApiError
    */
-  public self(): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id?: number;
-      username: string;
-      email: string;
-      fullName?: string | null;
-      profilePhotoPath: string;
-    };
-  }> {
+  public self(): CancelablePromise<SelfBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/user/self',
       errors: {
+        401: `Unauthorized`,
         404: `Failed get users data`,
       },
     });

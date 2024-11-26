@@ -27,10 +27,10 @@ const app = new OpenAPIHono<{ Variables: Variables }>({
 app.use(
   "*",
   cors({
-    origin:[ "http://localhost:5173", "http://localhost:3000"], 
-    allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], 
+    origin: "http://localhost:5173",
+    allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"],
     allowHeaders: ["Content-Type", "Authorization"],
-    credentials: true, 
+    credentials: true,
   })
 );
 

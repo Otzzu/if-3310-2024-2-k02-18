@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
-import { client, queryClient } from "@/lib/cient";
+import { client, queryClient } from "@/lib/client";
 import { ErrBodyRes } from "@/api";
 import { useNavigate } from "react-router";
 
@@ -33,9 +33,9 @@ const formSchema = z.object({
 const LoginForm: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const query = useMutation({
-    mutationFn: client.auth.login,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["self"] });
+    mutationFn: client.auth.login.bind(client.auth),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["self"] });
     },
   });
   const navigate = useNavigate();
@@ -49,7 +49,6 @@ const LoginForm: React.FC = () => {
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    console.log(values);
     const res = await query.mutateAsync({
       requestBody: {
         identifier: values.identifier,
@@ -60,12 +59,17 @@ const LoginForm: React.FC = () => {
     if (!res.success) {
       const resErr = res as ErrBodyRes;
 
-      form.setError("identifier", {
-        message: resErr.error?.fieldErrors?.identifier || resErr.message,
-      });
-      form.setError("password", {
-        message: resErr.error?.fieldErrors?.password || resErr.message,
-      });
+      if (resErr.error?.fieldErrors?.identifier) {
+        form.setError("identifier", {
+          message: resErr.error.fieldErrors.identifier,
+        });
+      }
+
+      if (resErr.error?.fieldErrors?.password) {
+        form.setError("password", {
+          message: resErr.error.fieldErrors.password,
+        });
+      }
 
       return;
     }
@@ -87,41 +91,6 @@ const LoginForm: React.FC = () => {
         <p className="text-sm text-gray-600 mb-6">
           Stay updated on your professional world
         </p>
-        {/* <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div className="relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-3 flex items-center text-blue-500 font-semibold"
-            >
-              {showPassword ? "Hide" : "Show"}
-            </button>
-          </div>
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
-          >
-            Sign in
-          </button>
-        </form> */}
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
