@@ -8,6 +8,7 @@ import {
 import { ErrResSchema } from "../schema/default.schema.js";
 import {
   loginController,
+  logoutController,
   registerController,
 } from "../controller/auth.controller.js";
 
@@ -153,11 +154,50 @@ export const registerRoute = createRoute({
   },
 });
 
+export const logoutRoute = createRoute({
+  method: "post",
+  path: "/logout",
+  tags: ["auth"],
+  operationId: "logout",
+  security: [
+    {
+      CookieAuth: [],
+    },
+  ],
+  responses: {
+    200: {
+      description: "Success logout user",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: true,
+            message: "Logout success",
+          },
+        },
+      },
+    },
+    400: {
+      description: "Logout failed no cookie",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Logout failed cookie not provided!!",
+          },
+        },
+      },
+    },
+  },
+});
+
 export function authRouter() {
   const authRoute = new OpenAPIHono();
 
   loginController(authRoute);
   registerController(authRoute);
+  logoutController(authRoute);
 
   return authRoute;
 }

@@ -24,6 +24,10 @@
     {
       "name": "connection",
       "description": "Connection API"
+    },
+    {
+      "name": "chat",
+      "description": "Chat API"
     }
   ],
   "components": {
@@ -134,6 +138,187 @@
           "password"
         ]
       },
+      "GetProfileBodyRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "username": {
+                "type": "string"
+              },
+              "fullName": {
+                "type": "string",
+                "nullable": true
+              },
+              "work_history": {
+                "type": "string",
+                "nullable": true
+              },
+              "skills": {
+                "type": "string",
+                "nullable": true
+              },
+              "profile_photo": {
+                "type": "string"
+              },
+              "connection_count": {
+                "type": "number"
+              },
+              "relevant_posts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "updatedAt",
+                    "content",
+                    "userId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "connection_count",
+              "relevant_posts"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "body"
+        ]
+      },
+      "UpdateProfileBodyRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "username": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "fullName": {
+                "type": "string",
+                "nullable": true,
+                "maxLength": 255
+              },
+              "workHistory": {
+                "type": "string",
+                "nullable": true
+              },
+              "skills": {
+                "type": "string",
+                "nullable": true
+              },
+              "profilePhotoPath": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "username",
+              "email",
+              "fullName",
+              "workHistory",
+              "skills",
+              "profilePhotoPath",
+              "createdAt",
+              "updatedAt"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "body"
+        ]
+      },
+      "UpdateProfileBodyReq": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile_photo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "work_history": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "name",
+          "profile_photo",
+          "work_history",
+          "skills"
+        ]
+      },
       "SelfBodyRes": {
         "type": "object",
         "properties": {
@@ -171,6 +356,64 @@
               "username",
               "email",
               "profilePhotoPath"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "body"
+        ]
+      },
+      "ChatHistoryBodyRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "fromId": {
+                      "type": "number"
+                    },
+                    "toId": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "fromId",
+                    "toId",
+                    "message",
+                    "timestamp",
+                    "id"
+                  ]
+                }
+              },
+              "nextCursor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "data",
+              "nextCursor"
             ]
           }
         },
@@ -377,84 +620,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "body": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "number"
-                        },
-                        "username": {
-                          "type": "string"
-                        },
-                        "name": {
-                          "type": "string",
-                          "nullable": true
-                        },
-                        "work_history": {
-                          "type": "string",
-                          "nullable": true
-                        },
-                        "skills": {
-                          "type": "string",
-                          "nullable": true
-                        },
-                        "profile_photo": {
-                          "type": "string"
-                        },
-                        "connection_count": {
-                          "type": "number"
-                        },
-                        "relevant_posts": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "createdAt": {
-                                "type": "string"
-                              },
-                              "updatedAt": {
-                                "type": "string"
-                              },
-                              "content": {
-                                "type": "string"
-                              },
-                              "userId": {
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "id",
-                              "createdAt",
-                              "updatedAt",
-                              "content",
-                              "userId"
-                            ]
-                          }
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "connection_count",
-                        "relevant_posts"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "success",
-                    "message",
-                    "body"
-                  ]
+                  "$ref": "#/components/schemas/GetProfileBodyRes"
                 },
                 "examples": {
                   "2": {
@@ -590,39 +756,7 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "username": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "profile_photo": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "binary"
-                      },
-                      {
-                        "type": "string"
-                      }
-                    ]
-                  },
-                  "work_history": {
-                    "type": "string"
-                  },
-                  "skills": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "username",
-                  "name",
-                  "profile_photo",
-                  "work_history",
-                  "skills"
-                ]
+                "$ref": "#/components/schemas/UpdateProfileBodyReq"
               }
             }
           }
@@ -633,70 +767,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "body": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "number"
-                        },
-                        "username": {
-                          "type": "string",
-                          "maxLength": 255
-                        },
-                        "email": {
-                          "type": "string",
-                          "maxLength": 255
-                        },
-                        "fullName": {
-                          "type": "string",
-                          "nullable": true,
-                          "maxLength": 255
-                        },
-                        "workHistory": {
-                          "type": "string",
-                          "nullable": true
-                        },
-                        "skills": {
-                          "type": "string",
-                          "nullable": true
-                        },
-                        "profilePhotoPath": {
-                          "type": "string",
-                          "maxLength": 255
-                        },
-                        "createdAt": {
-                          "type": "string"
-                        },
-                        "updatedAt": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "username",
-                        "email",
-                        "fullName",
-                        "workHistory",
-                        "skills",
-                        "profilePhotoPath",
-                        "createdAt",
-                        "updatedAt"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "success",
-                    "message",
-                    "body"
-                  ]
+                  "$ref": "#/components/schemas/UpdateProfileBodyRes"
                 },
                 "example": {
                   "success": true,
@@ -2539,6 +2610,129 @@
                 "example": {
                   "success": false,
                   "message": "Failed check connection"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat/{to_id}": {
+      "get": {
+        "tags": [
+          "chat"
+        ],
+        "operationId": "getChatHistory",
+        "parameters": [
+          {
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "name": "to_id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "number"
+            },
+            "required": true,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "cursor",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success get chat history data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatHistoryBodyRes"
+                },
+                "example": {
+                  "success": true,
+                  "message": "Chat history retrieved successfully.",
+                  "body": {
+                    "data": [
+                      {
+                        "fromId": 123,
+                        "toId": 456,
+                        "message": "Hello, how are you?",
+                        "timestamp": "2024-11-28T10:30:00Z",
+                        "id": 1
+                      },
+                      {
+                        "fromId": 456,
+                        "toId": 123,
+                        "message": "I'm good, thanks! How about you?",
+                        "timestamp": "2024-11-28T10:31:00Z",
+                        "id": 2
+                      },
+                      {
+                        "fromId": 123,
+                        "toId": 456,
+                        "message": "I'm doing well, thanks for asking!",
+                        "timestamp": "2024-11-28T10:32:00Z",
+                        "id": 3
+                      }
+                    ],
+                    "nextCursor": "2024-11-28T10:30:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid given url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrBodyRes"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Url request not valid!!",
+                  "error": {
+                    "fieldErrors": {
+                      "user_id": "user_id is required."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrBodyRes"
+                },
+                "example": {
+                  "success": false,
+                  "message": "User not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed get chat history data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrBodyRes"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Failed get chat history data"
                 }
               }
             }

@@ -2,40 +2,21 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { GetUserConnBodyRes } from '../models/GetUserConnBodyRes';
 import type { SelfBodyRes } from '../models/SelfBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class UsersService {
   constructor(public readonly httpRequest: BaseHttpRequest) {}
   /**
-   * @returns any Success get connection data
+   * @returns GetUserConnBodyRes Success get connection data
    * @throws ApiError
    */
   public getUserConnections({
     userId,
   }: {
     userId: number,
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      user_connection: Array<{
-        id: number;
-        username: string;
-        email: string;
-        fullName: string | null;
-        profilePhotoPath: string;
-        fromId: number;
-        toId: number;
-        connCreatedAt: string;
-      }>;
-      id: number;
-      fullName: string | null;
-      profilePhotoPath: string;
-      username: string;
-      email: string;
-    };
-  }> {
+  }): CancelablePromise<GetUserConnBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/user/{user_id}/connection',

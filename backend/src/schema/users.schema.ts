@@ -94,7 +94,7 @@ export const GetUserConnResSchema = z.object({
     username: z.string(),
     email: z.string().email(),
   }),
-});
+}).openapi("GetUserConnBodyRes");
 
 export const GetUserConnReqResSchema = z.object({
   success: z.boolean(),

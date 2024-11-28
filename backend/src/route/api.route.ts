@@ -8,6 +8,7 @@ import type { Variables } from "../index.js";
 import { publicUserRouter, userRouter } from "./users.route.js";
 import { connectionRouter } from "./connection.route.js";
 import "dotenv/config";
+import { chatRouter } from "./chat.route.js";
 
 export function apiRouter() {
   const apiRoute = new OpenAPIHono<{ Variables: Variables }>();
@@ -34,6 +35,7 @@ export function apiRouter() {
   protectedRoute.route("/profile", updateProfileRouter());
   protectedRoute.route("/user", userRouter());
   protectedRoute.route("/connection", connectionRouter());
+  protectedRoute.route("/chat", chatRouter())
 
   apiRoute.route("/", unprotectedRoute);
   apiRoute.route("/", protectedRoute);

@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { ErrBodyRes } from '../models/ErrBodyRes';
 import type { LoginBodyReq } from '../models/LoginBodyReq';
 import type { LoginBodyRes } from '../models/LoginBodyRes';
 import type { RegisterBodyReq } from '../models/RegisterBodyReq';
@@ -46,6 +47,19 @@ export class AuthService {
       errors: {
         400: `There some input data that not valid`,
         500: `Error create user`,
+      },
+    });
+  }
+  /**
+   * @returns ErrBodyRes Success logout user
+   * @throws ApiError
+   */
+  public logout(): CancelablePromise<ErrBodyRes> {
+    return this.httpRequest.request({
+      method: 'POST',
+      url: '/api/logout',
+      errors: {
+        400: `Logout failed no cookie`,
       },
     });
   }

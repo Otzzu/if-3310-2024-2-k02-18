@@ -38,11 +38,8 @@ export default function App() {
   const query = useQuery({
     queryKey: ["self"],
     queryFn: client.users.self.bind(client.users),
-    enabled: false,
   });
-  useEffect(() => {
-    query.refetch();
-  }, []);
+  
 
   // useEffect(() => {
   //   console.log(query.isError, query.isSuccess, query.status);
@@ -53,7 +50,8 @@ export default function App() {
   //     setUser(undefined);
   //   }
   // }, [query.data]);
-  
 
-  return <Outlet />;
+  return (
+    <Outlet context={{ user: query.data?.body }} />
+  );
 }

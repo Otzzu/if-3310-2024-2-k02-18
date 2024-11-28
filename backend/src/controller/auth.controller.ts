@@ -1,8 +1,8 @@
 import "dotenv/config";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import { loginRoute, registerRoute } from "../route/auth.route.js";
+import { loginRoute, logoutRoute, registerRoute } from "../route/auth.route.js";
 import { authService } from "../lib/container.js";
-import { setCookie } from "hono/cookie";
+import { deleteCookie, setCookie } from "hono/cookie";
 
 export function loginController(route: OpenAPIHono) {
   route.openapi(loginRoute, async (c) => {
@@ -141,6 +141,19 @@ export function registerController(route: OpenAPIHono) {
         body: {
           token: res.data!,
         },
+      },
+      200
+    );
+  });
+}
+
+export function logoutController(route: OpenAPIHono) {
+  route.openapi(logoutRoute, async (c) => {
+    deleteCookie(c, "auth_token");
+    return c.json(
+      {
+        success: true,
+        message: "Logout successfull",
       },
       200
     );

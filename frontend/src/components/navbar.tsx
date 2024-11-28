@@ -8,11 +8,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { cn } from "@/lib/utils";
 import { SelfBodyRes } from "@/api";
 import userTemplate from "@/assets/user.png";
 import { Separator } from "./ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { useMutation } from "@tanstack/react-query";
+import { client, queryClient } from "@/lib/client";
 const NavItems = [
   {
     icon: (
@@ -70,9 +73,22 @@ const NavItems = [
 ];
 
 export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
+  const navigate = useNavigate();
+  const logout = useMutation({
+    mutationFn: client.auth.logout.bind(client.auth),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["self"] });
+    },
+  });
+  console.log("nav", data);
+
+  const handleLogout = async () => {
+    await logout.mutateAsync();
+    navigate("/");
+  };
   return (
     <nav className="border-b border-[#00000020] bg-white fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-[1100px] flex items-center justify-between px-4 py-2 mx-auto">
+      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 py-2 mx-auto">
         <a
           href="#"
           className="text-white bg-blue-600 font-bold text-[24px] px-1 py-0 rounded-md"
@@ -104,10 +120,14 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
                   variant="ghost"
                   className="flex px-0 flex-col items-center h-full py-0 text-[#00000099] hover:text-[#000000e6] justify-between  "
                 >
-                  <img
-                    src={data?.profilePhotoPath || userTemplate}
-                    className="w-6 h-6 rounded-full "
-                  />
+                  <Avatar className="h-6 w-6">
+                    <AvatarImage src={data?.profilePhotoPath || userTemplate} />
+
+                    <AvatarFallback>
+                      {data.username.slice(2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+
                   <div className="flex text-xs flex-row justify-center items-center gap-[1px]">
                     Me
                     <svg
@@ -117,7 +137,7 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
                       fill="currentColor"
                       focusable="false"
                     >
-                      <path d="M8 11L3 6h10z" fill-rule="evenodd"></path>
+                      <path d="M8 11L3 6h10z" fillRule="evenodd"></path>
                     </svg>
                   </div>
                 </Button>
@@ -126,7 +146,9 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
                 <DropdownMenuItem asChild>
                   <NavLink to="/profile">View Profile</NavLink>
                 </DropdownMenuItem>
-                <DropdownMenuItem>Sign Out</DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout}>
+                  Sign Out
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (

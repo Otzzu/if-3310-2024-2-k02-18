@@ -1,0 +1,85 @@
+import { createInsertSchema } from "drizzle-zod";
+import { chat } from "../db/schema.js";
+import { z } from "zod";
+
+export interface Message {
+  message: string;
+  fromId: number;
+  toId: number;
+}
+
+const ChatInsertSchemaZod = createInsertSchema(chat).omit({
+  id: true,
+  timestamp: true,
+});
+
+export type ChatInsertSchema = z.infer<typeof ChatInsertSchemaZod>;
+
+export const GetChatHistoryParamsSchema = z
+  .object({
+    to_id: z
+    .string()
+    .min(1)
+    .openapi({
+      param: {
+        name: "to_id",
+        in: "path",
+        schema: {
+          type: "number",
+        },
+      },
+      example: "1",
+    }),
+  })
+  .openapi("ChatHistoryBodyReq");
+
+export const GetChatHistoryResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.object({
+      data: z.array(
+        z.object({
+          fromId: z.number(),
+          toId: z.number(),
+          message: z.string(),
+          timestamp: z.string(),
+          id: z.number(),
+        })
+      ),
+      nextCursor: z.string(),
+    }),
+  })
+  .openapi("ChatHistoryBodyRes");
+
+export const GetChatHistoryQueriesSchema = z
+  .object({
+    limit: z
+      .string()
+      .min(1)
+      .openapi({
+        param: {
+          name: "limit",
+          in: "query",
+          schema: {
+            type: "number",
+          },
+        },
+        example: "10",
+      }),
+    cursor: z
+      .string()
+      .optional()
+      .openapi({
+        param: {
+          name: "cursor",
+          in: "query",
+          required: false,
+          schema: {
+            type: "string",
+          },
+        },
+        example: "2024-11-28T10:30:00Z",
+      }),
+  })
+  .openapi("ChatHistoryParams");

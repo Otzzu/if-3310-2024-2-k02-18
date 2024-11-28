@@ -10,13 +10,19 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
+export type { ChatHistoryBodyRes } from './models/ChatHistoryBodyRes';
 export type { ErrBodyRes } from './models/ErrBodyRes';
+export type { GetProfileBodyRes } from './models/GetProfileBodyRes';
+export type { GetUserConnBodyRes } from './models/GetUserConnBodyRes';
 export type { LoginBodyReq } from './models/LoginBodyReq';
 export type { LoginBodyRes } from './models/LoginBodyRes';
 export type { RegisterBodyReq } from './models/RegisterBodyReq';
 export type { SelfBodyRes } from './models/SelfBodyRes';
+export type { UpdateProfileBodyReq } from './models/UpdateProfileBodyReq';
+export type { UpdateProfileBodyRes } from './models/UpdateProfileBodyRes';
 
 export { AuthService } from './services/AuthService';
+export { ChatService } from './services/ChatService';
 export { ConnectionService } from './services/ConnectionService';
 export { FeedService } from './services/FeedService';
 export { ProfileService } from './services/ProfileService';

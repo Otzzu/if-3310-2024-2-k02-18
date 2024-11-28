@@ -4,6 +4,7 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 import { apiRouter } from "./route/api.route.js";
 import "dotenv/config";
 import { cors } from "hono/cors";
+import setupWebsocket from "./websocket/setup.js";
 
 export type Variables = {
   levelAccess: number;
@@ -27,7 +28,7 @@ const app = new OpenAPIHono<{ Variables: Variables }>({
 app.use(
   "*",
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173"],
     allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"],
     allowHeaders: ["Content-Type", "Authorization"],
     credentials: true,
@@ -46,6 +47,7 @@ app.doc("/doc", {
     { name: "feed", description: "Feed API" },
     { name: "users", description: "User API" },
     { name: "connection", description: "Connection API" },
+    { name: "chat", description: "Chat API" },
   ],
 });
 
@@ -66,7 +68,9 @@ app.get("/", (c) => {
 const port = 3000;
 console.log(`Server is running on http://localhost:${port}`);
 
-serve({
+const httpServer = serve({
   fetch: app.fetch,
   port,
 });
+
+setupWebsocket(httpServer)

@@ -6,6 +6,7 @@ import type { BaseHttpRequest } from './core/BaseHttpRequest';
 import type { OpenAPIConfig } from './core/OpenAPI';
 import { AxiosHttpRequest } from './core/AxiosHttpRequest';
 import { AuthService } from './services/AuthService';
+import { ChatService } from './services/ChatService';
 import { ConnectionService } from './services/ConnectionService';
 import { FeedService } from './services/FeedService';
 import { ProfileService } from './services/ProfileService';
@@ -13,6 +14,7 @@ import { UsersService } from './services/UsersService';
 type HttpRequestConstructor = new (config: OpenAPIConfig) => BaseHttpRequest;
 export class ApiClient {
   public readonly auth: AuthService;
+  public readonly chat: ChatService;
   public readonly connection: ConnectionService;
   public readonly feed: FeedService;
   public readonly profile: ProfileService;
@@ -31,6 +33,7 @@ export class ApiClient {
       ENCODE_PATH: config?.ENCODE_PATH,
     });
     this.auth = new AuthService(this.request);
+    this.chat = new ChatService(this.request);
     this.connection = new ConnectionService(this.request);
     this.feed = new FeedService(this.request);
     this.profile = new ProfileService(this.request);

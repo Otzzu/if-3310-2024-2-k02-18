@@ -2,38 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { GetProfileBodyRes } from '../models/GetProfileBodyRes';
+import type { UpdateProfileBodyReq } from '../models/UpdateProfileBodyReq';
+import type { UpdateProfileBodyRes } from '../models/UpdateProfileBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class ProfileService {
   constructor(public readonly httpRequest: BaseHttpRequest) {}
   /**
-   * @returns any Login successful
+   * @returns GetProfileBodyRes Login successful
    * @throws ApiError
    */
   public getProfile({
     userId,
   }: {
     userId: number,
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id: number;
-      username?: string;
-      name?: string | null;
-      work_history?: string | null;
-      skills?: string | null;
-      profile_photo?: string;
-      connection_count: number;
-      relevant_posts: Array<{
-        id: number;
-        createdAt: string;
-        updatedAt: string;
-        content: string;
-        userId: number;
-      }>;
-    };
-  }> {
+  }): CancelablePromise<GetProfileBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/profile/{user_id}',
@@ -49,7 +33,7 @@ export class ProfileService {
     });
   }
   /**
-   * @returns any Update profile successfull
+   * @returns UpdateProfileBodyRes Update profile successfull
    * @throws ApiError
    */
   public updateProfile({
@@ -57,28 +41,8 @@ export class ProfileService {
     formData,
   }: {
     userId: number,
-    formData?: {
-      username: string;
-      name: string;
-      profile_photo: (Blob | string);
-      work_history: string;
-      skills: string;
-    },
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id: number;
-      username: string;
-      email: string;
-      fullName: string | null;
-      workHistory: string | null;
-      skills: string | null;
-      profilePhotoPath: string;
-      createdAt: string;
-      updatedAt: string;
-    };
-  }> {
+    formData?: UpdateProfileBodyReq,
+  }): CancelablePromise<UpdateProfileBodyRes> {
     return this.httpRequest.request({
       method: 'PUT',
       url: '/api/profile/{user_id}',
