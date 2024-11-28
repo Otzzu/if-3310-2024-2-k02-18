@@ -16,6 +16,7 @@ import { Separator } from "./ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
+import { useAuth } from "@/hooks/useAuth";
 const NavItems = [
   {
     icon: (
@@ -23,7 +24,7 @@ const NavItems = [
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
-          data-supported-dps="24x24"
+          user-supported-dps="24x24"
           fill="currentColor"
           focusable="false"
         >
@@ -40,7 +41,7 @@ const NavItems = [
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
-          data-supported-dps="24x24"
+          user-supported-dps="24x24"
           fill="currentColor"
           focusable="false"
         >
@@ -57,7 +58,7 @@ const NavItems = [
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
-          data-supported-dps="24x24"
+          user-supported-dps="24x24"
           fill="currentColor"
           width="24"
           height="24"
@@ -72,15 +73,17 @@ const NavItems = [
   },
 ];
 
-export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
+export default function Navbar() {
+  const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const logout = useMutation({
     mutationFn: client.auth.logout.bind(client.auth),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["self"] });
+      setUser(null);
     },
   });
-  console.log("nav", data);
+  // console.log("nav", user);
 
   const handleLogout = async () => {
     await logout.mutateAsync();
@@ -113,7 +116,7 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
             </NavLink>
           ))}
           <Separator orientation="vertical" className="h-[40px] w-[2px] mx-3" />
-          {data ? (
+          {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -121,10 +124,10 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
                   className="flex px-0 flex-col items-center h-full py-0 text-[#00000099] hover:text-[#000000e6] justify-between  "
                 >
                   <Avatar className="h-6 w-6">
-                    <AvatarImage src={data?.profilePhotoPath || userTemplate} />
+                    <AvatarImage src={user?.profilePhotoPath || userTemplate} />
 
                     <AvatarFallback>
-                      {data.username.slice(2).toUpperCase()}
+                      {user.username.slice(2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
 
@@ -133,7 +136,7 @@ export default function Navbar({ data }: { data?: SelfBodyRes["body"] }) {
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 16 16"
-                      data-supported-dps="16x16"
+                      user-supported-dps="16x16"
                       fill="currentColor"
                       focusable="false"
                     >

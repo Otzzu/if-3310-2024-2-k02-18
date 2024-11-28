@@ -1,52 +1,41 @@
-import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MoreHorizontal, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import dummy1 from "@/assets/dummy1.gif";
 import { cn } from "@/lib/utils";
-import {
-  NavLink,
-  Outlet,
-  redirect,
-  useNavigate,
-  useOutletContext,
-} from "react-router";
+import { NavLink, Outlet, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import userTemplate from "@/assets/user.png";
-import { ChatHistoryBodyRes, GetUserConnBodyRes, SelfBodyRes } from "@/api";
+import { ChatHistoryBodyRes, GetUserConnBodyRes } from "@/api";
 import { client } from "@/lib/client";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { Input } from "@/components/ui/input";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function ChatPage() {
-  const ctx: { user: SelfBodyRes["body"] } = useOutletContext();
+  const { user } = useAuth();
   const [socket, setSocket] = useState<Socket | null>(null);
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<
     GetUserConnBodyRes["body"]["user_connection"]
   >([]);
-  const navigate = useNavigate();
-
-  if (!ctx.user) {
-    console.log("tidak login");
-    navigate("/login");
-    return;
-  }
+  
   const query = useQuery({
-    queryKey: ["connection", { id: ctx.user.id }],
+    queryKey: ["connection", { id: user?.id }],
     queryFn: async () => {
-      return await client.users.getUserConnections({ userId: ctx.user.id! });
+      return await client.users.getUserConnections({ userId: user!.id });
     },
+    enabled: user ? true : false,
   });
 
   useEffect(() => {
     if (query.data) setUsers(query.data.body.user_connection);
-  }, [query.data]);
+  }, [query.data, setUsers]);
 
   useEffect(() => {
-    if (ctx.user) {
+    if (user) {
       const socketCr = io("ws://localhost:3000", {
-        auth: { id: ctx.user.id!.toString() },
+        auth: { id: user.id!.toString() },
       });
 
       setSocket(socketCr);
@@ -54,7 +43,7 @@ export default function ChatPage() {
     return () => {
       socket?.close();
     };
-  }, [ctx.user]);
+  }, [user, setSocket]);
 
   useEffect(() => {
     if (socket) {
@@ -130,7 +119,7 @@ export default function ChatPage() {
         </div>
       </div>
 
-      <Outlet context={{ user: ctx.user, socket: socket }} />
+      <Outlet context={{ socket: socket }} />
 
       <aside className="flex flex-col w-80 bg-[#f3f2ef] px-4 gap-4">
         <div className="bg-white rounded-lg shadow-md p-4">

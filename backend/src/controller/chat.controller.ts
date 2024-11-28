@@ -68,7 +68,9 @@ export function getChatHistoryController(route: OpenAPIHono) {
         body: {
           data: res.data!,
           nextCursor:
-            res.data && res.data.length > 0 ? res.data[0].timestamp : "",
+            res.data && res.data.length === Number.parseInt(limit)
+              ? res.data[0].timestamp
+              : "",
         },
       },
       200

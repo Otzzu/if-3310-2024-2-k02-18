@@ -1,10 +1,18 @@
 import { useEffect } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useNavigate,
+} from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import stylesheet from "./index.css?url";
 import { Route } from "./+types/root";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { client, queryClient } from "./lib/client";
+import { useAuth } from "./hooks/useAuth";
 
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
@@ -35,23 +43,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { setUser } = useAuth();
   const query = useQuery({
     queryKey: ["self"],
     queryFn: client.users.self.bind(client.users),
+    retry: false,
+    staleTime: 1 * 60 * 60,
   });
-  
 
-  // useEffect(() => {
-  //   console.log(query.isError, query.isSuccess, query.status);
+  useEffect(() => {
+    if (query.data?.body) {
+      setUser(query.data.body);
+    }
 
-  //   if (query.isSuccess) {
-  //     setUser(query.data?.body);
-  //   } else {
-  //     setUser(undefined);
-  //   }
-  // }, [query.data]);
+    if (query.isError) {
+      console.log("err");
+      setUser(null);
+    }
+  }, [query.data?.body, query.isError]);
 
-  return (
-    <Outlet context={{ user: query.data?.body }} />
-  );
+  if (query.isLoading) {
+    return <></>;
+  }
+
+  return <Outlet />;
 }

@@ -1,9 +1,9 @@
-import { createInsertSchema } from "drizzle-zod";
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { users } from "../db/schema.js";
 import { z } from "zod";
 
 const UserZodSchema = createInsertSchema(users);
-const SelfSchema = UserZodSchema.omit({
+const SelfSchema = createSelectSchema(users).omit({
   createdAt: true,
   updatedAt: true,
   passwordHash: true,
@@ -11,11 +11,13 @@ const SelfSchema = UserZodSchema.omit({
   workHistory: true,
 });
 
-export const SelfResSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  body: SelfSchema,
-}).openapi("SelfBodyRes");
+export const SelfResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: SelfSchema,
+  })
+  .openapi("SelfBodyRes");
 export type UserInsertSchema = Omit<
   z.infer<typeof UserZodSchema>,
   | "id"
@@ -72,29 +74,31 @@ export const GetConnectionParamsSchema = z.object({
   }),
 });
 
-export const GetUserConnResSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  body: z.object({
-    user_connection: z.array(
-      z.object({
-        id: z.number(),
-        username: z.string(),
-        email: z.string().email(),
-        fullName: z.string().nullable(),
-        profilePhotoPath: z.string(),
-        fromId: z.number(),
-        toId: z.number(),
-        connCreatedAt: z.string(),
-      })
-    ),
-    id: z.number(),
-    fullName: z.string().nullable(),
-    profilePhotoPath: z.string(),
-    username: z.string(),
-    email: z.string().email(),
-  }),
-}).openapi("GetUserConnBodyRes");
+export const GetUserConnResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.object({
+      user_connection: z.array(
+        z.object({
+          id: z.number(),
+          username: z.string(),
+          email: z.string().email(),
+          fullName: z.string().nullable(),
+          profilePhotoPath: z.string(),
+          fromId: z.number(),
+          toId: z.number(),
+          connCreatedAt: z.string(),
+        })
+      ),
+      id: z.number(),
+      fullName: z.string().nullable(),
+      profilePhotoPath: z.string(),
+      username: z.string(),
+      email: z.string().email(),
+    }),
+  })
+  .openapi("GetUserConnBodyRes");
 
 export const GetUserConnReqResSchema = z.object({
   success: z.boolean(),

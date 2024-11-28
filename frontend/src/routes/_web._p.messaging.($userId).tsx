@@ -9,18 +9,29 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import { MouseEventHandler, useEffect, useRef, useState } from "react";
+import {
+  MouseEventHandler,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Socket } from "socket.io-client";
-import { ChatHistoryBodyRes, SelfBodyRes } from "@/api";
+import { ChatHistoryBodyRes } from "@/api";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatTime } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function ChatPageDetail() {
-  const ctx: { user: SelfBodyRes["body"]; socket: Socket } = useOutletContext();
+  const ctx: { socket: Socket } = useOutletContext();
+  const { user } = useAuth();
 
   const param = useParams();
   const [message, setMessage] = useState("");
   const bottomChat = useRef<HTMLDivElement | null>(null);
+  const chatContainer = useRef<HTMLDivElement | null>(null);
+  const [scrollHelper, setScrollHelper] = useState(1);
+  const [first, setFirst] = useState(true);
 
   const getProfileUser = useQuery({
     queryKey: ["profile", { id: param.userId }],
@@ -42,7 +53,8 @@ export default function ChatPageDetail() {
       });
     },
     initialPageParam: new Date().toISOString(),
-    getNextPageParam: (lastPage, _) => lastPage.body.nextCursor,
+    getNextPageParam: (lastPage, _) =>
+      lastPage.body.nextCursor !== "" ? lastPage.body.nextCursor : null,
     select: (data) => ({
       pages: [...data.pages].reverse(),
       pageParams: [...data.pageParams].reverse(),
@@ -50,17 +62,27 @@ export default function ChatPageDetail() {
     enabled: param.userId ? true : false,
   });
 
-  useEffect(() => {
-    if (bottomChat.current)
+  useLayoutEffect(() => {
+    if (bottomChat.current) {
+      if (scrollHelper === 2) {
+        bottomChat.current.scrollIntoView({ behavior: "smooth" });
+        setScrollHelper(1);
+      }
+    }
+  }, [scrollHelper, setScrollHelper]);
+
+  useLayoutEffect(() => {
+    if (bottomChat.current && first) {
       bottomChat.current.scrollIntoView({ behavior: "smooth" });
+    }
   }, [getChatHis.data]);
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
-      if (ctx.socket && param.userId && message) {
+      if (ctx.socket && param.userId && message && user) {
         const messageWS = {
-          fromId: ctx.user.id!,
+          fromId: user.id,
           toId: Number.parseInt(param.userId),
           message: message,
         };
@@ -74,9 +96,9 @@ export default function ChatPageDetail() {
 
   const handleSubmit: MouseEventHandler<HTMLButtonElement> = async (e) => {
     e.preventDefault();
-    if (ctx.socket && param.userId && message) {
+    if (ctx.socket && param.userId && message && user) {
       const messageWS = {
-        fromId: ctx.user.id!,
+        fromId: user.id,
         toId: Number.parseInt(param.userId),
         message: message,
       };
@@ -87,15 +109,25 @@ export default function ChatPageDetail() {
     }
   };
 
-  // useEffect(() => {
-  //   console.log(ctx.socket);
-  // }, [ctx.socket]);
+  const handleScroll = () => {
+    if (chatContainer.current) {
+      const { scrollTop } = chatContainer.current;
+      if (
+        scrollTop === 0 &&
+        getChatHis.hasNextPage &&
+        !getChatHis.isFetchingNextPage
+      ) {
+        getChatHis.fetchNextPage();
+        setFirst(false);
+      } else {
+        setFirst(true);
+      }
+    }
+  };
 
   useEffect(() => {
-    if (ctx.user && ctx.socket) {
+    if (user && ctx.socket) {
       ctx.socket.on("reply", (d: ChatHistoryBodyRes["body"]["data"][0]) => {
-        console.log("dua");
-
         if (param.userId) {
           if (
             d.fromId !== Number.parseInt(param.userId) &&
@@ -107,7 +139,6 @@ export default function ChatPageDetail() {
             ["chat", { toId: param.userId }],
             (oldData) => {
               if (oldData !== undefined) {
-                console.log("satu");
                 return {
                   pageParams: [d.timestamp, ...oldData.pageParams],
                   pages: [
@@ -123,13 +154,17 @@ export default function ChatPageDetail() {
               return oldData;
             }
           );
+
+          if (d.fromId === user.id) {
+            setScrollHelper(2);
+          }
         }
       });
     }
     return () => {
       ctx.socket?.off("reply");
     };
-  }, [ctx.user, param.userId, ctx.socket]);
+  }, [user, param.userId, ctx.socket]);
 
   return (
     <div className="flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white">
@@ -172,7 +207,11 @@ export default function ChatPageDetail() {
             </div>
           </div>
 
-          <ScrollArea className="flex-1 px-4 h-full flex flex-col justify-start">
+          <ScrollArea
+            onScroll={handleScroll}
+            ref={chatContainer}
+            className="relative flex-1 px-4 h-full flex flex-col justify-start"
+          >
             {getChatHis.status === "success" &&
               getChatHis.data?.pages
                 .map((p) => p.body.data)
@@ -241,10 +280,10 @@ export default function ChatPageDetail() {
                         </div>
                         <Avatar className="h-10 w-10">
                           <AvatarImage
-                            src={ctx.user.profilePhotoPath || userTemplate}
+                            src={user?.profilePhotoPath || userTemplate}
                           />
                           <AvatarFallback>
-                            {ctx.user.username.slice(2).toString()}
+                            {user?.username.slice(2).toString() || "??"}
                           </AvatarFallback>
                         </Avatar>
                       </div>
@@ -252,7 +291,7 @@ export default function ChatPageDetail() {
                   </div>
                 ))}
 
-            <div ref={bottomChat} />
+            <div className=" w-full h-1 bottom-0" ref={bottomChat} />
           </ScrollArea>
 
           <div className="p-4 bg-white border-t">

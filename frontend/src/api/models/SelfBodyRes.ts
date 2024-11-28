@@ -6,10 +6,10 @@ export type SelfBodyRes = {
   success: boolean;
   message: string;
   body: {
-    id?: number;
+    id: number;
     username: string;
     email: string;
-    fullName?: string | null;
+    fullName: string | null;
     profilePhotoPath: string;
   };
 };
