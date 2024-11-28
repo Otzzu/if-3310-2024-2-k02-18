@@ -1,0 +1,45 @@
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import Navbar from "@/components/navbar";
+import FeedComponent from "@/components/ui/feed-component";
+import ProfileCard from "@/components/ui/profile-card";
+
+export default function LinkedInFeed() {
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Navbar />
+
+      <div className="p-4 pt-20">
+        <div className="mx-auto max-w-6xl flex gap-4">
+          <ProfileCard
+            name="User1"
+            email="user1@gmail.com"
+            avatarSrc="/placeholder.svg"
+          />
+          <div className="flex-1">
+            <Card>
+              <CardHeader>
+                <h2 className="text-xl font-semibold">All Feed</h2>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <FeedComponent
+                    name="User2"
+                    avatarSrc="/placeholder.svg"
+                    time="1h ago"
+                    content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                  />
+                  <FeedComponent
+                    name="User3"
+                    avatarSrc="/placeholder.svg"
+                    time="3h ago"
+                    content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
