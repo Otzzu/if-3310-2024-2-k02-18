@@ -5,7 +5,6 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  useNavigate,
 } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import stylesheet from "./index.css?url";

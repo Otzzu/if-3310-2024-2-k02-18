@@ -10,7 +10,6 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavLink, useNavigate } from "react-router";
 import { cn } from "@/lib/utils";
-import { SelfBodyRes } from "@/api";
 import userTemplate from "@/assets/user.png";
 import { Separator } from "./ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";

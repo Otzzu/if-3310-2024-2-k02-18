@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useOutletContext, useParams } from "react-router";
+import { useNavigate, useOutletContext, useParams } from "react-router";
 import userTemplate from "@/assets/user.png";
 import {
   InfiniteData,
@@ -25,7 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 export default function ChatPageDetail() {
   const ctx: { socket: Socket } = useOutletContext();
   const { user } = useAuth();
-
+  const navigate = useNavigate();
   const param = useParams();
   const [message, setMessage] = useState("");
   const bottomChat = useRef<HTMLDivElement | null>(null);
@@ -127,6 +127,10 @@ export default function ChatPageDetail() {
 
   useEffect(() => {
     if (user && ctx.socket) {
+      ctx.socket.on("connect_error", (err) => {
+        console.log(err);
+        navigate("/login");
+      });
       ctx.socket.on("reply", (d: ChatHistoryBodyRes["body"]["data"][0]) => {
         if (param.userId) {
           if (

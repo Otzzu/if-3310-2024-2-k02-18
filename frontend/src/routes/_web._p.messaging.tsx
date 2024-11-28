@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Search } from "lucide-react";
 import dummy1 from "@/assets/dummy1.gif";
 import { cn } from "@/lib/utils";
-import { NavLink, Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import userTemplate from "@/assets/user.png";
 import { ChatHistoryBodyRes, GetUserConnBodyRes } from "@/api";
@@ -19,7 +19,7 @@ export default function ChatPage() {
   const [users, setUsers] = useState<
     GetUserConnBodyRes["body"]["user_connection"]
   >([]);
-  
+
   const query = useQuery({
     queryKey: ["connection", { id: user?.id }],
     queryFn: async () => {
@@ -36,6 +36,7 @@ export default function ChatPage() {
     if (user) {
       const socketCr = io("ws://localhost:3000", {
         auth: { id: user.id!.toString() },
+        withCredentials: true,
       });
 
       setSocket(socketCr);
