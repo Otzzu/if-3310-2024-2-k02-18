@@ -15,8 +15,9 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import { ErrBodyRes } from "@/api";
+import { ErrBodyRes, LoginBodyRes } from "@/api";
 import { useNavigate } from "react-router";
+import { setupNotification } from "@/lib/push";
 
 const formSchema = z.object({
   identifier: z.string().min(1, { message: "Identifier is required" }).email({
@@ -34,7 +35,7 @@ const LoginForm: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const query = useMutation({
     mutationFn: client.auth.login.bind(client.auth),
-    onSuccess: () => {
+    onSuccess: async () => {
       queryClient.invalidateQueries({ queryKey: ["self"] });
     },
   });

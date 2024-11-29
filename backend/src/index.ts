@@ -48,6 +48,7 @@ app.doc("/doc", {
     { name: "users", description: "User API" },
     { name: "connection", description: "Connection API" },
     { name: "chat", description: "Chat API" },
+    { name: "push", description: "Push API" },
   ],
 });
 

@@ -16,6 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { useAuth } from "@/hooks/useAuth";
+import { setupNotification } from "@/lib/push";
 const NavItems = [
   {
     icon: (
@@ -76,7 +77,16 @@ export default function Navbar() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const logout = useMutation({
-    mutationFn: client.auth.logout.bind(client.auth),
+    mutationFn: async () => {
+      const subscription = await setupNotification();
+      if (subscription) {
+        await client.push.logoutPush({
+          requestBody: { endpoint: subscription.endpoint },
+        });
+      }
+
+      return await client.auth.logout();
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["self"] });
       setUser(null);

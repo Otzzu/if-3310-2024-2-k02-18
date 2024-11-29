@@ -10,6 +10,7 @@ import { ChatService } from './services/ChatService';
 import { ConnectionService } from './services/ConnectionService';
 import { FeedService } from './services/FeedService';
 import { ProfileService } from './services/ProfileService';
+import { PushService } from './services/PushService';
 import { UsersService } from './services/UsersService';
 type HttpRequestConstructor = new (config: OpenAPIConfig) => BaseHttpRequest;
 export class ApiClient {
@@ -18,6 +19,7 @@ export class ApiClient {
   public readonly connection: ConnectionService;
   public readonly feed: FeedService;
   public readonly profile: ProfileService;
+  public readonly push: PushService;
   public readonly users: UsersService;
   public readonly request: BaseHttpRequest;
   constructor(config?: Partial<OpenAPIConfig>, HttpRequest: HttpRequestConstructor = AxiosHttpRequest) {
@@ -37,6 +39,7 @@ export class ApiClient {
     this.connection = new ConnectionService(this.request);
     this.feed = new FeedService(this.request);
     this.profile = new ProfileService(this.request);
+    this.push = new PushService(this.request);
     this.users = new UsersService(this.request);
   }
 }

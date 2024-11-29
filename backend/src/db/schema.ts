@@ -1,3 +1,4 @@
+import type webpush from "web-push";
 import {
   pgTable,
   unique,
@@ -117,7 +118,7 @@ export const pushSubscriptions = pgTable(
   {
     endpoint: text().primaryKey().notNull(),
     userId: bigint("user_id", { mode: "number" }),
-    keys: json().notNull(),
+    keys: json("keys").$type<webpush.PushSubscription["keys"]>().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "string" })
       .defaultNow()
       .notNull(),

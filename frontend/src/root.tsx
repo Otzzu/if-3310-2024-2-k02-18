@@ -1,17 +1,12 @@
 import { useEffect } from "react";
-import {
-  Links,
-  Meta,
-  Outlet,
-  Scripts,
-  ScrollRestoration,
-} from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import stylesheet from "./index.css?url";
 import { Route } from "./+types/root";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { client, queryClient } from "./lib/client";
 import { useAuth } from "./hooks/useAuth";
+import { setupNotification } from "./lib/push";
 
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
@@ -27,6 +22,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         {/* <script src="/registerSW.js"></script> */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
         <Meta />
         <Links />
       </head>
@@ -53,6 +50,7 @@ export default function App() {
   useEffect(() => {
     if (query.data?.body) {
       setUser(query.data.body);
+      setupNotification().then((a) => console.log(a));
     }
 
     if (query.isError) {

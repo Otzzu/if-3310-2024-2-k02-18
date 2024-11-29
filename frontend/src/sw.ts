@@ -10,11 +10,12 @@ self.addEventListener("push", (e) => {
   }
   try {
     const message = e.data.json();
+    console.log("mess", message);
     e.waitUntil(
       self.registration.showNotification(message.title, {
-        icon: "/icon-foreground.png",
-        badge: "/logo-nobg-256x256.png",
+        icon: "/favicon.svg",
         ...message.options,
+         
       })
     );
   } catch (err) {
@@ -29,6 +30,7 @@ self.addEventListener("notificationclick", (e) => {
     rootUrl.pathname = e.notification.data.url;
   }
   const url = rootUrl.href;
+  // console.log("url", url, e.notification);
   e.waitUntil(
     self.clients.matchAll().then((clients) => {
       for (const client of clients) {

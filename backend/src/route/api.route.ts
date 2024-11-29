@@ -9,6 +9,7 @@ import { publicUserRouter, userRouter } from "./users.route.js";
 import { connectionRouter } from "./connection.route.js";
 import "dotenv/config";
 import { chatRouter } from "./chat.route.js";
+import { pushRouter } from "./push.route.js";
 
 export function apiRouter() {
   const apiRoute = new OpenAPIHono<{ Variables: Variables }>();
@@ -30,12 +31,13 @@ export function apiRouter() {
   unprotectedRoute.route("/", authRouter());
   unprotectedRoute.route("/profile", getProfileRouter());
   unprotectedRoute.route("/user", publicUserRouter());
-
+  
   protectedRoute.route("/feed", feedRouter());
   protectedRoute.route("/profile", updateProfileRouter());
   protectedRoute.route("/user", userRouter());
   protectedRoute.route("/connection", connectionRouter());
   protectedRoute.route("/chat", chatRouter())
+  protectedRoute.route("/push", pushRouter());
 
   apiRoute.route("/", unprotectedRoute);
   apiRoute.route("/", protectedRoute);
