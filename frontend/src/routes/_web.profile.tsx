@@ -31,13 +31,67 @@ function FeedItem({ name, avatarSrc, time, content, subtitle }: FeedItemProps) {
   );
 }
 
+// dummy
 export default function Profile() {
+  const profileData = {
+    name: "User1",
+    email: "user1@gmail.com",
+    avatarSrc: "",
+    occupation: "Software Developer at Tech Company",
+    connections: "500+"
+  };
+
+  const feedItems = [
+    {
+      name: "Tech Company",
+      avatarSrc: "",
+      time: "2020 - Present • 3 yrs",
+      content: "Software Developer",
+      subtitle: "Full-time"
+    },
+    {
+      name: "Tech Company",
+      avatarSrc: "",
+      time: "2020 - Present • 3 yrs",
+      content: "Software Developer",
+      subtitle: "Full-time"
+    },
+    {
+      name: "Tech Company",
+      avatarSrc: "",
+      time: "2020 - Present • 3 yrs",
+      content: "Software Developer",
+      subtitle: "Full-time"
+    }
+  ];
+
+  const recentPosts = [
+    {
+      name: "User1",
+      avatarSrc: "",
+      time: "2 days ago",
+      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    },
+    {
+      name: "User1",
+      avatarSrc: "",
+      time: "2 days ago",
+      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    },
+    {
+      name: "User1",
+      avatarSrc: "",
+      time: "2 days ago",
+      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    }
+  ];
+
   return (
     <div className="max-w-4xl mx-auto space-y-4">
       <Card>
         <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
           <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
-            <AvatarImage src="" alt="Profile picture" />
+            <AvatarImage src={profileData.avatarSrc} alt="Profile picture" />
             <AvatarFallback>JD</AvatarFallback>
           </Avatar>
           <Button size="icon" variant="ghost" className="absolute top-4 right-4">
@@ -48,17 +102,16 @@ export default function Profile() {
         <CardHeader className="pt-16 pb-4">
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold">User1</h2>
+              <h2 className="text-2xl font-bold">{profileData.name}</h2>
             </div>
-            <p className="text-muted-foreground">Software Developer at Tech Company</p>
+            <p className="text-muted-foreground">{profileData.occupation}</p>
           </div>
         </CardHeader>
 
         <CardContent>
           <div>
-            <span className="font-medium text-linkedinBlue">500+</span>
+            <span className="font-medium text-linkedinBlue">{profileData.connections}</span>
             <span className="text-sm text-linkedinBlue"> Connections</span>
-
           </div>
         </CardContent>
       </Card>
@@ -69,27 +122,9 @@ export default function Profile() {
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="space-y-4">
-            <FeedItem
-              name="Tech Company"
-              avatarSrc=""
-              time="2020 - Present • 3 yrs"
-              content="Software Developer"
-              subtitle="Full-time"
-            />
-            <FeedItem
-              name="Tech Company"
-              avatarSrc=""
-              time="2020 - Present • 3 yrs"
-              content="Software Developer"
-              subtitle="Full-time"
-            />
-            <FeedItem
-              name="Tech Company"
-              avatarSrc=""
-              time="2020 - Present • 3 yrs"
-              content="Software Developer"
-              subtitle="Full-time"
-            />
+            {feedItems.map((item, index) => (
+              <FeedItem key={index} {...item} />
+            ))}
           </div>
           <div className="border-t -mx-6">
             <button className="w-full py-3 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
@@ -125,24 +160,9 @@ export default function Profile() {
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="space-y-4">
-            <FeedItem
-              name="User1"
-              avatarSrc=""
-              time="2 days ago"
-              content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-            />
-            <FeedItem
-              name="User1"
-              avatarSrc=""
-              time="2 days ago"
-              content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-            />
-            <FeedItem
-              name="User1"
-              avatarSrc=""
-              time="2 days ago"
-              content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-            />
+            {recentPosts.map((post, index) => (
+              <FeedItem key={index} {...post} />
+            ))}
           </div>
           <div className="border-t -mx-6">
             <button className="w-full py-3 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
@@ -154,4 +174,3 @@ export default function Profile() {
     </div>
   )
 }
-
