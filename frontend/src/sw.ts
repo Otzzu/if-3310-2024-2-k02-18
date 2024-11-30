@@ -12,10 +12,27 @@ self.addEventListener("push", (e) => {
     const message = e.data.json();
     console.log("mess", message);
     e.waitUntil(
-      self.registration.showNotification(message.title, {
-        icon: "/favicon.svg",
-        ...message.options,
-         
+      self.clients.matchAll({ includeUncontrolled: true }).then((clients) => {
+        console.log("c", clients[0]);
+        const isTabFocused = clients.some((client) => {
+          const clientUrl = new URL(client.url);
+
+          const clientPath = clientUrl.pathname;
+          console.log("path ", clientPath)
+          return (
+            (client as Client & { visibilityState: string }).visibilityState ===
+              "visible" && clientPath === message.options.data.url
+          );
+        });
+
+        if (isTabFocused) {
+          return;
+        }
+
+        return self.registration.showNotification(message.title, {
+          icon: "/favicon.svg",
+          ...message.options,
+        });
       })
     );
   } catch (err) {
