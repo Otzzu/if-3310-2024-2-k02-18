@@ -1,7 +1,6 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
 import {
   GetChatHistoryParamsSchema,
-  GetChatHistoryQueriesSchema,
   GetChatHistoryResSchema,
 } from "../schema/chat.schema.js";
 import { ErrResSchema } from "../schema/default.schema.js";
@@ -18,8 +17,7 @@ export const getChatHistory = createRoute({
     },
   ],
   request: {
-    params:GetChatHistoryParamsSchema,
-    query: GetChatHistoryQueriesSchema
+    params: GetChatHistoryParamsSchema,
   },
   responses: {
     200: {
@@ -53,8 +51,7 @@ export const getChatHistory = createRoute({
                   timestamp: "2024-11-28T10:32:00Z",
                   id: 3,
                 },
-              ], 
-              nextCursor: "2024-11-28T10:30:00Z"
+              ],
             },
           },
         },
@@ -108,7 +105,6 @@ export function chatRouter() {
   const chatRoute = new OpenAPIHono();
 
   getChatHistoryController(chatRoute);
-  
 
   return chatRoute;
 }

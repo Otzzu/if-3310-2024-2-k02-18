@@ -3,11 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useNavigate, useOutletContext, useParams } from "react-router";
 import userTemplate from "@/assets/user.png";
-import {
-  InfiniteData,
-  useInfiniteQuery,
-  useQuery,
-} from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import {
   MouseEventHandler,
@@ -21,6 +17,7 @@ import { ChatHistoryBodyRes } from "@/api";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatTime } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { ChevronDown } from "lucide-react";
 
 export default function ChatPageDetail() {
   const ctx: { socket: Socket } = useOutletContext();
@@ -30,8 +27,6 @@ export default function ChatPageDetail() {
   const [message, setMessage] = useState("");
   const bottomChat = useRef<HTMLDivElement | null>(null);
   const chatContainer = useRef<HTMLDivElement | null>(null);
-  const [scrollHelper, setScrollHelper] = useState(1);
-  const [first, setFirst] = useState(true);
 
   const getProfileUser = useQuery({
     queryKey: ["profile", { id: param.userId }],
@@ -43,39 +38,26 @@ export default function ChatPageDetail() {
     enabled: param.userId ? true : false,
   });
 
-  const getChatHis = useInfiniteQuery({
+  const getChatHis = useQuery({
     queryKey: ["chat", { toId: param.userId }],
-    queryFn: async ({ pageParam }) => {
+    queryFn: async () => {
       return await client.chat.getChatHistory({
-        limit: 10,
-        cursor: pageParam === "" ? undefined : pageParam,
         toId: Number.parseInt(param.userId!),
       });
     },
-    initialPageParam: new Date().toISOString(),
-    getNextPageParam: (lastPage, _) =>
-      lastPage.body.nextCursor !== "" ? lastPage.body.nextCursor : null,
-    select: (data) => ({
-      pages: [...data.pages].reverse(),
-      pageParams: [...data.pageParams].reverse(),
-    }),
     enabled: param.userId ? true : false,
   });
 
-  useLayoutEffect(() => {
-    if (bottomChat.current) {
-      if (scrollHelper === 2) {
-        bottomChat.current.scrollIntoView({ behavior: "smooth" });
-        setScrollHelper(1);
-      }
-    }
-  }, [scrollHelper, setScrollHelper]);
+  const handleGoDown = () => {
+    if (bottomChat.current)
+      bottomChat.current.scrollIntoView({ behavior: "smooth" });
+  };
 
-  useLayoutEffect(() => {
-    if (bottomChat.current && first) {
+  useEffect(() => {
+    if (bottomChat.current && getChatHis.isSuccess) {
       bottomChat.current.scrollIntoView({ behavior: "smooth" });
     }
-  }, [getChatHis.data]);
+  }, [getChatHis.data?.body, getChatHis.isSuccess]);
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -111,29 +93,13 @@ export default function ChatPageDetail() {
     }
   };
 
-  const handleScroll = () => {
-    if (chatContainer.current) {
-      const { scrollTop } = chatContainer.current;
-      if (
-        scrollTop === 0 &&
-        getChatHis.hasNextPage &&
-        !getChatHis.isFetchingNextPage
-      ) {
-        getChatHis.fetchNextPage();
-        setFirst(false);
-      } else {
-        setFirst(true);
-      }
-    }
-  };
-
   useEffect(() => {
     if (user && ctx.socket) {
       ctx.socket.on("connect_error", (err) => {
         console.log(err);
         navigate("/login");
       });
-      ctx.socket.on("reply", (d: ChatHistoryBodyRes["body"]["data"][0]) => {
+      ctx.socket.on("reply", (d: ChatHistoryBodyRes["body"][0]) => {
         if (param.userId) {
           if (
             d.fromId !== Number.parseInt(param.userId) &&
@@ -141,29 +107,19 @@ export default function ChatPageDetail() {
           ) {
             return;
           }
-          queryClient.setQueryData<InfiniteData<ChatHistoryBodyRes, string>>(
+          queryClient.setQueryData<ChatHistoryBodyRes>(
             ["chat", { toId: param.userId }],
             (oldData) => {
-              if (oldData !== undefined) {
+              if (oldData) {
                 return {
-                  pageParams: [d.timestamp, ...oldData.pageParams],
-                  pages: [
-                    {
-                      success: true,
-                      message: "Success get history data",
-                      body: { data: [d], nextCursor: d.timestamp },
-                    },
-                    ...oldData.pages,
-                  ],
+                  ...oldData,
+                  body: [...oldData.body, d],
                 };
               }
+
               return oldData;
             }
           );
-
-          if (d.fromId === user.id) {
-            setScrollHelper(2);
-          }
         }
       });
     }
@@ -214,17 +170,18 @@ export default function ChatPageDetail() {
           </div>
 
           <ScrollArea
-            onScroll={handleScroll}
             ref={chatContainer}
             className="relative flex-1 px-4 h-full flex flex-col justify-start"
           >
             {getChatHis.status === "success" &&
-              getChatHis.data?.pages
-                .map((p) => p.body.data)
-                .flat()
-                .map((c, index) => (
-                  <div key={c.id}>
-                    {c.fromId === Number.parseInt(param.userId!) && (
+              getChatHis.data?.body.length > 0 &&
+              [
+                ...getChatHis.data.body,
+                { id: -1, toId: -1, fromId: -1, message: "", timestamp: "" },
+              ].map((c, index) => (
+                <div key={c.id}>
+                  {c.id !== -1 &&
+                    c.fromId === Number.parseInt(param.userId!) && (
                       <div
                         key={c.id}
                         className={cn(
@@ -268,7 +225,8 @@ export default function ChatPageDetail() {
                       </div>
                     )}
 
-                    {c.fromId !== Number.parseInt(param.userId!) && (
+                  {c.id !== -1 &&
+                    c.fromId !== Number.parseInt(param.userId!) && (
                       <div
                         key={c.id}
                         className={cn(
@@ -294,10 +252,11 @@ export default function ChatPageDetail() {
                         </Avatar>
                       </div>
                     )}
-                  </div>
-                ))}
-
-            <div className=" w-full h-1 bottom-0" ref={bottomChat} />
+                  {c.id === -1 && (
+                    <div className=" w-full h-1 bottom-0" ref={bottomChat} />
+                  )}
+                </div>
+              ))}
           </ScrollArea>
 
           <div className="p-4 bg-white border-t">
@@ -309,7 +268,10 @@ export default function ChatPageDetail() {
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyDown={handleKeyPress}
               />
-              <div className="flex justify-end items-center">
+              <div className="flex justify-end gap-4 items-center">
+                <Button onClick={handleGoDown} variant="ghost" size="icon">
+                  <ChevronDown />
+                </Button>
                 <Button
                   onClick={handleSubmit}
                   className="bg-[#0a66c2] hover:bg-[#004182] text-white"

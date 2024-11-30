@@ -2,14 +2,12 @@ import type { ChatRepository } from "../repository/chat.repository.js";
 import type { UsersRepository } from "../repository/users.repository.js";
 
 export class ChatService {
-  public constructor(private chatRepo: ChatRepository, private userRepo: UsersRepository) {}
+  public constructor(
+    private chatRepo: ChatRepository,
+    private userRepo: UsersRepository
+  ) {}
 
-  public async getChatHistory(
-    fromId: number,
-    toId: number,
-    limit: number,
-    cursor?: string
-  ) {
+  public async getChatHistory(fromId: number, toId: number) {
     const fromExist = await this.userRepo.findById(fromId);
     if (!fromExist) {
       return {
@@ -25,7 +23,7 @@ export class ChatService {
         error: "User to not found",
       };
     }
-    const res = await this.chatRepo.getByTwoId(fromId, toId, limit, cursor);
+    const res = await this.chatRepo.getByTwoId(fromId, toId);
 
     if (res === undefined) {
       return {

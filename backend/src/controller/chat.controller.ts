@@ -4,24 +4,9 @@ import { chatService } from "../lib/container.js";
 
 export function getChatHistoryController(route: OpenAPIHono) {
   route.openapi(getChatHistory, async (c) => {
-    const { limit, cursor } = c.req.valid("query");
     const { to_id } = c.req.valid("param");
     const payload = c.get("jwtPayload");
 
-    if (!limit) {
-      return c.json(
-        {
-          success: false,
-          message: "Url request not valid",
-          error: {
-            fieldErrors: {
-              limit: "limit is required",
-            },
-          },
-        },
-        400
-      );
-    }
     if (!to_id) {
       return c.json(
         {
@@ -39,9 +24,7 @@ export function getChatHistoryController(route: OpenAPIHono) {
 
     const res = await chatService.getChatHistory(
       payload.userId,
-      Number.parseInt(to_id),
-      Number.parseInt(limit),
-      cursor
+      Number.parseInt(to_id)
     );
 
     if (res.type === 3) {
@@ -65,13 +48,7 @@ export function getChatHistoryController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success get chat history",
-        body: {
-          data: res.data!,
-          nextCursor:
-            res.data && res.data.length === Number.parseInt(limit)
-              ? res.data[0].timestamp
-              : "",
-        },
+        body: res.data!,
       },
       200
     );

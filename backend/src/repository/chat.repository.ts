@@ -18,23 +18,14 @@ export class ChatRepository {
     }
   }
 
-  public async getByTwoId(
-    fromId: number,
-    toId: number,
-    limit: number,
-    cursor?: string
-  ) {
+  public async getByTwoId(fromId: number, toId: number) {
     try {
       return await this.db.query.chat.findMany({
-        where: and(
-          or(
-            and(eq(chat.fromId, fromId), eq(chat.toId, toId)),
-            and(eq(chat.fromId, toId), eq(chat.toId, fromId))
-          ),
-          cursor ? lt(chat.timestamp, cursor) : undefined
+        where: or(
+          and(eq(chat.fromId, fromId), eq(chat.toId, toId)),
+          and(eq(chat.fromId, toId), eq(chat.toId, fromId))
         ),
         orderBy: desc(chat.timestamp),
-        limit: limit,
       });
     } catch (err) {
       return undefined;

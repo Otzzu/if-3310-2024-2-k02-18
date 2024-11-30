@@ -13,22 +13,14 @@ export class ChatService {
    */
   public getChatHistory({
     toId,
-    limit,
-    cursor,
   }: {
     toId: number,
-    limit: number,
-    cursor?: string,
   }): CancelablePromise<ChatHistoryBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/chat/{to_id}',
       path: {
         'to_id': toId,
-      },
-      query: {
-        'limit': limit,
-        'cursor': cursor,
       },
       errors: {
         400: `Invalid given url`,

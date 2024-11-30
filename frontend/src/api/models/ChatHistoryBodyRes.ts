@@ -5,15 +5,12 @@
 export type ChatHistoryBodyRes = {
   success: boolean;
   message: string;
-  body: {
-    data: Array<{
-      fromId: number;
-      toId: number;
-      message: string;
-      timestamp: string;
-      id: number;
-    }>;
-    nextCursor: string;
-  };
+  body: Array<{
+    fromId: number;
+    toId: number;
+    message: string;
+    timestamp: string;
+    id: number;
+  }>;
 };
 
