@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import { ErrBodyRes } from "@/api";
+import { ApiError, ErrBodyRes } from "@/api";
 import { useNavigate } from "react-router";
 
 const formSchema = z
@@ -45,6 +45,42 @@ const RegisterPage: React.FC = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["self"] });
     },
+    onError: (err) => {
+      if (err instanceof ApiError) {
+        const res = err.body;
+        if (!res.success) {
+          const resErr = res as ErrBodyRes;
+
+          if (resErr.error?.fieldErrors?.username) {
+            form.setError("username", {
+              message: resErr.error.fieldErrors.username,
+            });
+          }
+
+          if (resErr.error?.fieldErrors?.email) {
+            form.setError("email", {
+              message: resErr.error.fieldErrors.email,
+            });
+          }
+
+          if (resErr.error?.fieldErrors?.name) {
+            form.setError("name", {
+              message: resErr.error.fieldErrors.name,
+            });
+          }
+
+          if (resErr.error?.fieldErrors?.password) {
+            form.setError("password", {
+              message: resErr.error.fieldErrors.password,
+            });
+
+            form.setError("confirmPassword", {
+              message: resErr.error.fieldErrors.password,
+            });
+          }
+        }
+      }
+    },
   });
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,45 +97,12 @@ const RegisterPage: React.FC = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const { confirmPassword, ...bodyReq } = values;
-    const res = await query.mutateAsync({ requestBody: bodyReq });
-
-    if (!res.success) {
-      const resErr = res as ErrBodyRes;
-
-      if (resErr.error?.fieldErrors?.username) {
-        form.setError("username", {
-          message: resErr.error.fieldErrors.username,
-        });
-      }
-
-      if (resErr.error?.fieldErrors?.email) {
-        form.setError("email", {
-          message: resErr.error.fieldErrors.email,
-        });
-      }
-
-      if (resErr.error?.fieldErrors?.name) {
-        form.setError("name", {
-          message: resErr.error.fieldErrors.name,
-        });
-      }
-
-      if (resErr.error?.fieldErrors?.password) {
-        form.setError("password", {
-          message: resErr.error.fieldErrors.password,
-        });
-
-        form.setError("confirmPassword", {
-          message: resErr.error.fieldErrors.password,
-        });
-      }
-
+    try {
+      const { confirmPassword, ...bodyReq } = values;
+      await query.mutateAsync({ requestBody: bodyReq });
+      navigate("/");
       return;
-    }
-
-    navigate("/");
-    return;
+    } catch (err) {}
   }
 
   return (

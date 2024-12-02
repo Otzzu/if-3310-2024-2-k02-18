@@ -16,14 +16,26 @@ interface FeedItemProps {
   onDeleteClick: (id: number) => void;
 }
 
-function FeedItem({ id, time, content, name, onEditClick, onDeleteClick }: FeedItemProps) {
+function FeedItem({
+  id,
+  time,
+  content,
+  name,
+  onEditClick,
+  onDeleteClick,
+}: FeedItemProps) {
   return (
     <div className="border-b pb-2 last:border-b-0">
       <div className="flex items-center gap-3 mb-2 justify-between">
         <div className="flex items-center gap-3">
           <Avatar>
             <AvatarImage src="" alt={name} />
-            <AvatarFallback>{name.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
+            <AvatarFallback>
+              {name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
+            </AvatarFallback>
           </Avatar>
           <div>
             <h3 className="font-semibold">{name}</h3>
@@ -32,7 +44,11 @@ function FeedItem({ id, time, content, name, onEditClick, onDeleteClick }: FeedI
         </div>
 
         <div className="flex gap-2">
-          <Button size="icon" variant="ghost" onClick={() => onEditClick(id, content)}>
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={() => onEditClick(id, content)}
+          >
             <Pencil className="h-4 w-4" />
           </Button>
           <Button size="icon" variant="ghost" onClick={() => onDeleteClick(id)}>
@@ -45,15 +61,32 @@ function FeedItem({ id, time, content, name, onEditClick, onDeleteClick }: FeedI
   );
 }
 
-const ConfirmDeleteModal = ({ isOpen, onClose, onConfirm }: { isOpen: boolean; onClose: () => void; onConfirm: () => void }) => {
+const ConfirmDeleteModal = ({
+  isOpen,
+  onClose,
+  onConfirm,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+}) => {
   return (
     <Dialog open={isOpen} onClose={onClose} className="fixed inset-0 z-50">
       <div className="flex items-center justify-center h-full">
         <Dialog.Panel className="bg-white rounded-lg p-6 w-[400px] h-[200px] mx-auto flex flex-col justify-between shadow-lg">
-          <Dialog.Title className="text-lg font-semibold mb-4">Delete Post</Dialog.Title>
-          <p className="text-gray-700">Are you sure you want to delete this post? This action cannot be undone.</p>
+          <Dialog.Title className="text-lg font-semibold mb-4">
+            Delete Post
+          </Dialog.Title>
+          <p className="text-gray-700">
+            Are you sure you want to delete this post? This action cannot be
+            undone.
+          </p>
           <div className="flex justify-end gap-2 mt-4">
-            <Button variant="ghost" onClick={onClose} className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium">
+            <Button
+              variant="ghost"
+              onClick={onClose}
+              className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium"
+            >
               Cancel
             </Button>
             <Button
@@ -69,7 +102,17 @@ const ConfirmDeleteModal = ({ isOpen, onClose, onConfirm }: { isOpen: boolean; o
   );
 };
 
-const EditPostModal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; onClose: () => void; onSave: (updatedContent: string) => void; content: string }) => {
+const EditPostModal = ({
+  isOpen,
+  onClose,
+  onSave,
+  content,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onSave: (updatedContent: string) => void;
+  content: string;
+}) => {
   const [editedContent, setEditedContent] = useState(content);
 
   const handleSave = () => {
@@ -83,7 +126,9 @@ const EditPostModal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; 
     <Dialog open={isOpen} onClose={onClose} className="fixed inset-0 z-50">
       <div className="flex items-center justify-center h-full">
         <Dialog.Panel className="bg-white rounded-lg p-6 w-[800px] h-[600px] mx-auto flex flex-col shadow-lg">
-          <Dialog.Title className="text-lg font-semibold mb-4">Edit Post</Dialog.Title>
+          <Dialog.Title className="text-lg font-semibold mb-4">
+            Edit Post
+          </Dialog.Title>
           <textarea
             value={editedContent}
             onChange={(e) => setEditedContent(e.target.value)}
@@ -91,7 +136,11 @@ const EditPostModal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; 
             rows={5}
           />
           <div className="flex justify-end gap-2 mt-4">
-            <Button variant="ghost" onClick={onClose} className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium">
+            <Button
+              variant="ghost"
+              onClick={onClose}
+              className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium"
+            >
               Cancel
             </Button>
             <Button
@@ -107,7 +156,15 @@ const EditPostModal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; 
   );
 };
 
-const AddPostModal = ({ isOpen, onClose, onAdd }: { isOpen: boolean; onClose: () => void; onAdd: (content: string) => void }) => {
+const AddPostModal = ({
+  isOpen,
+  onClose,
+  onAdd,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onAdd: (content: string) => void;
+}) => {
   const [content, setContent] = useState("");
 
   const handleAddPost = () => {
@@ -122,7 +179,9 @@ const AddPostModal = ({ isOpen, onClose, onAdd }: { isOpen: boolean; onClose: ()
     <Dialog open={isOpen} onClose={onClose} className="fixed inset-0 z-50">
       <div className="flex items-center justify-center h-full">
         <Dialog.Panel className="bg-white rounded-lg p-6 w-[800px] h-[600px] mx-auto flex flex-col shadow-lg">
-          <Dialog.Title className="text-lg font-semibold mb-4">Add New Post</Dialog.Title>
+          <Dialog.Title className="text-lg font-semibold mb-4">
+            Add New Post
+          </Dialog.Title>
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -131,7 +190,11 @@ const AddPostModal = ({ isOpen, onClose, onAdd }: { isOpen: boolean; onClose: ()
             rows={5}
           />
           <div className="flex justify-end gap-2 mt-4">
-            <Button variant="ghost" onClick={onClose} className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium">
+            <Button
+              variant="ghost"
+              onClick={onClose}
+              className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium"
+            >
               Cancel
             </Button>
             <Button
@@ -157,14 +220,18 @@ export default function Profile() {
     profile_photo: "",
     connection_count: 0,
     relevant_posts: [
-      { id: 1, 
-        time: "1 day ago", 
-        content: "pppppppppppppppppppppppppppppppppppp", 
-        name: "PPPPP" },
-      { id: 2, 
-        time: "3 days ago", 
-        content: "ppppppppppppppppppppppppppppppppppppppppppppp", 
-        name: "PPPPP" },
+      {
+        id: 1,
+        time: "1 day ago",
+        content: "pppppppppppppppppppppppppppppppppppp",
+        name: "PPPPP",
+      },
+      {
+        id: 2,
+        time: "3 days ago",
+        content: "ppppppppppppppppppppppppppppppppppppppppppppp",
+        name: "PPPPP",
+      },
     ],
   });
 
@@ -208,10 +275,22 @@ export default function Profile() {
       <Card>
         <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
           <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
-            <AvatarImage src={profileData.profile_photo} alt="Profile picture" />
-            <AvatarFallback>{profileData.fullName.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
+            <AvatarImage
+              src={profileData.profile_photo}
+              alt="Profile picture"
+            />
+            <AvatarFallback>
+              {profileData.fullName
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
+            </AvatarFallback>
           </Avatar>
-          <Button size="icon" variant="ghost" className="absolute top-4 right-4">
+          <Button
+            size="icon"
+            variant="ghost"
+            className="absolute top-4 right-4"
+          >
             <Pencil className="h-4 w-4 rounded-full" />
           </Button>
         </div>
@@ -225,7 +304,9 @@ export default function Profile() {
 
         <CardContent>
           <div>
-            <span className="font-medium text-linkedinBlue">{profileData.connection_count}</span>
+            <span className="font-medium text-linkedinBlue">
+              {profileData.connection_count}
+            </span>
             <span className="text-linkedinBlue"> Connections</span>
           </div>
         </CardContent>
@@ -235,21 +316,31 @@ export default function Profile() {
         <CardHeader>
           <div className="flex">
             <h3 className="text-xl font-semibold flex-1">Recent Posts</h3>
-            <Button className="flex-2" size="icon" variant="ghost" onClick={() => onAddPostClick()}>
+            <Button
+              className="flex-2"
+              size="icon"
+              variant="ghost"
+              onClick={() => onAddPostClick()}
+            >
               <PlusIcon className="h-4 w-4" />
-          </Button>
+            </Button>
           </div>
-
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="space-y-4">
             {profileData.relevant_posts.map((post) => (
-              <FeedItem key={post.id} {...post} onEditClick={handleEditClick} onDeleteClick={handleDeleteClick} />
+              <FeedItem
+                key={post.id}
+                {...post}
+                onEditClick={handleEditClick}
+                onDeleteClick={handleDeleteClick}
+              />
             ))}
           </div>
           <div className="border-t -mx-6">
             <button className="w-full py-3 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
-              Show all 15 posts <ArrowRight className="inline-block ml-1 h-4 w-4" />
+              Show all 15 posts{" "}
+              <ArrowRight className="inline-block ml-1 h-4 w-4" />
             </button>
           </div>
         </CardContent>
@@ -259,9 +350,14 @@ export default function Profile() {
         <CardHeader>
           <div className="flex">
             <h3 className="text-xl font-semibold flex-1">Work History</h3>
-            <Button className="flex-2" size="icon" variant="ghost" onClick={() => onAddPostClick()}>
+            <Button
+              className="flex-2"
+              size="icon"
+              variant="ghost"
+              onClick={() => onAddPostClick()}
+            >
               <Pencil className="h-4 w-4" />
-          </Button>
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -272,9 +368,14 @@ export default function Profile() {
       <Card>
         <CardHeader>
           <div className="flex">
-              <h3 className="text-xl font-semibold flex-1">Recent Posts</h3>
-              <Button className="flex-2" size="icon" variant="ghost" onClick={() => onAddPostClick()}>
-                <PlusIcon className="h-4 w-4" />
+            <h3 className="text-xl font-semibold flex-1">Recent Posts</h3>
+            <Button
+              className="flex-2"
+              size="icon"
+              variant="ghost"
+              onClick={() => onAddPostClick()}
+            >
+              <PlusIcon className="h-4 w-4" />
             </Button>
           </div>
         </CardHeader>
@@ -290,9 +391,23 @@ export default function Profile() {
       </Card>
 
       <Footer />
-      <EditPostModal isOpen={modalEditOpen} onClose={() => setModalEditOpen(false)} onSave={handleSavePost} content={modalContent} />
-      <AddPostModal isOpen={addPostModalOpen} onClose={() => setAddPostModalOpen(false)} onAdd={handleAddPost} content={addPostModalContent} />
-      <ConfirmDeleteModal isOpen={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} onConfirm={handleConfirmDelete} />
+      <EditPostModal
+        isOpen={modalEditOpen}
+        onClose={() => setModalEditOpen(false)}
+        onSave={handleSavePost}
+        content={modalContent}
+      />
+      <AddPostModal
+        isOpen={addPostModalOpen}
+        onClose={() => setAddPostModalOpen(false)}
+        onAdd={handleAddPost}
+        content={addPostModalContent}
+      />
+      <ConfirmDeleteModal
+        isOpen={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }

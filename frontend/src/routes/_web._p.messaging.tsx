@@ -50,7 +50,7 @@ export default function ChatPage() {
   useEffect(() => {
     if (socket) {
       socket.on("reply", (d: ChatHistoryBodyRes["body"][0]) => {
-        console.log("masuk", d);
+        // console.log("masuk", d);
       });
     }
   }, [socket]);

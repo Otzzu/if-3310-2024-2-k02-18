@@ -19,7 +19,7 @@ self.addEventListener("push", (e) => {
       }
     })
     .catch((err) => {
-      console.log("errsw", err);
+      // console.log("errsw", err);
       isOk = false;
     });
 
@@ -32,12 +32,12 @@ self.addEventListener("push", (e) => {
     // console.log("mess", message);
     e.waitUntil(
       self.clients.matchAll({ includeUncontrolled: true }).then((clients) => {
-        console.log("c", clients[0]);
+        // console.log("c", clients[0]);
         const isTabFocused = clients.some((client) => {
           const clientUrl = new URL(client.url);
 
           const clientPath = clientUrl.pathname;
-          console.log("path ", clientPath);
+          // console.log("path ", clientPath);
           return (
             client.visibilityState ===
               "visible" && clientPath === message.options.data.url

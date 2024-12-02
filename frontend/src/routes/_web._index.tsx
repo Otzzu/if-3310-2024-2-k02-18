@@ -51,10 +51,11 @@ export default function HomePage() {
     },
     initialPageParam: null,
     getNextPageParam: (lastPage, _) => lastPage.body.nextCursor,
+    enabled: !!user,
   });
 
   useEffect(() => {
-    console.log(getFeed.isLoading, getFeed.isFetchingNextPage);
+    // console.log(getFeed.isLoading, getFeed.isFetchingNextPage);
     const observer = new IntersectionObserver(
       async ([entry]) => {
         if (

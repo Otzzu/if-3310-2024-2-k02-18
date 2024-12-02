@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import { ErrBodyRes } from "@/api";
+import { ApiError, ErrBodyRes } from "@/api";
 import { useNavigate } from "react-router";
 import { Input } from "@/components/ui/input";
 
@@ -37,6 +37,26 @@ const LoginForm: React.FC = () => {
     onSuccess: async () => {
       queryClient.invalidateQueries({ queryKey: ["self"] });
     },
+    onError: (err) => {
+      if (err instanceof ApiError) {
+        const res = err.body;
+        if (!res.success) {
+          const resErr = res as ErrBodyRes;
+
+          if (resErr.error?.fieldErrors?.identifier) {
+            form.setError("identifier", {
+              message: resErr.error.fieldErrors.identifier,
+            });
+          }
+
+          if (resErr.error?.fieldErrors?.password) {
+            form.setError("password", {
+              message: resErr.error.fieldErrors.password,
+            });
+          }
+        }
+      }
+    },
   });
   const navigate = useNavigate();
 
@@ -49,33 +69,16 @@ const LoginForm: React.FC = () => {
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    const res = await query.mutateAsync({
-      requestBody: {
-        identifier: values.identifier,
-        password: values.password,
-      },
-    });
-
-    if (!res.success) {
-      const resErr = res as ErrBodyRes;
-
-      if (resErr.error?.fieldErrors?.identifier) {
-        form.setError("identifier", {
-          message: resErr.error.fieldErrors.identifier,
-        });
-      }
-
-      if (resErr.error?.fieldErrors?.password) {
-        form.setError("password", {
-          message: resErr.error.fieldErrors.password,
-        });
-      }
-
+    try {
+      await query.mutateAsync({
+        requestBody: {
+          identifier: values.identifier,
+          password: values.password,
+        },
+      });
+      navigate("/");
       return;
-    }
-
-    navigate("/");
-    return;
+    } catch (error) {}
   };
 
   return (

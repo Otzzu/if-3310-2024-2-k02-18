@@ -44,9 +44,12 @@ export default function App() {
   const { setUser } = useAuth();
   const query = useQuery({
     queryKey: ["self"],
-    queryFn: client.users.self.bind(client.users),
+    queryFn: () => {
+      return client.users.self();
+    },
     retry: false,
     staleTime: 1 * 60 * 60,
+    
   });
 
   useEffect(() => {
@@ -56,7 +59,6 @@ export default function App() {
     }
 
     if (query.isError) {
-      console.log("err");
       setUser(null);
     }
   }, [query.data?.body, query.isError]);

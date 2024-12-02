@@ -29,7 +29,7 @@ export default function setupWebsocket(httpServer: ServerType) {
       if (payload.userId !== msg.fromId) {
         socket.disconnect();
       }
-      console.log("message ", msg);
+      // console.log("message ", msg);
       const res = await chatService.create(msg.fromId, msg.toId, msg.message);
 
       if (res.type === 0) {

@@ -9,7 +9,7 @@ export class PushRepository {
   public async createOrUpdate(
     data: Omit<InferInsertModel<typeof pushSubscriptions>, "createdAt">
   ) {
-    console.log("halo");
+    // console.log("halo");
     return await this.db
       .insert(pushSubscriptions)
       .values(data)
