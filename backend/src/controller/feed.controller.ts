@@ -269,7 +269,9 @@ export function getFeedController(route: OpenAPIHono) {
         body: {
           data: feeds,
           nextCursor:
-            feeds.length > 0 ? feeds[feeds.length - 1].id! : undefined,
+            feeds.length === Number.parseInt(limit)
+              ? feeds[feeds.length - 1].id!
+              : undefined,
         },
       },
       200

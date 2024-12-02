@@ -2,31 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { FeedBodyReq } from '../models/FeedBodyReq';
+import type { GetFeedBodyRes } from '../models/GetFeedBodyRes';
+import type { GetFeedsBodyRes } from '../models/GetFeedsBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class FeedService {
   constructor(public readonly httpRequest: BaseHttpRequest) {}
   /**
-   * @returns any Create feed successfull
+   * @returns GetFeedBodyRes Create feed successfull
    * @throws ApiError
    */
   public createFeed({
     requestBody,
   }: {
-    requestBody?: {
-      content: string;
-    },
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id: number;
-      createdAt: string;
-      updatedAt: string;
-      content: string;
-      userId: number;
-    };
-  }> {
+    requestBody?: FeedBodyReq,
+  }): CancelablePromise<GetFeedBodyRes> {
     return this.httpRequest.request({
       method: 'POST',
       url: '/api/feed',
@@ -40,7 +31,7 @@ export class FeedService {
     });
   }
   /**
-   * @returns any Get feed successfull
+   * @returns GetFeedsBodyRes Get feed successfull
    * @throws ApiError
    */
   public getFeeds({
@@ -49,24 +40,7 @@ export class FeedService {
   }: {
     limit: number,
     cursor?: number,
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      data: Array<{
-        id: number | null;
-        content: string | null;
-        createdAt: string | null;
-        updatedAt: string | null;
-        userId: number | null;
-        userFullName: string | null;
-        userUsername: string | null;
-        userEmail: string | null;
-        userProfile: string | null;
-      }>;
-      nextCursor?: number;
-    };
-  }> {
+  }): CancelablePromise<GetFeedsBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/feed',
@@ -82,7 +56,7 @@ export class FeedService {
     });
   }
   /**
-   * @returns any Update feed successfull
+   * @returns GetFeedBodyRes Update feed successfull
    * @throws ApiError
    */
   public updateFeed({
@@ -90,20 +64,8 @@ export class FeedService {
     requestBody,
   }: {
     postId: number,
-    requestBody?: {
-      content: string;
-    },
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id: number;
-      createdAt: string;
-      updatedAt: string;
-      content: string;
-      userId: number;
-    };
-  }> {
+    requestBody?: FeedBodyReq,
+  }): CancelablePromise<GetFeedBodyRes> {
     return this.httpRequest.request({
       method: 'PUT',
       url: '/api/feed/{post_id}',
@@ -121,24 +83,14 @@ export class FeedService {
     });
   }
   /**
-   * @returns any Delete feed successfull
+   * @returns GetFeedBodyRes Delete feed successfull
    * @throws ApiError
    */
   public deleteFeed({
     postId,
   }: {
     postId: number,
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      id: number;
-      createdAt: string;
-      updatedAt: string;
-      content: string;
-      userId: number;
-    };
-  }> {
+  }): CancelablePromise<GetFeedBodyRes> {
     return this.httpRequest.request({
       method: 'DELETE',
       url: '/api/feed/{post_id}',

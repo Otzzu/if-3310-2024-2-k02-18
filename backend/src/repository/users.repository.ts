@@ -1,6 +1,6 @@
-import { asc, eq, ilike, or } from "drizzle-orm";
+import { asc, desc, eq, ilike, or } from "drizzle-orm";
 import type { Database } from "../db/index.js";
-import { users } from "../db/schema.js";
+import { feed, users } from "../db/schema.js";
 import type {
   UserInsertSchema,
   UserUpdateSchema,
@@ -92,8 +92,6 @@ export class UsersRepository {
     }
   }
 
-  
-
   public async getByFilter(query: string) {
     try {
       return await this.db.query.users.findMany({
@@ -129,7 +127,7 @@ export class UsersRepository {
     userId: number
   ) {
     try {
-      const { feed, ...partialSelectCriteria } = access;
+      const { feed: isFeed, ...partialSelectCriteria } = access;
 
       return await this.db.query.users.findFirst({
         where: eq(users.id, userId),
@@ -140,7 +138,11 @@ export class UsersRepository {
           updatedAt: true,
         },
         with: {
-          feeds: feed ? true : undefined,
+          feeds: isFeed ? {
+            limit: 5,
+            orderBy: desc(feed.createdAt)
+            
+          } : undefined,
         },
       });
     } catch (err) {

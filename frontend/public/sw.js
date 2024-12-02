@@ -1,4 +1,3 @@
-
 self.addEventListener("push", (e) => {
   if (
     typeof Notification === "undefined" ||
@@ -7,13 +6,52 @@ self.addEventListener("push", (e) => {
   ) {
     return;
   }
+
+  let isOk = true;
+
+  fetch(`${import.meta.env.VITE_BASE_BE_URL}/api/user/self`, {
+    credentials: "include",
+    method: "GET",
+  })
+    .then((res) => {
+      if (!res.ok) {
+        isOk = false;
+      }
+    })
+    .catch((err) => {
+      console.log("errsw", err);
+      isOk = false;
+    });
+
+  if (!isOk) {
+    return;
+  }
   try {
     const message = e.data.json();
+    
+    // console.log("mess", message);
     e.waitUntil(
-      self.registration.showNotification(message.title, {
-        icon: "/icon-foreground.png",
-        badge: "/logo-nobg-256x256.png",
-        ...message.options,
+      self.clients.matchAll({ includeUncontrolled: true }).then((clients) => {
+        console.log("c", clients[0]);
+        const isTabFocused = clients.some((client) => {
+          const clientUrl = new URL(client.url);
+
+          const clientPath = clientUrl.pathname;
+          console.log("path ", clientPath);
+          return (
+            client.visibilityState ===
+              "visible" && clientPath === message.options.data.url
+          );
+        });
+
+        if (isTabFocused) {
+          return;
+        }
+
+        return self.registration.showNotification(message.title, {
+          icon: "/favicon.svg",
+          ...message.options,
+        });
       })
     );
   } catch (err) {
@@ -28,6 +66,7 @@ self.addEventListener("notificationclick", (e) => {
     rootUrl.pathname = e.notification.data.url;
   }
   const url = rootUrl.href;
+  // console.log("url", url, e.notification);
   e.waitUntil(
     self.clients.matchAll().then((clients) => {
       for (const client of clients) {
