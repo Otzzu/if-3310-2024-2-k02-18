@@ -62,7 +62,8 @@ export default function HomePage() {
   const profileDummy = {
     name: "User1",
     email: "user1@gmail.com",
-    avatarSrc: "/placeholder.svg",
+    profilePhotoPath: "",
+    userName: "sssssssssss",
   };
 
   const handleAccept = (name: string) => {
@@ -79,9 +80,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl flex gap-4">
 
           <ProfileCard
-            name={profileDummy.name}
+            fullName={profileDummy.name}
             email={profileDummy.email}
-            avatarSrc={profileDummy.avatarSrc}
+            profilePhotoPath={profileDummy.profilePhotoPath}
+            username={profileDummy.userName}
           />
           <div className="flex-1">
 
