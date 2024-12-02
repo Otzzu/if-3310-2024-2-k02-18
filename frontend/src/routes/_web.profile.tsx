@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Card, CardContent, CardHeader} from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import Footer from "@/components/ui/footer"
 import { Pencil, ArrowRight } from 'lucide-react'
 
 interface FeedItemProps {
@@ -34,65 +35,36 @@ function FeedItem({ name, avatarSrc, time, content, subtitle }: FeedItemProps) {
 // dummy
 export default function Profile() {
   const profileData = {
-    name: "User1",
-    email: "user1@gmail.com",
-    avatarSrc: "",
-    occupation: "Software Developer at Tech Company",
-    connections: "500+"
+    id: "0",
+    username: "PPPPP",
+    fullName: "PPPPP",
+    work_history: "Experienced in software development with expertise in web and mobile applications.",
+    skills: ["JavaScript", "React", "Node.js", "TypeScript", "UI/UX Design"],
+    profile_photo: "",
+    connection_count: 0,
+    relevant_posts: [
+      {
+        id: 1,
+        time: "1 day ago",
+        content: "Excited to share my new project launch!",
+        name: "PPPPP",
+      },
+      {
+        id: 2,
+        time: "3 days ago",
+        content: "Had a great time at the conference last week.",
+        name: "PPPPP",
+      },
+    ],
   };
 
-  const feedItems = [
-    {
-      name: "Tech Company",
-      avatarSrc: "",
-      time: "2020 - Present • 3 yrs",
-      content: "Software Developer",
-      subtitle: "Full-time"
-    },
-    {
-      name: "Tech Company",
-      avatarSrc: "",
-      time: "2020 - Present • 3 yrs",
-      content: "Software Developer",
-      subtitle: "Full-time"
-    },
-    {
-      name: "Tech Company",
-      avatarSrc: "",
-      time: "2020 - Present • 3 yrs",
-      content: "Software Developer",
-      subtitle: "Full-time"
-    }
-  ];
-
-  const recentPosts = [
-    {
-      name: "User1",
-      avatarSrc: "",
-      time: "2 days ago",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    {
-      name: "User1",
-      avatarSrc: "",
-      time: "2 days ago",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    {
-      name: "User1",
-      avatarSrc: "",
-      time: "2 days ago",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    }
-  ];
-
   return (
-    <div className="max-w-4xl mx-auto space-y-4">
+    <div className="w-[800px] mx-auto space-y-4 mb-5">
       <Card>
         <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
           <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
-            <AvatarImage src={profileData.avatarSrc} alt="Profile picture" />
-            <AvatarFallback>JD</AvatarFallback>
+            <AvatarImage src={profileData.profile_photo} alt="Profile picture" />
+            <AvatarFallback>{profileData.fullName.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
           </Avatar>
           <Button size="icon" variant="ghost" className="absolute top-4 right-4">
             <Pencil className="h-4 w-4" />
@@ -101,55 +73,15 @@ export default function Profile() {
 
         <CardHeader className="pt-16 pb-4">
           <div className="space-y-1">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold">{profileData.name}</h2>
-            </div>
-            <p className="text-muted-foreground">{profileData.occupation}</p>
+            <h2 className="text-2xl font-bold">{profileData.fullName}</h2>
+            <p className="text-muted-foreground">{profileData.username}</p>
           </div>
         </CardHeader>
 
         <CardContent>
           <div>
-            <span className="font-medium text-linkedinBlue">{profileData.connections}</span>
-            <span className="text-sm text-linkedinBlue"> Connections</span>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <h3 className="text-xl font-semibold">Work History</h3>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <div className="space-y-4">
-            {feedItems.map((item, index) => (
-              <FeedItem key={index} {...item} />
-            ))}
-          </div>
-          <div className="border-t -mx-6">
-            <button className="w-full py-3 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
-              Show all 4 work experiences <ArrowRight className="inline-block ml-1 h-4 w-4" />
-            </button>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <h3 className="text-xl font-semibold">Skills</h3>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-wrap gap-2">
-            {['JavaScript', 'React', 'Node.js', 'TypeScript', 'UI/UX Design'].map((skill) => (
-              <Badge key={skill} variant="secondary" className="px-3 py-1">
-                {skill}
-              </Badge>
-            ))}
-          </div>
-          <div className="border-t -mx-6">
-            <button className="w-full py-3 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
-              Show all 12 skills <ArrowRight className="inline-block ml-1 h-4 w-4" />
-            </button>
+            <span className="font-medium text-linkedinBlue">{profileData.connection_count}</span>
+            <span className="text-linkedinBlue"> Connections</span>
           </div>
         </CardContent>
       </Card>
@@ -160,8 +92,8 @@ export default function Profile() {
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="space-y-4">
-            {recentPosts.map((post, index) => (
-              <FeedItem key={index} {...post} />
+            {profileData.relevant_posts.map((post) => (
+              <FeedItem key={post.id} {...post} />
             ))}
           </div>
           <div className="border-t -mx-6">
@@ -171,6 +103,33 @@ export default function Profile() {
           </div>
         </CardContent>
       </Card>
+
+      <Card>
+        <CardHeader>
+          <h3 className="text-xl font-semibold">Work History</h3>
+        </CardHeader>
+        <CardContent>
+          <p className="text-gray-800">{profileData.work_history}</p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <h3 className="text-xl font-semibold">Skills</h3>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {profileData.skills.map((skill) => (
+              <Badge key={skill} variant="secondary" className="px-3 py-1">
+                {skill}
+              </Badge>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Footer></Footer>
+
     </div>
-  )
+  );
 }
