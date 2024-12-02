@@ -108,9 +108,9 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col justify-center items-center">
       <header className="mb-8">
-        <a href="/" className="text-4xl font-bold text-blue-600">
+        <a href="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
-          <span className="text-white bg-blue-600 rounded px-2">Purry</span>
+          <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
         </a>
       </header>
       <main className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
@@ -223,9 +223,9 @@ const RegisterPage: React.FC = () => {
             />
             <Button
               type="submit"
-              className="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+              className="mt-4 w-full bg-linkedinBlue text-white py-6 rounded-full font-bold hover:bg-linkedinBlueHover transition"
             >
-              Agree and Join
+              Agree & Join
             </Button>
           </form>
         </Form>

@@ -145,7 +145,7 @@ const EditPostModal = ({
             </Button>
             <Button
               onClick={handleSave}
-              className="text-blue-600 border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-blue-600 hover:text-white transition font-medium bg-white"
+              className="text-linkedinBlue border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-linkedinBlue hover:text-white transition font-medium bg-white"
             >
               Save
             </Button>
@@ -199,7 +199,7 @@ const AddPostModal = ({
             </Button>
             <Button
               onClick={handleAddPost}
-              className="text-blue-600 border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-blue-600 hover:text-white transition font-medium bg-white"
+              className="text-linkedinBlue border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-linkedinBlue hover:text-white transition font-medium bg-white"
             >
               Add Post
             </Button>
