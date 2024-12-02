@@ -12,6 +12,7 @@
     "generate2": "openapi --input http://localhost:3000/doc --output src/api --indent 2 --useUnionTypes --useOptions --name ApiClient --client axios"
   },
   "dependencies": {
+    "@headlessui/react": "^2.2.0",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-avatar": "^1.1.1",
     "@radix-ui/react-dialog": "^1.1.2",
