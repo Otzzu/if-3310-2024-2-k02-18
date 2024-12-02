@@ -40,7 +40,7 @@ function FeedItem({ name, avatarSrc, onAccept, onIgnore }: FeedItemProps) {
           </button>
           <button
             onClick={onAccept}
-            className="text-blue-600 border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-blue-600 hover:text-white transition font-medium"
+            className="text-linkedinBlue border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-linkedinBlue hover:text-white transition font-medium"
           >
             Accept
           </button>

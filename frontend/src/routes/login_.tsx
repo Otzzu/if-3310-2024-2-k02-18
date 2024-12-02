@@ -81,9 +81,9 @@ const LoginForm: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
       <header className="mb-8">
-        <a href="/" className="text-4xl font-bold text-blue-600">
+        <a href="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
-          <span className="text-white bg-blue-600 rounded px-2">Purry</span>
+          <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
         </a>
       </header>
       <main className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">
@@ -141,7 +141,7 @@ const LoginForm: React.FC = () => {
             />
             <Button
               type="submit"
-              className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
+              className="w-full bg-linkedinBlue text-white py-3 rounded-lg font-semibold hover:bg-linkedinBlueHover"
             >
               Sign in
             </Button>
@@ -149,7 +149,7 @@ const LoginForm: React.FC = () => {
         </Form>
         <div className="text-center mt-6 text-sm">
           New to LinkedIn?{" "}
-          <a href="register" className="text-blue-600 font-semibold">
+          <a href="register" className="text-linkedinBlue font-semibold">
             Join now
           </a>
         </div>

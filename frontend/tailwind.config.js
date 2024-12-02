@@ -54,6 +54,7 @@ export default {
   				'5': 'hsl(var(--chart-5))'
   			},
 			linkedinBlue: '#0a66c2',
+			linkedinBlueHover: '#004182',
   		}
   	}
   },

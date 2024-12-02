@@ -103,7 +103,7 @@ export default function Navbar() {
       <div className="max-w-[1100px] w-full flex items-center justify-between px-4 py-2 mx-auto">
         <a
           href="#"
-          className="text-white bg-blue-600 font-bold text-[24px] px-1 py-0 rounded-md"
+          className="text-white bg-linkedinBlue font-bold text-[24px] px-1 py-0 rounded-md"
         >
           ur
         </a>
@@ -167,13 +167,13 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <NavLink
                 to="/login"
-                className="text-blue-600 border border-blue-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-100"
+                className="text-linkedinBlue border border-linkedinBlue px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-100"
               >
                 Sign In
               </NavLink>
               <NavLink
                 to="/register"
-                className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700"
+                className="bg-linkedinBlue text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-linkedinBlueHover"
               >
                 Join Now
               </NavLink>
