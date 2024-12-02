@@ -237,7 +237,7 @@ const RegisterPage: React.FC = () => {
             />
             <Button
               type="submit"
-              className="mt-4 w-full bg-linkedinBlue text-white py-6 rounded-full font-bold hover:bg-linkedinBlueHover transition"
+              className="mt-4 w-full bg-linkedinBlue text-white text-lg py-6 rounded-full font-bold hover:bg-linkedinBlueHover transition"
             >
               Agree & Join
             </Button>

@@ -150,7 +150,7 @@ const LoginForm: React.FC = () => {
             />
             <Button
               type="submit"
-              className="w-full bg-linkedinBlue text-white py-3 rounded-lg font-semibold hover:bg-linkedinBlueHover"
+              className="mt-4 w-full bg-linkedinBlue text-white text-lg py-6 rounded-full font-bold hover:bg-linkedinBlueHover transition"
             >
               Sign in
             </Button>
