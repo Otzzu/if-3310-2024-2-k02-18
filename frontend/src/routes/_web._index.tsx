@@ -1,10 +1,11 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import FeedComponent from "@/components/ui/feed-component";
 import ProfileCard from "@/components/ui/profile-card";
-// import Input from "@/compon/ents/ui/input";
+import Footer from "@/components/ui/footer";
+
 
 export default function HomePage() {
-  // Dummy data
+  // Dummy
   const profileData = {
     name: "User1",
     email: "user1@gmail.com",
@@ -39,21 +40,24 @@ export default function HomePage() {
   return (
     <div className="p-4">
       <div className="mx-auto max-w-6xl flex gap-5">
-        <ProfileCard {...profileData} />
+        <div>
+          <ProfileCard {...profileData} />
+          <Footer></Footer>
+        </div>
+
         <div className="flex-1 flex flex-col gap-4">
-          <Card className="rounded-xl border bg-card text-card-foreground shadow w-[800px] overflow-y-auto">
-            <div className="p-4 flex items-center gap-4 h-auto">
+          <Card className="rounded-xl border bg-card text-card-foreground shadow w-[800px]">
+            <div className="p-4 flex items-center gap-4 overflow-y-auto">
             <textarea
+            
               placeholder="Start a post..."
-              className="flex-1 rounded-md border border-gray-300 p-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 min-h-[50px] h-auto"
+              className="flex-1 rounded-md border border-gray-300 p-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 overflow-y-auto overflow-hidden disabled:resize-none"
             />
 
-
-              <button className="text-white bg-blue-600 py-1 px-4 rounded-lg hover:bg-blue-700 transition font-medium">
+              <button className="text-white bg-blue-600 py-1 px-4 rounded-lg hover:bg-blue-700 transition font-medium" >
                 Post
               </button>
             </div>
-
 
           </Card>
 
