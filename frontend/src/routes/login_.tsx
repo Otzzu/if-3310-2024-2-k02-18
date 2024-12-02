@@ -10,14 +10,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import { ErrBodyRes, LoginBodyRes } from "@/api";
+import { ErrBodyRes } from "@/api";
 import { useNavigate } from "react-router";
-import { setupNotification } from "@/lib/push";
+import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
   identifier: z.string().min(1, { message: "Identifier is required" }).email({
