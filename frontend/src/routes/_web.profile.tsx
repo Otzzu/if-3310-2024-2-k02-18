@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Footer from "@/components/ui/footer";
-import { Pencil, Trash, ArrowRight, PlusIcon } from "lucide-react"; 
+import { Pencil, Trash, ArrowRight, PlusIcon } from "lucide-react";
 import { Dialog } from "@headlessui/react";
 import { useState } from "react";
 
@@ -13,7 +13,7 @@ interface FeedItemProps {
   content: string;
   name: string;
   onEditClick: (id: number, content: string) => void;
-  onDeleteClick: (id: number) => void; 
+  onDeleteClick: (id: number) => void;
 }
 
 function FeedItem({ id, time, content, name, onEditClick, onDeleteClick }: FeedItemProps) {
@@ -51,7 +51,7 @@ const ConfirmDeleteModal = ({ isOpen, onClose, onConfirm }: { isOpen: boolean; o
       <div className="flex items-center justify-center h-full">
         <Dialog.Panel className="bg-white rounded-lg p-6 w-[400px] h-[200px] mx-auto flex flex-col justify-between shadow-lg">
           <Dialog.Title className="text-lg font-semibold mb-4">Delete Post</Dialog.Title>
-          <p className="text-gray-700">The post will be deleted.</p>
+          <p className="text-gray-700">Are you sure you want to delete this post? This action cannot be undone.</p>
           <div className="flex justify-end gap-2 mt-4">
             <Button variant="ghost" onClick={onClose} className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium">
               Cancel
@@ -69,13 +69,14 @@ const ConfirmDeleteModal = ({ isOpen, onClose, onConfirm }: { isOpen: boolean; o
   );
 };
 
-
-const Modal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; onClose: () => void; onSave: (updatedContent: string) => void; content: string }) => {
+const EditPostModal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; onClose: () => void; onSave: (updatedContent: string) => void; content: string }) => {
   const [editedContent, setEditedContent] = useState(content);
 
   const handleSave = () => {
-    onSave(editedContent);
-    onClose();
+    if (editedContent.trim()) {
+      onSave(editedContent);
+      onClose();
+    }
   };
 
   return (
@@ -106,37 +107,74 @@ const Modal = ({ isOpen, onClose, onSave, content }: { isOpen: boolean; onClose:
   );
 };
 
+const AddPostModal = ({ isOpen, onClose, onAdd }: { isOpen: boolean; onClose: () => void; onAdd: (content: string) => void }) => {
+  const [content, setContent] = useState("");
+
+  const handleAddPost = () => {
+    if (content.trim()) {
+      onAdd(content);
+      setContent("");
+      onClose();
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onClose={onClose} className="fixed inset-0 z-50">
+      <div className="flex items-center justify-center h-full">
+        <Dialog.Panel className="bg-white rounded-lg p-6 w-[800px] h-[600px] mx-auto flex flex-col shadow-lg">
+          <Dialog.Title className="text-lg font-semibold mb-4">Add New Post</Dialog.Title>
+          <textarea
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            className="flex-grow p-3 border border-gray-300 rounded-md resize-none"
+            placeholder="Write your post here..."
+            rows={5}
+          />
+          <div className="flex justify-end gap-2 mt-4">
+            <Button variant="ghost" onClick={onClose} className="text-gray-600 py-1 px-4 rounded-lg hover:bg-gray-200 transition font-medium">
+              Cancel
+            </Button>
+            <Button
+              onClick={handleAddPost}
+              className="text-blue-600 border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-blue-600 hover:text-white transition font-medium bg-white"
+            >
+              Add Post
+            </Button>
+          </div>
+        </Dialog.Panel>
+      </div>
+    </Dialog>
+  );
+};
 
 export default function Profile() {
   const [profileData, setProfileData] = useState({
     id: "0",
     username: "PPPPP",
     fullName: "PPPPP",
-    work_history: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sapiente, aliquam numquam earum possimus dolorem odio unde dolorum sint? Minus repudiandae aspernatur et in explicabo dicta nesciunt corporis reiciendis facere qui?/",
+    work_history: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
     skills: ["JavaScript", "React", "Node.js", "TypeScript", "UI/UX Design"],
     profile_photo: "",
     connection_count: 0,
     relevant_posts: [
-      {
-        id: 1,
-        time: "1 day ago",
-        content: "Excited to share my new project launch!",
-        name: "PPPPP",
-      },
-      {
-        id: 2,
-        time: "3 days ago",
-        content: "Had a great time at the conference last week.",
-        name: "PPPPP",
-      },
+      { id: 1, 
+        time: "1 day ago", 
+        content: "pppppppppppppppppppppppppppppppppppp", 
+        name: "PPPPP" },
+      { id: 2, 
+        time: "3 days ago", 
+        content: "ppppppppppppppppppppppppppppppppppppppppppppp", 
+        name: "PPPPP" },
     ],
   });
 
   const [modalEditOpen, setModalEditOpen] = useState(false);
   const [modalContent, setModalContent] = useState("");
+  const [addPostModalContent, setAddPostModalContent] = useState("");
   const [editingPostId, setEditingPostId] = useState<number | null>(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [postToDelete, setPostToDelete] = useState<number | null>(null); 
+  const [postToDelete, setPostToDelete] = useState<number | null>(null);
+  const [addPostModalOpen, setAddPostModalOpen] = useState(false);
 
   const handleEditClick = (id: number, content: string) => {
     setEditingPostId(id);
@@ -145,9 +183,7 @@ export default function Profile() {
   };
 
   const handleSavePost = (updatedContent: string) => {
-    if (editingPostId !== null) {
-      //
-    }
+    setModalEditOpen(false);
   };
 
   const handleDeleteClick = (id: number) => {
@@ -156,10 +192,15 @@ export default function Profile() {
   };
 
   const handleConfirmDelete = () => {
-    if (postToDelete !== null) {
-      //
-    }
-    setDeleteModalOpen(false);
+    //
+  };
+
+  const handleAddPost = (content: string) => {
+    //
+  };
+
+  const onAddPostClick = () => {
+    setAddPostModalOpen(true);
   };
 
   return (
@@ -249,7 +290,8 @@ export default function Profile() {
       </Card>
 
       <Footer />
-      <Modal isOpen={modalEditOpen} onClose={() => setModalEditOpen(false)} onSave={handleSavePost} content={modalContent} />
+      <EditPostModal isOpen={modalEditOpen} onClose={() => setModalEditOpen(false)} onSave={handleSavePost} content={modalContent} />
+      <AddPostModal isOpen={addPostModalOpen} onClose={() => setAddPostModalOpen(false)} onAdd={handleAddPost} content={addPostModalContent} />
       <ConfirmDeleteModal isOpen={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} onConfirm={handleConfirmDelete} />
     </div>
   );
