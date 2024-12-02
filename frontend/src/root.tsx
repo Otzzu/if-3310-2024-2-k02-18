@@ -40,6 +40,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+export async function clientLoader() {
+  await queryClient.prefetchQuery({
+    queryKey: ["self"],
+    queryFn: () => {
+      return client.users.self();
+    },
+  });
+
+  return;
+}
+
 export default function App() {
   const { setUser } = useAuth();
   const query = useQuery({
@@ -49,7 +60,6 @@ export default function App() {
     },
     retry: false,
     staleTime: 1 * 60 * 60,
-    
   });
 
   useEffect(() => {
@@ -63,7 +73,8 @@ export default function App() {
     }
   }, [query.data?.body, query.isError]);
 
-  if (query.isLoading) {
+  if (query.isPending) {
+    console.log("mauk")
     return <></>;
   }
 

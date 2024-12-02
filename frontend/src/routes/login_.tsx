@@ -40,7 +40,7 @@ const LoginForm: React.FC = () => {
     onError: (err) => {
       if (err instanceof ApiError) {
         const res = err.body;
-        if (!res.success) {
+        if (!res.success && err.status >= 400 && err.status < 500) {
           const resErr = res as ErrBodyRes;
 
           if (resErr.error?.fieldErrors?.identifier) {
@@ -48,12 +48,18 @@ const LoginForm: React.FC = () => {
               message: resErr.error.fieldErrors.identifier,
             });
           }
-
           if (resErr.error?.fieldErrors?.password) {
             form.setError("password", {
               message: resErr.error.fieldErrors.password,
             });
           }
+        } else if (!res.success && err.status >= 500) {
+          form.setError("identifier", {
+            message: "Login error please try again later",
+          });
+          form.setError("password", {
+            message: "Login error please try again later",
+          });
         }
       }
     },

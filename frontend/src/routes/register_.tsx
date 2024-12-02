@@ -48,7 +48,7 @@ const RegisterPage: React.FC = () => {
     onError: (err) => {
       if (err instanceof ApiError) {
         const res = err.body;
-        if (!res.success) {
+        if (!res.success && err.status >= 400 && err.status < 500) {
           const resErr = res as ErrBodyRes;
 
           if (resErr.error?.fieldErrors?.username) {
@@ -56,19 +56,16 @@ const RegisterPage: React.FC = () => {
               message: resErr.error.fieldErrors.username,
             });
           }
-
           if (resErr.error?.fieldErrors?.email) {
             form.setError("email", {
               message: resErr.error.fieldErrors.email,
             });
           }
-
           if (resErr.error?.fieldErrors?.name) {
             form.setError("name", {
               message: resErr.error.fieldErrors.name,
             });
           }
-
           if (resErr.error?.fieldErrors?.password) {
             form.setError("password", {
               message: resErr.error.fieldErrors.password,
@@ -78,6 +75,23 @@ const RegisterPage: React.FC = () => {
               message: resErr.error.fieldErrors.password,
             });
           }
+        } else if (!res.success && err.status >= 500) {
+          form.setError("username", {
+            message: "Register error please try again later",
+          });
+          form.setError("email", {
+            message: "Register error please try again later",
+          });
+          form.setError("name", {
+            message: "Register error please try again later",
+          });
+          form.setError("password", {
+            message: "Register error please try again later",
+          });
+
+          form.setError("confirmPassword", {
+            message: "Register error please try again later",
+          });
         }
       }
     },
