@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ChatPage() {
   const { user } = useAuth();
@@ -48,7 +49,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (socket) {
-      socket.on("reply", (d: ChatHistoryBodyRes["body"]["data"][0]) => {
+      socket.on("reply", (d: ChatHistoryBodyRes["body"][0]) => {
         console.log("masuk", d);
       });
     }
@@ -72,7 +73,7 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div className="overflow-y-auto h-full bg-white">
+        <ScrollArea className="h-full bg-white">
           {users
             .filter(
               (u) =>
@@ -117,7 +118,7 @@ export default function ChatPage() {
                 )}
               </NavLink>
             ))}
-        </div>
+        </ScrollArea>
       </div>
 
       <Outlet context={{ socket: socket }} />

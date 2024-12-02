@@ -29,7 +29,7 @@ export function getSelfController(route: OpenAPIHono) {
         body: {
           id: data.id,
           email: data.email,
-          username: data.email,
+          username: data.username,
           fullName: data.fullName,
           profilePhotoPath: data.profilePhotoPath,
         },
