@@ -123,21 +123,20 @@ export class ConnectionService {
    * @throws ApiError
    */
   public checkConnection({
-    requestBody,
+    userId,
   }: {
-    requestBody?: {
-      from_id: number;
-    },
+    userId: number,
   }): CancelablePromise<{
     success: boolean;
     message: string;
-    body: string;
+    body: 'CONNECT' | 'PENDING' | 'UNCONNECT';
   }> {
     return this.httpRequest.request({
       method: 'GET',
-      url: '/api/connection/check',
-      body: requestBody,
-      mediaType: 'application/json',
+      url: '/api/connection/check/{user_id}',
+      path: {
+        'user_id': userId,
+      },
       errors: {
         400: `Invalid body request`,
         500: `Failed check connection`,

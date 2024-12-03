@@ -1,7 +1,7 @@
 import { GetFeedsBodyRes } from "@/api";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import placeholder from "@/assets/user.png";
-import { formatDateTime, cn } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import {
   DropdownMenu,
@@ -15,6 +15,7 @@ import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { EditPostDialog } from "./edit-feed-dialog";
 import { useState } from "react";
+import { DeleteConfirmationDialog } from "./delete-confirmation-dialog";
 
 export default function FeedComponent({
   userFullName,
@@ -28,6 +29,7 @@ export default function FeedComponent({
 }: GetFeedsBodyRes["body"]["data"][0]) {
   const { user } = useAuth();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const [modalConOpen, setModalConOpen] = useState<boolean>(false);
 
   const deletePost = useMutation({
     mutationFn: client.feed.deleteFeed.bind(client.feed),
@@ -47,13 +49,20 @@ export default function FeedComponent({
   return (
     <div className="border-b-2 py-4 w-full">
       {user && (
-        <EditPostDialog
-          user={user}
-          oldContent={content || ""}
-          id={id}
-          open={modalOpen}
-          setOpen={setModalOpen}
-        />
+        <>
+          <EditPostDialog
+            user={user}
+            oldContent={content || ""}
+            id={id}
+            open={modalOpen}
+            setOpen={setModalOpen}
+          />
+          <DeleteConfirmationDialog
+            onDelete={handleOnDelete}
+            open={modalConOpen}
+            setOpen={setModalConOpen}
+          />
+        </>
       )}
       <div className="flex flex-row items-center justify-between">
         <div className="flex items-center  gap-3 mb-2">
@@ -94,7 +103,7 @@ export default function FeedComponent({
               {userId === user?.id ? (
                 <>
                   <DropdownMenuItem
-                    onClick={handleOnDelete}
+                    onClick={() => setModalConOpen(true)}
                     className="flex items-center gap-3 px-3 py-2.5 cursor-pointer focus:bg-gray-100"
                   >
                     <Trash2 className="h-[18px] w-[18px]" />

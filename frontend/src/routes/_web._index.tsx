@@ -4,14 +4,16 @@ import FeedComponent from "@/components/feed-component";
 import ProfileCard from "@/components/profile-card";
 import { client } from "@/lib/client";
 import { InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { AddPostDialog } from "@/components/add-feed-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import placeholder from "@/assets/user.png";
+import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   const loaderRef = useRef<HTMLDivElement | null>(null);
+  const [open, setOpen] = useState(false);
 
   const { user } = useAuth();
 
@@ -64,8 +66,11 @@ export default function HomePage() {
 
   return (
     <div className="w-full">
+      {user && <AddPostDialog user={user} open={open} setOpen={setOpen} />}
+
       <div className="w-full flex flex-row gap-5">
         {user && <ProfileCard {...user} />}
+
         <div className="flex flex-col w-full gap-4">
           {user && (
             <div className="bg-white flex flex-row gap-4 items-center rounded-md shadow-md p-8">
@@ -75,9 +80,16 @@ export default function HomePage() {
                   {user.username.slice(2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              <AddPostDialog user={user} />
+              <Button
+                onClick={() => setOpen(true)}
+                variant="outline"
+                className="bg-white w-full flex flex-row items-center justify-start py-6 px-6 text-md hover:bg-gray-100 rounded-full border border-[#aaaaaa]"
+              >
+                Start a post
+              </Button>
             </div>
           )}
+
           <div className="w-full flex-1 bg-white  py-4 rounded-md shadow-md">
             <div className="border-b-2 flex flex-row justify-between items-center py-4">
               <h2 className="text-xl font-semibold px-8">All Feed</h2>

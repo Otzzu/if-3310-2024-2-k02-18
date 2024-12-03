@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
+  AcceptConnParamsSchema,
   AcceptConnReqSchema,
   AccRejReqConnResSchema,
   CheckConnResSchema,
@@ -19,7 +20,7 @@ import {
 
 export const checkConnRoute = createRoute({
   method: "get",
-  path: "/check",
+  path: "/check/{user_id}",
   tags: ["connection"],
   operationId: "checkConnection",
   security: [
@@ -28,16 +29,7 @@ export const checkConnRoute = createRoute({
     },
   ],
   request: {
-    body: {
-      content: {
-        "application/json": {
-          schema: AcceptConnReqSchema,
-          example: {
-            from_id: 1,
-          },
-        },
-      },
-    },
+    params: AcceptConnParamsSchema,
   },
   responses: {
     200: {

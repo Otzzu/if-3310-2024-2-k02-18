@@ -189,15 +189,15 @@ export function acceptConnectionController(route: OpenAPIHono) {
 export function checkConnectionController(route: OpenAPIHono) {
   route.openapi(checkConnRoute, async (c) => {
     const payload = c.get("jwtPayload");
-    const { from_id } = c.req.valid("json");
-    if (from_id === undefined || from_id === null) {
+    const { user_id } = c.req.valid("param");
+    if (user_id === undefined || user_id === null) {
       return c.json(
         {
           success: false,
           message: "Body request not valid",
           error: {
             fieldErrors: {
-              from_id: "form_id is required",
+              user_id: "user_id is required",
             },
           },
         },
@@ -207,7 +207,7 @@ export function checkConnectionController(route: OpenAPIHono) {
 
     const res = await connectionService.checkConnection(
       payload.userId,
-      from_id
+      Number.parseInt(user_id)
     );
 
     if (res.type === 3) {
@@ -224,7 +224,7 @@ export function checkConnectionController(route: OpenAPIHono) {
       {
         success: true,
         message: "Success check connection",
-        body: res.data!,
+        body: res.data! as "CONNECT" | "PENDING" | "UNCONNECT",
       },
       200
     );

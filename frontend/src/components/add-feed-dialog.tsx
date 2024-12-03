@@ -16,8 +16,15 @@ import { client, queryClient } from "@/lib/client";
 import FadeLoader from "react-spinners/FadeLoader";
 import TextEditor from "./text-editor";
 
-export function AddPostDialog({ user }: { user: User }) {
-  const [open, setOpen] = useState(false);
+export function AddPostDialog({
+  user,
+  open,
+  setOpen
+}: {
+  user: User;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
   const [content, setContent] = useState("");
 
   const postFeed = useMutation({
@@ -44,14 +51,6 @@ export function AddPostDialog({ user }: { user: User }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          variant="outline"
-          className="bg-white w-full flex flex-row items-center justify-start py-6 px-6 text-md hover:bg-gray-100 rounded-full border border-[#aaaaaa]"
-        >
-          Start a post
-        </Button>
-      </DialogTrigger>
       <DialogContent className="sm:max-w-[600px] bg-[#F3F2EF]">
         <DialogHeader className="flex flex-row items-start justify-between border-b-2 pb-4">
           <div className="flex items-start gap-3">
@@ -76,7 +75,6 @@ export function AddPostDialog({ user }: { user: User }) {
           {postFeed.isPending ? (
             <FadeLoader />
           ) : (
-            
             <TextEditor
               placeholder="What do you want to talk about?"
               value={content}

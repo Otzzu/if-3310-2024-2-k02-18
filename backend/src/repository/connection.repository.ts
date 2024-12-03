@@ -38,7 +38,7 @@ export class ConnectionRepository {
       return await this.db
         .select({ count: count() })
         .from(connection)
-        .where(or(eq(connection.fromId, userId), eq(connection.toId, userId)))
+        .where(eq(connection.fromId, userId))
         .then((d) => d[0].count);
     } catch (err) {
       return undefined;

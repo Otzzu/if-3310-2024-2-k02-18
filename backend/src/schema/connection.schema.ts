@@ -30,7 +30,7 @@ export const DeleteConnResSchema = z.object({
 export const CheckConnResSchema = z.object({
   success: z.boolean(),
   message: z.string(),
-  body: z.string(),
+  body: z.enum(["CONNECT", "PENDING", "UNCONNECT"]),
 });
 
 export const AccRejReqConnResSchema = z.object({
@@ -41,6 +41,22 @@ export const AccRejReqConnResSchema = z.object({
 
 export const AcceptConnReqSchema = z.object({
   from_id: z.number(),
+});
+
+export const AcceptConnParamsSchema = z.object({
+  user_id: z
+    .string()
+    .min(1)
+    .openapi({
+      param: {
+        name: "user_id",
+        in: "path",
+        schema: {
+          type: "number",
+        },
+      },
+      example: "1",
+    }),
 });
 
 export const InsertConnReqSchemaZod = createInsertSchema(
