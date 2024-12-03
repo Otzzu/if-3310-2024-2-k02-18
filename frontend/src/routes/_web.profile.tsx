@@ -397,12 +397,12 @@ export default function Profile() {
         onSave={handleSavePost}
         content={modalContent}
       />
-      <AddPostModal
+      {/* <AddPostModal
         isOpen={addPostModalOpen}
         onClose={() => setAddPostModalOpen(false)}
         onAdd={handleAddPost}
         content={addPostModalContent}
-      />
+      /> */}
       <ConfirmDeleteModal
         isOpen={deleteModalOpen}
         onClose={() => setDeleteModalOpen(false)}

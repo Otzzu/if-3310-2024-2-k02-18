@@ -2,7 +2,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { User } from "@/hooks/useAuth";
 
-
 import { cn } from "@/lib/utils";
 
 export default function ProfileCard({
@@ -12,10 +11,20 @@ export default function ProfileCard({
   username,
 }: User) {
   return (
-    <Card className={cn("w-64", "h-fit")}>
+    <Card className="max-w-[270px] w-full h-fit">
       <CardHeader className="relative pb-0">
-        <div className={cn("absolute inset-x-0 top-0", "h-[70%] bg-gray-200 rounded-t-lg")} />
-        <Avatar className={cn("w-16 h-16", "bg-gray-300 rounded-full border-2 border-white mx-auto mt-6")}>
+        <div
+          className={cn(
+            "absolute inset-x-0 top-0",
+            "h-[70%] bg-gray-200 rounded-t-lg"
+          )}
+        />
+        <Avatar
+          className={cn(
+            "w-16 h-16",
+            "bg-gray-300 rounded-full border-2 border-white mx-auto mt-6"
+          )}
+        >
           <AvatarImage src={profilePhotoPath} alt="user photo" />
           <AvatarFallback>
             {username.slice(2).toUpperCase() || "UN"}

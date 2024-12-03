@@ -1,12 +1,14 @@
 // import { NavLink } from "react-router-dom";
 import { GetFeedsBodyRes } from "@/api";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import FeedComponent from "@/components/feed-component";
-import ProfileCard from "@/components/ui/profile-card";
+import ProfileCard from "@/components/profile-card";
 import { client } from "@/lib/client";
 import { InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { AddPostDialog } from "@/components/add-feed-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import placeholder from "@/assets/user.png";
 
 export default function HomePage() {
   const loaderRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +47,7 @@ export default function HomePage() {
         }
       },
       {
-        rootMargin: "100px",
+        rootMargin: "150px",
       }
     );
 
@@ -64,27 +66,40 @@ export default function HomePage() {
     <div className="w-full">
       <div className="w-full flex flex-row gap-5">
         {user && <ProfileCard {...user} />}
-
-        <Card className="w-full flex-1">
-          <CardHeader className="border-b-2">
-            <h2 className="text-xl font-semibold">All Feed</h2>
-          </CardHeader>
-          <CardContent className="w-full flex flex-col gap-4 pb-0">
-            {getFeed.isSuccess &&
-              getFeed.data &&
-              getFeed.data.pages
-                .map((d) => d.body.data)
-                .flat()
-                .map((feed, i) => <FeedComponent key={i} {...feed} />)}
-            {getFeed.isSuccess &&
-              getFeed.data &&
-              getFeed.data.pages.map((d) => d.body.data).flat().length > 0 && (
-                <div ref={loaderRef} className="text-center p-4">
-                  <span className="text-gray-500">Scroll to load more</span>
-                </div>
-              )}
-          </CardContent>
-        </Card>
+        <div className="flex flex-col w-full gap-4">
+          {user && (
+            <div className="bg-white flex flex-row gap-4 items-center rounded-md shadow-md p-8">
+              <Avatar className="h-12 w-12 border">
+                <AvatarImage src={user.profilePhotoPath || placeholder} />
+                <AvatarFallback>
+                  {user.username.slice(2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <AddPostDialog user={user} />
+            </div>
+          )}
+          <div className="w-full flex-1 bg-white  py-4 rounded-md shadow-md">
+            <div className="border-b-2 flex flex-row justify-between items-center py-4">
+              <h2 className="text-xl font-semibold px-8">All Feed</h2>
+            </div>
+            <div className="w-full flex flex-col px-8 gap-4 pb-0">
+              {getFeed.isSuccess &&
+                getFeed.data &&
+                getFeed.data.pages
+                  .map((d) => d.body.data)
+                  .flat()
+                  .map((feed, i) => <FeedComponent key={i} {...feed} />)}
+              {getFeed.isSuccess &&
+                getFeed.data &&
+                getFeed.data.pages.map((d) => d.body.data).flat().length >
+                  0 && (
+                  <div ref={loaderRef} className="text-center p-4">
+                    <span className="text-gray-500">Scroll to load more</span>
+                  </div>
+                )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

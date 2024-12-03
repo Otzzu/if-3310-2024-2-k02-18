@@ -1,7 +1,6 @@
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import ProfileCard from "@/components/ui/profile-card";
+import ProfileCard from "@/components/profile-card";
 
 interface FeedItemProps {
   name: string;
@@ -78,7 +77,6 @@ export default function HomePage() {
     <div>
       <div className="p-4 pt-20">
         <div className="mx-auto max-w-6xl flex gap-4">
-
           <ProfileCard
             fullName={profileDummy.name}
             email={profileDummy.email}
@@ -86,7 +84,6 @@ export default function HomePage() {
             username={profileDummy.userName}
           />
           <div className="flex-1">
-
             <Card>
               <CardHeader>
                 <div className="flex justify-between items-center">

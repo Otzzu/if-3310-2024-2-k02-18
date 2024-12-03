@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import ProfileCard from "@/components/ui/profile-card";
+import ProfileCard from "@/components/profile-card";
 
 interface FeedItemProps {
   name: string;
@@ -14,7 +14,12 @@ function FeedItem({ name, avatarSrc }: FeedItemProps) {
       <div className="flex items-center gap-3 mb-2">
         <Avatar>
           <AvatarImage src={avatarSrc || "/placeholder.svg"} alt={name} />
-          <AvatarFallback>{name.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
+          <AvatarFallback>
+            {name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")}
+          </AvatarFallback>
         </Avatar>
         <div>
           <h3 className="font-semibold">{name}</h3>
@@ -27,7 +32,7 @@ function FeedItem({ name, avatarSrc }: FeedItemProps) {
 export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Dummy 
+  // Dummy
   const userDummy = [
     { name: "User1", avatarSrc: "/placeholder.svg" },
     { name: "User2", avatarSrc: "/placeholder.svg" },
@@ -40,7 +45,6 @@ export default function HomePage() {
     email: "user1@gmail.com",
     avatarSrc: "/placeholder.svg",
   };
-
 
   const filteredUserDummy = userDummy.filter((item) =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase())
