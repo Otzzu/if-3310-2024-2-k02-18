@@ -14,6 +14,7 @@ import placeholder from "@/assets/user.png";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import FadeLoader from "react-spinners/FadeLoader";
+import TextEditor from "./text-editor";
 
 export function AddPostDialog({ user }: { user: User }) {
   const [open, setOpen] = useState(false);
@@ -75,11 +76,11 @@ export function AddPostDialog({ user }: { user: User }) {
           {postFeed.isPending ? (
             <FadeLoader />
           ) : (
-            <Textarea
+            
+            <TextEditor
               placeholder="What do you want to talk about?"
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="min-h-[200px] resize-none"
+              setValue={setContent}
             />
           )}
           {postFeed.isError && (

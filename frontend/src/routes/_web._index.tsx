@@ -88,7 +88,7 @@ export default function HomePage() {
                 getFeed.data.pages
                   .map((d) => d.body.data)
                   .flat()
-                  .map((feed, i) => <FeedComponent key={i} {...feed} />)}
+                  .map((feed) => <FeedComponent key={feed.id!} {...feed} />)}
               {getFeed.isSuccess &&
                 getFeed.data &&
                 getFeed.data.pages.map((d) => d.body.data).flat().length >

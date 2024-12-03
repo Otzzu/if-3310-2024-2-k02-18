@@ -93,77 +93,87 @@ export default function TextEditor({
   }
 
   return (
-    //#5e5e5e //#8B1300
-    <div className="w-full rounded-lg border border-[#5e5e5e] bg-[#f2f2f2] shadow-[0_3.696px_9.241px_0px_rgba(0,0,0,0.03)] ring-0 ring-[#5e5e5e] ring-offset-1 has-[:focus]:ring-2">
-      <ScrollArea
-        className="w-full bg-transparent p-4"
-      >
+    //#afafad //#8B1300
+    <div className="w-full rounded-lg border border-[#afafad] bg-transparent shadow-[0_3.696px_9.241px_0px_rgba(0,0,0,0.03)] ring-0 ring-[#afafad] ring-offset-1 has-[:focus]:ring-2">
+      <ScrollArea className="w-full bg-transparent p-4">
         <EditorContent editor={editor} />
       </ScrollArea>
-      <div className="flex flex-wrap items-center gap-6 border-t border-[#5e5e5e] bg-transparent p-2 px-4">
+      <div className="flex flex-wrap items-center gap-6 border-t border-[#afafad] bg-transparent p-2 px-4">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={`${editor.isActive("bold") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("bold") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <Bold
             size={20}
-            color={editor.isActive("bold") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("bold") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("bold") ? 3 : 2}
           />
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={`${editor.isActive("italic") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("italic") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <Italic
             size={20}
-            color={editor.isActive("italic") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("italic") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("italic") ? 3 : 2}
           />
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleUnderline().run()}
-          className={`${editor.isActive("underline") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("underline") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <UnderlineIcon
             size={20}
-            color={editor.isActive("underline") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("underline") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("underline") ? 3 : 2}
           />
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleStrike().run()}
-          className={`${editor.isActive("strike") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("strike") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <Strikethrough
             size={20}
-            color={editor.isActive("strike") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("strike") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("strike") ? 3 : 2}
           />
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={`${editor.isActive("bulletList") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("bulletList") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <List
             size={20}
-            color={editor.isActive("bulletList") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("bulletList") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("bulletList") ? 3 : 2}
           />
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={`${editor.isActive("orderedList") && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("orderedList") && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <ListOrdered
             size={20}
-            color={editor.isActive("orderedList") ? "#5e5e5e" : "#6e7485"}
+            color={editor.isActive("orderedList") ? "#000000" : "#6e7485"}
             strokeWidth={editor.isActive("orderedList") ? 3 : 2}
           />
         </button>
@@ -172,12 +182,14 @@ export default function TextEditor({
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 1 }).run()
           }
-          className={`${editor.isActive("heading", { level: 1 }) && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("heading", { level: 1 }) && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <Heading1
             size={20}
             color={
-              editor.isActive("heading", { level: 1 }) ? "#5e5e5e" : "#6e7485"
+              editor.isActive("heading", { level: 1 }) ? "#000000" : "#6e7485"
             }
             strokeWidth={editor.isActive("heading", { level: 1 }) ? 3 : 2}
           />
@@ -187,12 +199,14 @@ export default function TextEditor({
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }
-          className={`${editor.isActive("heading", { level: 2 }) && ""} flex size-[30px] items-center justify-center`}
+          className={`${
+            editor.isActive("heading", { level: 2 }) && ""
+          } flex size-[30px] items-center justify-center`}
         >
           <Heading2
             size={20}
             color={
-              editor.isActive("heading", { level: 2 }) ? "#5e5e5e" : "#6e7485"
+              editor.isActive("heading", { level: 2 }) ? "#000000" : "#6e7485"
             }
             strokeWidth={editor.isActive("heading", { level: 2 }) ? 3 : 2}
           />
