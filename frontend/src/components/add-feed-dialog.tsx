@@ -31,6 +31,7 @@ export function AddPostDialog({
     mutationFn: client.feed.createFeed.bind(client.feed),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["feeds"] });
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
     },
   });
 

@@ -3,6 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { FeedBodyReq } from '../models/FeedBodyReq';
+import type { GetFeed2BodyRes } from '../models/GetFeed2BodyRes';
 import type { GetFeedBodyRes } from '../models/GetFeedBodyRes';
 import type { GetFeedsBodyRes } from '../models/GetFeedsBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
@@ -50,7 +51,7 @@ export class FeedService {
       },
       errors: {
         400: `Input url not valid`,
-        401: `Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him`,
+        401: `Unauthorized`,
         500: `Failed get feed`,
       },
     });
@@ -102,6 +103,28 @@ export class FeedService {
         401: `Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him`,
         404: `No feed found with the id given`,
         500: `Failed update feed`,
+      },
+    });
+  }
+  /**
+   * @returns GetFeed2BodyRes Get feed successfull
+   * @throws ApiError
+   */
+  public getFeed({
+    postId,
+  }: {
+    postId: number,
+  }): CancelablePromise<GetFeed2BodyRes> {
+    return this.httpRequest.request({
+      method: 'GET',
+      url: '/api/feed/{post_id}',
+      path: {
+        'post_id': postId,
+      },
+      errors: {
+        400: `Input url not valid`,
+        401: `Unauthorized`,
+        404: `Feed not found`,
       },
     });
   }

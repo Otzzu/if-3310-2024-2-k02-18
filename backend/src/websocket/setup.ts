@@ -1,7 +1,7 @@
 import type { ServerType } from "@hono/node-server";
 import { Server } from "socket.io";
 import type { Message } from "../schema/chat.schema.js";
-import { chatService, pushService } from "../lib/container.js";
+import { chatService, pushRepo, pushService } from "../lib/container.js";
 import { authenticateSocket } from "../middleware/chat.middleware.js";
 import { sendNotificationToAll } from "../lib/push.js";
 import "dotenv/config";
@@ -34,18 +34,25 @@ export default function setupWebsocket(httpServer: ServerType) {
 
       if (res.type === 0) {
         const subs = await pushService.getPushSubscriptionsByUser(msg.toId);
-        await sendNotificationToAll(subs, {
-          title: "New Message",
+        try {
+          await sendNotificationToAll(subs, {
+            title: "New Message",
 
-          options: {
-            timestamp: Date.now(),
-            body: `${msg.toName ? msg.toName + ": " : ""}${msg.message}`,
-            url: `/mesaging/${msg.fromId}`,
-            data: {
-              url: `/messaging/${msg.fromId}`,
+            options: {
+              timestamp: Date.now(),
+              body: `${msg.toName ? msg.toName + ": " : ""}${msg.message}`,
+              url: `/mesaging/${msg.fromId}`,
+              data: {
+                url: `/messaging/${msg.fromId}`,
+              },
             },
-          },
-        });
+          }).then(async (results) => {
+            await pushRepo.removeFailedPushSubscriptions(results);
+          });
+        } catch (error) {
+          console.log("Send notification err: ", error)
+        }
+
         socket.to(`chat:${msg.toId.toString()}`).emit("reply", {
           ...res.data!,
         });

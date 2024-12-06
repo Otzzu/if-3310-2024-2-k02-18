@@ -1,7 +1,7 @@
 import { GetFeedsBodyRes } from "@/api";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import placeholder from "@/assets/user.png";
-import { formatDateTime } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import {
   DropdownMenu,
@@ -9,13 +9,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { MoreHorizontal, Pencil, Trash2, UserMinus } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { EditPostDialog } from "./edit-feed-dialog";
 import { useState } from "react";
 import { DeleteConfirmationDialog } from "./delete-confirmation-dialog";
+import { NavLink } from "react-router";
 
 export default function FeedComponent({
   userFullName,
@@ -26,7 +27,8 @@ export default function FeedComponent({
   createdAt,
   userId,
   id,
-}: GetFeedsBodyRes["body"]["data"][0]) {
+  isClickable = true,
+}: GetFeedsBodyRes["body"]["data"][0] & { isClickable?: boolean }) {
   const { user } = useAuth();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [modalConOpen, setModalConOpen] = useState<boolean>(false);
@@ -35,6 +37,7 @@ export default function FeedComponent({
     mutationFn: client.feed.deleteFeed.bind(client.feed),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["feeds"] });
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
     },
   });
 
@@ -88,23 +91,23 @@ export default function FeedComponent({
           </div>
         </div>
         <div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hover:bg-gray-100 rounded-full h-8 w-8"
+          {userId === user?.id && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="hover:bg-gray-100 rounded-full h-8 w-8"
+                >
+                  <MoreHorizontal className="h-5 w-5" />
+                  <span className="sr-only">More options</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="w-[280px] p-1"
+                sideOffset={5}
               >
-                <MoreHorizontal className="h-5 w-5" />
-                <span className="sr-only">More options</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="w-[280px] p-1"
-              sideOffset={5}
-            >
-              {userId === user?.id && (
                 <>
                   <DropdownMenuItem
                     onClick={() => setModalConOpen(true)}
@@ -121,15 +124,25 @@ export default function FeedComponent({
                     <span className="text-[15px]">Edit Post</span>
                   </DropdownMenuItem>
                 </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
       <div
-        className="mb-2"
+        className={cn("mb-2", isClickable && "line-clamp-3")}
         dangerouslySetInnerHTML={{ __html: content || "" }}
       ></div>
+      {isClickable && (
+        <div className="flex flex-row items-center justify-end">
+          <NavLink
+            to={`/feed/${id}`}
+            className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
+          >
+            See More
+          </NavLink>
+        </div>
+      )}
     </div>
   );
 }

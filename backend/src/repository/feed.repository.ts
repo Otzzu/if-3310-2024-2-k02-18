@@ -54,6 +54,14 @@ export class FeedRepository {
       where: eq(feed.id, id),
     });
   }
+  public async findByWithUser(id: number) {
+    return await this.db.query.feed.findFirst({
+      where: eq(feed.id, id),
+      with: {
+        user: true,
+      },
+    });
+  }
 
   public async delete(feedId: number) {
     try {

@@ -44,8 +44,13 @@ export class PushRepository {
     });
   }
 
+  public async getPushSubscriptionsByUsers(userId: number[]) {
+    return await this.db.query.pushSubscriptions.findMany({
+      where: inArray(pushSubscriptions.userId, userId),
+    });
+  }
+
   public async removeFailedPushSubscriptions(
-    db: Database,
     results: Awaited<ReturnType<typeof sendNotificationToAll>>
   ) {
     const failedSubscriptions: string[] = [];

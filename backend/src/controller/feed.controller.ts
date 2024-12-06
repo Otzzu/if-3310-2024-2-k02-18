@@ -3,6 +3,7 @@ import {
   createFeedRoute,
   deleteFeedRoute,
   getFeedRoute,
+  getFeedsRoute,
   updateFeedRoute,
 } from "../route/feed.route.js";
 import { feedService } from "../lib/container.js";
@@ -44,21 +45,33 @@ export function createFeedController(route: OpenAPIHono) {
 
     const newFeed = await feedService.create(content, payload.userId);
 
-    if (!newFeed) {
-      return c.json(
-        {
-          success: false,
-          message: "Error create feed!!",
-        },
-        500
-      );
+    if (newFeed.type !== 0) {
+      if (newFeed.type === 2) {
+        return c.json(
+          {
+            success: false,
+            message: newFeed.error!,
+          },
+          401
+        );
+      } else {
+        return c.json(
+          {
+            success: false,
+            message: newFeed.error!,
+          },
+          500
+        );
+      }
     }
+
+   
 
     return c.json(
       {
         success: true,
         message: "Create feed successfull",
-        body: newFeed,
+        body: newFeed.data!,
       },
       200
     );
@@ -68,6 +81,7 @@ export function createFeedController(route: OpenAPIHono) {
 export function updateFeedController(route: OpenAPIHono) {
   route.openapi(updateFeedRoute, async (c) => {
     const { post_id } = c.req.valid("param");
+    const payload = c.get("jwtPayload");
 
     if (!post_id) {
       return c.json(
@@ -85,7 +99,6 @@ export function updateFeedController(route: OpenAPIHono) {
     }
 
     const { content } = c.req.valid("json");
-    const payload = c.get("jwtPayload");
 
     if (!content) {
       return c.json(
@@ -226,6 +239,57 @@ export function deleteFeedController(route: OpenAPIHono) {
 
 export function getFeedController(route: OpenAPIHono) {
   route.openapi(getFeedRoute, async (c) => {
+    const { post_id } = c.req.valid("param");
+
+    if (!post_id) {
+      return c.json(
+        {
+          success: false,
+          message: "Post id not given in url!!",
+          error: {
+            fieldErrors: {
+              post_id: "post_id is required.",
+            },
+          },
+        },
+        400
+      );
+    }
+
+    const data = await feedService.getByIdWithUser(Number.parseInt(post_id));
+    if (data.type !== 0) {
+      if (data.type === 1) {
+        return c.json(
+          {
+            success: false,
+            message: data.error!,
+          },
+          404
+        );
+      }
+    }
+
+    const { user, ...resData } = data.data!;
+
+    return c.json(
+      {
+        success: true,
+        message: "Get feed successfull",
+        body: {
+          ...resData,
+          userEmail: user.email,
+          userFullName: user.fullName,
+          userProfile: user.profilePhotoPath,
+          userUsername: user.username,
+        },
+      },
+      200
+    );
+  });
+}
+
+export function getFeedsController(route: OpenAPIHono) {
+  route.openapi(getFeedsRoute, async (c) => {
     const { limit, cursor } = c.req.valid("query");
     const payload = c.get("jwtPayload");
 

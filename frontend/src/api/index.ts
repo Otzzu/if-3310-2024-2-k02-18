@@ -13,6 +13,7 @@ export type { OpenAPIConfig } from './core/OpenAPI';
 export type { ChatHistoryBodyRes } from './models/ChatHistoryBodyRes';
 export type { ErrBodyRes } from './models/ErrBodyRes';
 export type { FeedBodyReq } from './models/FeedBodyReq';
+export type { GetFeed2BodyRes } from './models/GetFeed2BodyRes';
 export type { GetFeedBodyRes } from './models/GetFeedBodyRes';
 export type { GetFeedsBodyRes } from './models/GetFeedsBodyRes';
 export type { GetProfileBodyRes } from './models/GetProfileBodyRes';

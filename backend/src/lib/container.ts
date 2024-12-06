@@ -33,6 +33,11 @@ export const usersService = new UsersService(
   connectionRepo,
   connectionReqRepo
 );
-export const feedService = new FeedService(feedRepo);
+export const feedService = new FeedService(
+  feedRepo,
+  connectionRepo,
+  pushRepo,
+  userRepo
+);
 export const profileService = new ProfileService(userRepo, connectionRepo);
 export const chatService = new ChatService(chatRepo, userRepo);

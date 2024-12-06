@@ -4,15 +4,19 @@ import { feed } from "../db/schema.js";
 
 export const SelectFeedSchemaZod = createSelectSchema(feed);
 
-export const FeedResSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  body: SelectFeedSchemaZod,
-}).openapi("GetFeedBodyRes");
+export const FeedResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: SelectFeedSchemaZod,
+  })
+  .openapi("GetFeedBodyRes");
 
-export const FeedReqSchema = z.object({
-  content: z.string().min(1, "Content is required").max(230),
-}).openapi("FeedBodyReq");
+export const FeedReqSchema = z
+  .object({
+    content: z.string().min(1, "Content is required").max(230),
+  })
+  .openapi("FeedBodyReq");
 
 export const InsertFeedSchemaZod = createInsertSchema(feed);
 export type InsertFeedSchema = Omit<
@@ -43,7 +47,7 @@ export const UpdateFeedParamsSchema = z
   })
   .openapi("UpdateFeedParam");
 
-export const GetFeedParamsSchema = z
+export const GetFeedsParamsSchema = z
   .object({
     limit: z
       .string()
@@ -73,9 +77,27 @@ export const GetFeedParamsSchema = z
         example: "10",
       }),
   })
+  .openapi("GetFeedsParam");
+
+export const GetFeedParamsSchema = z
+  .object({
+    post_id: z
+      .string()
+      .min(1)
+      .openapi({
+        param: {
+          name: "post_id",
+          in: "path",
+          schema: {
+            type: "number",
+          },
+        },
+        example: "1212121",
+      }),
+  })
   .openapi("GetFeedParam");
 
-export const GetFeedResSchema = z
+export const GetFeedsResSchema = z
   .object({
     success: z.boolean(),
     message: z.string(),
@@ -97,3 +119,21 @@ export const GetFeedResSchema = z
     }),
   })
   .openapi("GetFeedsBodyRes");
+
+export const GetFeedResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.object({
+      id: z.number().nullable(),
+      content: z.string().nullable(),
+      createdAt: z.string().nullable(),
+      updatedAt: z.string().nullable(),
+      userId: z.number().nullable(),
+      userFullName: z.string().nullable(),
+      userUsername: z.string().nullable(),
+      userEmail: z.string().nullable(),
+      userProfile: z.string().nullable(),
+    }),
+  })
+  .openapi("GetFeed2BodyRes");

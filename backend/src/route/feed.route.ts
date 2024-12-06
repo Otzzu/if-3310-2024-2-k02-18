@@ -4,6 +4,8 @@ import {
   FeedResSchema,
   GetFeedParamsSchema,
   GetFeedResSchema,
+  GetFeedsParamsSchema,
+  GetFeedsResSchema,
   UpdateFeedParamsSchema,
 } from "../schema/feed.schema.js";
 import { ErrResSchema } from "../schema/default.schema.js";
@@ -11,6 +13,7 @@ import {
   createFeedController,
   deleteFeedController,
   getFeedController,
+  getFeedsController,
   updateFeedController,
 } from "../controller/feed.controller.js";
 
@@ -292,7 +295,7 @@ export const deleteFeedRoute = createRoute({
   },
 });
 
-export const getFeedRoute = createRoute({
+export const getFeedsRoute = createRoute({
   method: "get",
   path: "/",
   tags: ["feed"],
@@ -304,14 +307,14 @@ export const getFeedRoute = createRoute({
     },
   ],
   request: {
-    query: GetFeedParamsSchema,
+    query: GetFeedsParamsSchema,
   },
   responses: {
     200: {
       description: "Get feed successfull",
       content: {
         "application/json": {
-          schema: GetFeedResSchema,
+          schema: GetFeedsResSchema,
           example: {
             success: true,
             message: "Get feed succesfull.",
@@ -364,8 +367,7 @@ export const getFeedRoute = createRoute({
       },
     },
     401: {
-      description:
-        "Cannot update feed for unauthorized user or trying to update a feed that doesn't belong to him",
+      description: "Unauthorized",
       content: {
         "application/json": {
           schema: ErrResSchema,
@@ -392,12 +394,95 @@ export const getFeedRoute = createRoute({
   },
 });
 
+export const getFeedRoute = createRoute({
+  method: "get",
+  path: "/{post_id}",
+  tags: ["feed"],
+  operationId: "getFeed",
+  security: [
+    {
+      CookieAuth: [],
+    },
+  ],
+  request: {
+    params: GetFeedParamsSchema,
+  },
+  responses: {
+    200: {
+      description: "Get feed successfull",
+      content: {
+        "application/json": {
+          schema: GetFeedResSchema,
+          example: {
+            success: true,
+            message: "Get feed succesfull.",
+            body: {
+              id: 5,
+              content: "ini contoh",
+              createdAt: "2023-11-23T14:35:42.123Z",
+              updatedAt: "2023-11-23T14:35:42.123Z",
+              userId: 2,
+              userFullName: "Mesach",
+              userUsername: "Otzzu",
+              userEmail: "tes@gmail.com",
+              userProfile: "",
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: "Input url not valid",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "post_id not given!!",
+            error: {
+              fieldErrors: {
+                post_id: "post_id is required",
+              },
+            },
+          },
+        },
+      },
+    },
+    401: {
+      description: "Unauthorized",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Unauthorized!!",
+          },
+        },
+      },
+    },
+
+    404: {
+      description: "Feed not found",
+      content: {
+        "application/json": {
+          schema: ErrResSchema,
+          example: {
+            success: false,
+            message: "Feed not found!!",
+          },
+        },
+      },
+    },
+  },
+});
+
 export function feedRouter() {
   const feedRoute = new OpenAPIHono();
 
   createFeedController(feedRoute);
   updateFeedController(feedRoute);
   deleteFeedController(feedRoute);
+  getFeedsController(feedRoute);
   getFeedController(feedRoute);
   return feedRoute;
 }
