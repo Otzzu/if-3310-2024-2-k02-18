@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type GetUserBodyRes = {
+export type GetUsersBodyRes = {
   success: boolean;
   message: string;
   body: Array<{

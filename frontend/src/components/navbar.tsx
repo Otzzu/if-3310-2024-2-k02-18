@@ -74,6 +74,45 @@ export default function Navbar() {
       label: "Messaging",
       href: "/messaging",
     },
+    {
+      icon: (
+        <div className="w-6 h-6 flex justify-center">
+          <svg
+            className="fill-black/60 group-hover:fill-black"
+            height="24"
+            width="24"
+            version="1.1"
+            id="Capa_1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlnsXlink="http://www.w3.org/1999/xlink"
+            viewBox="0 0 60.67 60.67"
+            xmlSpace="preserve"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <g>
+                <g>
+                  <ellipse
+                    cx="30.336"
+                    cy="12.097"
+                    rx="11.997"
+                    ry="12.097"
+                  ></ellipse>
+                  <path d="M35.64,30.079H25.031c-7.021,0-12.714,5.739-12.714,12.821v17.771h36.037V42.9 C48.354,35.818,42.661,30.079,35.64,30.079z"></path>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      ),
+      label: "Users",
+      href: "/users",
+    },
   ];
   const navigate = useNavigate();
   const logout = useMutation({
@@ -117,7 +156,7 @@ export default function Navbar() {
               to={item.href}
               className={({ isActive }) =>
                 cn(
-                  "w-[60px] flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
+                  "w-[60px] group flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
                   isActive && "text-[#000000e6]"
                 )
               }

@@ -2,9 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { GetUserBodyRes } from '../models/GetUserBodyRes';
 import type { GetUserConnBodyRes } from '../models/GetUserConnBodyRes';
 import type { GetUserConnReqBodyRes } from '../models/GetUserConnReqBodyRes';
+import type { GetUsersBodyRes } from '../models/GetUsersBodyRes';
 import type { SelfBodyRes } from '../models/SelfBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
@@ -33,14 +33,14 @@ export class UsersService {
     });
   }
   /**
-   * @returns GetUserBodyRes Success get users data
+   * @returns GetUsersBodyRes Success get users data
    * @throws ApiError
    */
   public getUsers({
     query,
   }: {
     query?: string,
-  }): CancelablePromise<GetUserBodyRes> {
+  }): CancelablePromise<GetUsersBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/user',

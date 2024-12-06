@@ -104,7 +104,7 @@ export default function FeedComponent({
               className="w-[280px] p-1"
               sideOffset={5}
             >
-              {userId === user?.id ? (
+              {userId === user?.id && (
                 <>
                   <DropdownMenuItem
                     onClick={() => setModalConOpen(true)}
@@ -121,13 +121,6 @@ export default function FeedComponent({
                     <span className="text-[15px]">Edit Post</span>
                   </DropdownMenuItem>
                 </>
-              ) : (
-                <DropdownMenuItem className="flex items-center gap-3 px-3 py-2.5 cursor-pointer  focus:bg-gray-100">
-                  <UserMinus className="h-[18px] w-[18px]" />
-                  <span className="text-[15px]">
-                    Remove connection with Viktor Arsindiantoro Siringoringo
-                  </span>
-                </DropdownMenuItem>
               )}
             </DropdownMenuContent>
           </DropdownMenu>

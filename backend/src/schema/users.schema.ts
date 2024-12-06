@@ -47,7 +47,7 @@ export const GetUsersSchema = z
       })
     ),
   })
-  .openapi("GetUserBodyRes");
+  .openapi("GetUsersBodyRes");
 
 export const GetUsersParamsSchema = z.object({
   query: z

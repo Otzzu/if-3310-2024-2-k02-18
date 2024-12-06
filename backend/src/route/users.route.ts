@@ -313,7 +313,6 @@ export const getUsersConnectionReqRoute = createRoute({
 
 export function userRouter() {
   const userRoute = new OpenAPIHono();
-  getUsersController(userRoute);
   getConnectionReqController(userRoute);
   getSelfController(userRoute);
   return userRoute;
@@ -322,5 +321,7 @@ export function userRouter() {
 export function publicUserRouter() {
   const userRoute = new OpenAPIHono();
   getUsersConnectionController(userRoute);
+  getUsersController(userRoute);
+
   return userRoute;
 }
