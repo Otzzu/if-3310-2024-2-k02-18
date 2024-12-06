@@ -74,7 +74,7 @@ export default function App() {
   }, [query.data?.body, query.isError]);
 
   if (query.isPending) {
-    console.log("mauk")
+    // console.log("mauk")
     return <></>;
   }
 

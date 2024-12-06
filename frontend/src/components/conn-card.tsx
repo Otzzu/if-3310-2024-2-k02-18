@@ -11,10 +11,17 @@ export function ConnCard({
   profilePhotoPath,
   username,
   paramId,
-}: GetUserConnBodyRes["body"]["user_connection"][0] & { paramId: number }) {
+  setClose,
+  closeModal = false,
+}: GetUserConnBodyRes["body"]["user_connection"][0] & {
+  paramId: number;
+  closeModal?: boolean;
+  setClose?: () => void;
+}) {
   const { user } = useAuth();
+
   return (
-    <div className="border-b pb-2 last:border-b-0">
+    <div className="border-b pb-2 last:border-b-0 w-full">
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-3">
           <Avatar className="w-14 h-14">
@@ -40,6 +47,7 @@ export function ConnCard({
         <div>
           {user && user.id === paramId && (
             <NavLink
+              onClick={closeModal ? setClose : undefined}
               to={`/messaging/${id}`}
               className="text-linkedinBlue border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-linkedinBlue hover:text-white transition font-medium"
             >

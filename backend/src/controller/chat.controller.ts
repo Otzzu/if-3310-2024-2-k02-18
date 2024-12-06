@@ -1,6 +1,33 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
-import { getChatHistory } from "../route/chat.route.js";
+import { getChatHistory, getListChat } from "../route/chat.route.js";
 import { chatService } from "../lib/container.js";
+
+export function getListChatController(route: OpenAPIHono) {
+  route.openapi(getListChat, async (c) => {
+    // console.log("tes asu");
+    const payload = c.get("jwtPayload");
+
+    const res = await chatService.getUserAndLastChat(payload.userId);
+    if (res.type === 3) {
+      return c.json(
+        {
+          success: false,
+          message: res.error!,
+        },
+        500
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        message: "Success get list chat",
+        body: res.data!,
+      },
+      200
+    );
+  });
+}
 
 export function getChatHistoryController(route: OpenAPIHono) {
   route.openapi(getChatHistory, async (c) => {

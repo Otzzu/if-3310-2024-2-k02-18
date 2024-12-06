@@ -53,15 +53,30 @@ export class ChatService {
     };
   }
 
-  public async delete(userId1: number, userId2: number){
+  public async delete(userId1: number, userId2: number) {
     const res = await this.chatRepo.delete(userId1, userId2);
-    if (res === undefined){
+    if (res === undefined) {
       return {
         type: 3,
         error: "Failed delete chat",
-      }
+      };
     }
 
+    return {
+      type: 0,
+      data: res,
+    };
+  }
+
+  public async getUserAndLastChat(userId: number) {
+    const res = await this.chatRepo.getUserWithLastChat(userId);
+
+    if (res === undefined) {
+      return {
+        type: 3,
+        error: "Failed get list user with last chat ",
+      };
+    }
     return {
       type: 0,
       data: res,

@@ -20,6 +20,7 @@ export type { GetProfileBodyRes } from './models/GetProfileBodyRes';
 export type { GetUserConnBodyRes } from './models/GetUserConnBodyRes';
 export type { GetUserConnReqBodyRes } from './models/GetUserConnReqBodyRes';
 export type { GetUsersBodyRes } from './models/GetUsersBodyRes';
+export type { ListChatBodyRes } from './models/ListChatBodyRes';
 export type { LoginBodyReq } from './models/LoginBodyReq';
 export type { LoginBodyRes } from './models/LoginBodyRes';
 export type { PushLogoutBodyRe } from './models/PushLogoutBodyRe';

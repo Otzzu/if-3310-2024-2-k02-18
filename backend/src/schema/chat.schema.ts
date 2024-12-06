@@ -32,7 +32,7 @@ export const GetChatHistoryParamsSchema = z
         example: "1",
       }),
   })
-  .openapi("ChatHistoryBodyReq");
+  .openapi("ChatHistoryParamReq");
 
 export const GetChatHistoryResSchema = z
   .object({
@@ -49,6 +49,28 @@ export const GetChatHistoryResSchema = z
     ),
   })
   .openapi("ChatHistoryBodyRes");
+
+export const GetListChatResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.array(
+      z.object({
+        user_data: z.object({
+          id: z.number(),
+          username: z.string(),
+          fullName: z.string().nullable(),
+          profilePhotoPath: z.string().nullable(),
+        }),
+        message: z.string(),
+        fromId: z.number(),
+        toId: z.number(),
+        timestamp: z.string(),
+        id: z.number(),
+      })
+    ),
+  })
+  .openapi("ListChatBodyRes");
 
 // export const GetChatHistoryQueriesSchema = z
 //   .object({

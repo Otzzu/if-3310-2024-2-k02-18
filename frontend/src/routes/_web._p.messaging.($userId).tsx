@@ -35,7 +35,7 @@ export default function ChatPageDetail() {
         userId: Number.parseInt(param.userId!),
       });
     },
-    enabled: param.userId ? true : false,
+    enabled: !!param.userId,
   });
 
   const getChatHis = useQuery({
@@ -45,7 +45,10 @@ export default function ChatPageDetail() {
         toId: Number.parseInt(param.userId!),
       });
     },
-    enabled: param.userId ? true : false,
+    enabled: !!param.userId,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
   });
 
   const handleGoDown = () => {

@@ -21,7 +21,7 @@ export default function Profile() {
   const param = useParams();
   const navigate = useNavigate();
 
-  console.log("tes");
+  // console.log("tes");
 
   const getProfile = useQuery({
     queryKey: ["profile", { id: Number.parseInt(param.userId!) }],

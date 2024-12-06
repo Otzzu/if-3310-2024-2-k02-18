@@ -1,37 +1,38 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import dummy1 from "@/assets/dummy1.gif";
-import { cn } from "@/lib/utils";
+import { cn, formatTime } from "@/lib/utils";
 import { NavLink, Outlet } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import userTemplate from "@/assets/user.png";
-import { ChatHistoryBodyRes, GetUserConnBodyRes } from "@/api";
-import { client } from "@/lib/client";
+import { ChatHistoryBodyRes, GetUserConnBodyRes, ListChatBodyRes } from "@/api";
+import { client, queryClient } from "@/lib/client";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { ConnDialog } from "@/components/conn-dialog";
 
 export default function ChatPage() {
   const { user } = useAuth();
   const [socket, setSocket] = useState<Socket | null>(null);
   const [search, setSearch] = useState("");
-  const [users, setUsers] = useState<
-    GetUserConnBodyRes["body"]["user_connection"]
-  >([]);
+  const [users, setUsers] = useState<ListChatBodyRes["body"]>([]);
+  const [openModal, setOpenModal] = useState(false);
 
-  const query = useQuery({
-    queryKey: ["connection", { id: user?.id }],
+  const listChat = useQuery({
+    queryKey: ["list-chat"],
     queryFn: async () => {
-      return await client.users.getUserConnections({ userId: user!.id });
+      return await client.chat.getListChat();
     },
-    enabled: user ? true : false,
+    enabled: !!user,
   });
 
   useEffect(() => {
-    if (query.data) setUsers(query.data.body.user_connection);
-  }, [query.data, setUsers]);
+    console.log("twss");
+    if (listChat.data) setUsers(listChat.data.body);
+  }, [listChat.data, setUsers]);
 
   useEffect(() => {
     if (user) {
@@ -51,16 +52,58 @@ export default function ChatPage() {
     if (socket) {
       socket.on("reply", (d: ChatHistoryBodyRes["body"][0]) => {
         // console.log("masuk", d);
+        if (user) {
+          if (d.fromId === user.id) {
+            // console.log("jes");
+            const dataChat = users.find((v) => v.user_data.id === d.toId);
+            if (dataChat) {
+              const body2 = users.filter((v) => v.user_data.id !== d.toId);
+              dataChat.message = d.message;
+              dataChat.timestamp = d.timestamp;
+              dataChat.id = d.id;
+              const newData = {
+                ...dataChat,
+                message: d.message,
+                timestamp: d.timestamp,
+              };
+              console.log([newData, ...body2]);
+
+              setUsers([newData, ...body2]);
+            }
+          } else {
+            const dataChat = users.find((v) => v.user_data.id === d.fromId);
+            if (dataChat) {
+              const body2 = users.filter((v) => v.user_data.id !== d.fromId);
+              dataChat.message = d.message;
+              dataChat.timestamp = d.timestamp;
+              dataChat.id = d.id;
+              const newData = {
+                ...dataChat,
+                message: d.message,
+                timestamp: d.timestamp,
+              };
+              console.log([newData, ...body2]);
+              setUsers([newData, ...body2]);
+            }
+          }
+        }
       });
     }
   }, [socket]);
 
   return (
     <div className="flex flex-row h-fit bg-[#f3f2ef] w-full">
+      {user && (
+        <ConnDialog open={openModal} setOpen={setOpenModal} userId={user.id} />
+      )}
       <div className="flex shadow-md h-[calc(100vh-80px)] flex-[0.7] flex-col w-96 bg-white border-r">
         <div className="p-4 border-b">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-xl font-semibold text-[#191919]">Messaging</h1>
+            <Plus
+              className="h-5 w-5 cursor-pointer"
+              onClick={() => setOpenModal(true)}
+            />
           </div>
           <div className="relative">
             <Search className="absolute left-3 top-3 h-4 w-4 text-[#666666]" />
@@ -73,17 +116,16 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <ScrollArea className="h-full bg-white">
+        <ScrollArea className="h-full bg-white relative">
           {users
             .filter(
               (u) =>
-                u.fullName?.includes(search) ||
-                u.username.includes(search) ||
-                u.email.includes(search)
+                u.user_data.fullName?.includes(search) ||
+                u.user_data.username.includes(search)
             )
             .map((conn) => (
               <NavLink
-                to={`/messaging/${conn.id}`}
+                to={`/messaging/${conn.user_data.id}`}
                 key={conn.id}
                 className={({ isActive }) =>
                   cn(
@@ -99,19 +141,27 @@ export default function ChatPage() {
                     )}
                     <Avatar className="h-12 w-12">
                       <AvatarImage
-                        src={conn.profilePhotoPath || userTemplate}
+                        src={conn.user_data.profilePhotoPath || userTemplate}
                       />
 
                       <AvatarFallback>
-                        {conn.username.slice(0, 2).toUpperCase()}
+                        {conn.user_data.username.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex-1 min-w-0">
-                      <div className="flex justify-between items-center">
-                        <h3 className="font-semibold truncate text-[#191919]">
-                          {conn.fullName}
-                        </h3>
-                        <div className="flex items-center gap-2"></div>
+                      <div className="flex flex-col">
+                        <div className="flex flex-row justify-between items-center">
+                          <h3 className="font-semibold truncate flex-1 text-md text-[#191919]">
+                            {conn.user_data.fullName}
+                          </h3>
+                          <p className="text-sm flex-[0.4] text-end text-gray-500">
+                            {formatTime(conn.timestamp)}
+                          </p>
+                        </div>
+                        <p className="text-gray-500 text-sm">
+                          {user && conn.fromId === user.id && "You: "}
+                          {conn.message}
+                        </p>
                       </div>
                     </div>
                   </>

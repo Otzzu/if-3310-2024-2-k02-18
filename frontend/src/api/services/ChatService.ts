@@ -3,10 +3,25 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { ChatHistoryBodyRes } from '../models/ChatHistoryBodyRes';
+import type { ListChatBodyRes } from '../models/ListChatBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
 export class ChatService {
   constructor(public readonly httpRequest: BaseHttpRequest) {}
+  /**
+   * @returns ListChatBodyRes Success get list chat data
+   * @throws ApiError
+   */
+  public getListChat(): CancelablePromise<ListChatBodyRes> {
+    return this.httpRequest.request({
+      method: 'GET',
+      url: '/api/chat/list',
+      errors: {
+        404: `User not found`,
+        500: `Failed get list chat data`,
+      },
+    });
+  }
   /**
    * @returns ChatHistoryBodyRes Success get chat history data
    * @throws ApiError

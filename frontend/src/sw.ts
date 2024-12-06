@@ -50,6 +50,8 @@ self.addEventListener("push", (e) => {
           return;
         }
 
+        
+
         return self.registration.showNotification(message.title, {
           icon: "/favicon.svg",
           ...message.options,
