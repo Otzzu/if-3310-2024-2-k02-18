@@ -43,6 +43,8 @@ COPY --from=builder --chown=hono:nodejs /app/package.json /app/package.json
 
 USER hono
 
+COPY ./.env.example ./.env
+
 ENV PORT=3000
 
 EXPOSE 3000
