@@ -17,7 +17,7 @@ export class ProfileService {
     workHistory: string,
     skills: string,
     profilePhoto: string | File,
-    userId: number,
+    userId: number
   ) {
     const exist = await this.userRepo.findById(userId);
 
@@ -27,7 +27,6 @@ export class ProfileService {
         error: "User not found",
       };
     }
-
 
     let urlPhoto = "";
     if (profilePhoto instanceof File) {
@@ -50,7 +49,7 @@ export class ProfileService {
     //   urlPhoto = url;
     // }
 
-    const updatedUser = await this.userRepo.update({
+    const updatedUser = await this.userRepo.update(userId, {
       profilePhotoPath: urlPhoto,
       workHistory,
       skills,

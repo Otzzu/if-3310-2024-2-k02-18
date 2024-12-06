@@ -1,3 +1,4 @@
+import type { ChatRepository } from "../repository/chat.repository.js";
 import type { ConnectionRepository } from "../repository/connection.repository.js";
 import type { ConnectionRequestRepository } from "../repository/connectionReq.repository.js";
 import type { UsersRepository } from "../repository/users.repository.js";
@@ -6,7 +7,8 @@ export class ConnectionService {
   public constructor(
     private connRepo: ConnectionRepository,
     private connReqRepo: ConnectionRequestRepository,
-    private userRepo: UsersRepository
+    private userRepo: UsersRepository,
+    private chatRepo: ChatRepository
   ) {}
 
   public async makeConnectionReq(fromId: number, toId: number) {
@@ -90,7 +92,7 @@ export class ConnectionService {
 
     const deletedData = await this.connRepo.delete(fromId, toId);
 
-    if (deletedData === undefined) {
+    if (deletedData === undefined ) {
       return {
         type: 3,
         error: "Failed delete connection",

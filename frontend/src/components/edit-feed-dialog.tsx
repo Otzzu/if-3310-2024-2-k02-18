@@ -1,13 +1,7 @@
 import { useState } from "react";
-import { ChevronDown, Pencil } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { ChevronDown } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "@/hooks/useAuth";
 import placeholder from "@/assets/user.png";
@@ -61,7 +55,7 @@ export function EditPostDialog({
             <Avatar className="h-12 w-12 border">
               <AvatarImage src={user.profilePhotoPath || placeholder} />
               <AvatarFallback>
-                {user.username.slice(2).toUpperCase()}
+                {user.username.slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             <div className="space-y-1">
@@ -87,7 +81,7 @@ export function EditPostDialog({
           )}
           {editFeed.isError && (
             <p className="text-m w-full text-left text-[#cb112d]">
-              Something went wrong wnet make a post!!!
+              Something went wrong went make a post!!!
             </p>
           )}
         </div>

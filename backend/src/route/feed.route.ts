@@ -340,7 +340,7 @@ export const getFeedRoute = createRoute({
                   userProfile: "",
                 },
               ],
-              nextCursor: 4,
+              cursor: 4,
             },
           },
         },

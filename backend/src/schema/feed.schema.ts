@@ -93,7 +93,7 @@ export const GetFeedResSchema = z
           userProfile: z.string().nullable(),
         })
       ),
-      nextCursor: z.number().optional(),
+      cursor: z.number().nullable(),
     }),
   })
   .openapi("GetFeedsBodyRes");

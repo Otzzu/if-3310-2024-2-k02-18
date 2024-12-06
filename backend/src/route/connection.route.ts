@@ -170,9 +170,9 @@ export const deleteConnectionRoute = createRoute({
     body: {
       content: {
         "application/json": {
-          schema: AcceptConnReqSchema,
+          schema: ReqConnReqSchema,
           example: {
-            from_id: 1,
+            conn_user_id: 1,
           },
         },
       },

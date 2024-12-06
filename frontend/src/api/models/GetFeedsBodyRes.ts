@@ -17,7 +17,7 @@ export type GetFeedsBodyRes = {
       userEmail: string | null;
       userProfile: string | null;
     }>;
-    nextCursor?: number;
+    cursor: number | null;
   };
 };
 

@@ -268,10 +268,10 @@ export function getFeedController(route: OpenAPIHono) {
         message: "Get feed successfull",
         body: {
           data: feeds,
-          nextCursor:
+          cursor:
             feeds.length === Number.parseInt(limit)
               ? feeds[feeds.length - 1].id!
-              : undefined,
+              : null,
         },
       },
       200

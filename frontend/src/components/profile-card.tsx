@@ -27,7 +27,7 @@ export default function ProfileCard({
         >
           <AvatarImage src={profilePhotoPath} alt="user photo" />
           <AvatarFallback>
-            {username.slice(2).toUpperCase() || "UN"}
+            {username.slice(0, 2).toUpperCase() || "UN"}
           </AvatarFallback>
         </Avatar>
       </CardHeader>

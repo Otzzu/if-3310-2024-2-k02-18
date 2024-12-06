@@ -41,40 +41,29 @@ export class UsersRepository {
 
   public async create(newUser: UserInsertSchema) {
     try {
-      return await this.db
+      const date = new Date();
+      const res = await this.db
         .insert(users)
         .values({
           email: newUser.email,
           username: newUser.username,
           passwordHash: newUser.passwordHash,
-          updatedAt: new Date().toISOString(),
+          updatedAt: date.toISOString(),
           profilePhotoPath: "",
           fullName: newUser.fullName,
         })
         .returning()
         .then((d) => d[0]);
+      return res;
     } catch (err) {
       return undefined;
     }
   }
 
-  public async update(newUser: UserUpdateSchema) {
+  public async update(userId: number, newUser: UserUpdateSchema) {
     try {
-      // if (newUser.profilePhotoPath.length === 0) {
-      //   return await this.db
-      //     .update(users)
-      //     .set({
-      //       // email: newUser.email,
-      //       updatedAt: new Date().toISOString(),
-      //       fullName: newUser.fullName,
-      //       skills: newUser.skills,
-      //       workHistory: newUser.workHistory,
-      //     })
-      //     .returning()
-      //     .then((d) => d[0]);
-      // }
-
-      return await this.db
+      const date = new Date();
+      const res = await this.db
         .update(users)
         .set({
           // email: newUser.email,
@@ -85,8 +74,11 @@ export class UsersRepository {
           workHistory: newUser.workHistory,
           username: newUser.username,
         })
+        .where(eq(users.id, userId))
         .returning()
         .then((d) => d[0]);
+
+      return res;
     } catch (err) {
       return undefined;
     }
@@ -138,11 +130,12 @@ export class UsersRepository {
           updatedAt: true,
         },
         with: {
-          feeds: isFeed ? {
-            limit: 5,
-            orderBy: desc(feed.createdAt)
-            
-          } : undefined,
+          feeds: isFeed
+            ? {
+                limit: 5,
+                orderBy: desc(feed.createdAt),
+              }
+            : undefined,
         },
       });
     } catch (err) {

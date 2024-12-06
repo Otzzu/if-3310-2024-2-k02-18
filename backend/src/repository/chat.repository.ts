@@ -31,4 +31,19 @@ export class ChatRepository {
       return undefined;
     }
   }
+
+  public async delete(userId1: number, userId2: number) {
+    try {
+      return await this.db
+        .delete(chat)
+        .where(
+          or(
+            and(eq(chat.fromId, userId1), eq(chat.toId, userId2)),
+            and(eq(chat.fromId, userId2), eq(chat.toId, userId1))
+          )
+        ).returning();
+    } catch (err) {
+      return undefined;
+    }
+  }
 }

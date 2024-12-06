@@ -52,4 +52,19 @@ export class ChatService {
       data: res,
     };
   }
+
+  public async delete(userId1: number, userId2: number){
+    const res = await this.chatRepo.delete(userId1, userId2);
+    if (res === undefined){
+      return {
+        type: 3,
+        error: "Failed delete chat",
+      }
+    }
+
+    return {
+      type: 0,
+      data: res,
+    };
+  }
 }

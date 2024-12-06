@@ -138,7 +138,7 @@ export default function Navbar() {
                     <AvatarImage src={user?.profilePhotoPath || userTemplate} />
 
                     <AvatarFallback>
-                      {user.username.slice(2).toUpperCase()}
+                      {user.username.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
 
@@ -158,7 +158,7 @@ export default function Navbar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
-                  <NavLink to="/profile">View Profile</NavLink>
+                  <NavLink to={`/profile/${user.id}`}>View Profile</NavLink>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout}>
                   Sign Out

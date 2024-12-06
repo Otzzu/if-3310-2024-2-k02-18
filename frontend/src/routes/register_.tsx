@@ -16,7 +16,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { ApiError, ErrBodyRes } from "@/api";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const formSchema = z
   .object({
@@ -122,10 +122,10 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col justify-center items-center">
       <header className="mb-8">
-        <a href="/" className="text-4xl font-bold text-linkedinBlue">
+        <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
           <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
-        </a>
+        </Link>
       </header>
       <main className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
         <Form {...form}>

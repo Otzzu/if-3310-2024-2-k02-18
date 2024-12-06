@@ -81,13 +81,13 @@ export function reqConnController(route: OpenAPIHono) {
 
 export function deleteConnectionController(route: OpenAPIHono) {
   route.openapi(deleteConnectionRoute, async (c) => {
-    const { from_id } = c.req.valid("json");
+    const { conn_user_id } = c.req.valid("json");
     const payload = c.get("jwtPayload");
 
     const err: any = {};
 
-    if (from_id === undefined || from_id === null) {
-      err.from_id = "from_id is required";
+    if (conn_user_id === undefined || conn_user_id === null) {
+      err.conn_user_id = "conn_user_id is required";
     }
 
     if (Object.keys(err).length !== 0) {
@@ -105,7 +105,7 @@ export function deleteConnectionController(route: OpenAPIHono) {
       );
     }
 
-    const res = await connectionService.deleteConn(from_id, payload.userId);
+    const res = await connectionService.deleteConn(conn_user_id, payload.userId);
 
     if (res.type === 3) {
       return c.json(

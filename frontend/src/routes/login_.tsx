@@ -15,7 +15,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { ApiError, ErrBodyRes } from "@/api";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
@@ -90,10 +90,10 @@ const LoginForm: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
       <header className="mb-8">
-        <a href="/" className="text-4xl font-bold text-linkedinBlue">
+        <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
           <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
-        </a>
+        </Link>
       </header>
       <main className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">
         <h1 className="text-2xl font-bold mb-2">Sign in</h1>
@@ -158,9 +158,9 @@ const LoginForm: React.FC = () => {
         </Form>
         <div className="text-center mt-6 text-sm">
           New to LinkedIn?{" "}
-          <a href="register" className="text-linkedinBlue font-semibold">
+          <Link to="/register" className="text-linkedinBlue font-semibold">
             Join now
-          </a>
+          </Link>
         </div>
       </main>
       <footer className="mt-8 text-gray-500 text-sm">

@@ -32,7 +32,7 @@ export default function HomePage() {
       });
     },
     initialPageParam: null,
-    getNextPageParam: (lastPage, _) => lastPage.body.nextCursor,
+    getNextPageParam: (lastPage, _) => lastPage.body.cursor,
     enabled: !!user,
   });
 
@@ -77,7 +77,7 @@ export default function HomePage() {
               <Avatar className="h-12 w-12 border">
                 <AvatarImage src={user.profilePhotoPath || placeholder} />
                 <AvatarFallback>
-                  {user.username.slice(2).toUpperCase()}
+                  {user.username.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <Button

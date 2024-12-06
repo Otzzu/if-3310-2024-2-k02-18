@@ -19,7 +19,7 @@ import TextEditor from "./text-editor";
 export function AddPostDialog({
   user,
   open,
-  setOpen
+  setOpen,
 }: {
   user: User;
   open: boolean;
@@ -57,7 +57,7 @@ export function AddPostDialog({
             <Avatar className="h-12 w-12 border">
               <AvatarImage src={user.profilePhotoPath || placeholder} />
               <AvatarFallback>
-                {user.username.slice(2).toUpperCase()}
+                {user.username.slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             <div className="space-y-1">
@@ -83,7 +83,7 @@ export function AddPostDialog({
           )}
           {postFeed.isError && (
             <p className="text-m w-full text-left text-[#cb112d]">
-              Something went wrong wnet make a post!!!
+              Something went wrong went make a post!!!
             </p>
           )}
         </div>

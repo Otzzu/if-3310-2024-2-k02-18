@@ -25,7 +25,8 @@ export const pushService = new PushService(pushRepo);
 export const connectionService = new ConnectionService(
   connectionRepo,
   connectionReqRepo,
-  userRepo 
+  userRepo,
+  chatRepo
 );
 export const usersService = new UsersService(
   userRepo,

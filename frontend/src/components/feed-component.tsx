@@ -69,7 +69,7 @@ export default function FeedComponent({
           <Avatar>
             <AvatarImage src={userProfile || placeholder} alt="foto-profile" />
             <AvatarFallback>
-              {userUsername?.slice(2).toUpperCase() || "UN"}
+              {userUsername?.slice(0, 2).toUpperCase() || "UN"}
             </AvatarFallback>
           </Avatar>
           <div className="cursor-pointer">

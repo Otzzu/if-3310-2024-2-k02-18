@@ -146,7 +146,7 @@ export default function ChatPageDetail() {
                   {getProfileUser.isSuccess &&
                     getProfileUser.data &&
                     getProfileUser.data.body.username &&
-                    getProfileUser.data.body.username.slice(2).toUpperCase()}
+                    getProfileUser.data.body.username.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div>
@@ -203,7 +203,7 @@ export default function ChatPageDetail() {
                               getProfileUser.data &&
                               getProfileUser.data.body.username &&
                               getProfileUser.data.body.username
-                                .slice(2)
+                                .slice(0, 2)
                                 .toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
@@ -247,7 +247,7 @@ export default function ChatPageDetail() {
                             src={user?.profilePhotoPath || userTemplate}
                           />
                           <AvatarFallback>
-                            {user?.username.slice(2).toString() || "??"}
+                            {user?.username.slice(0, 2).toString() || "??"}
                           </AvatarFallback>
                         </Avatar>
                       </div>

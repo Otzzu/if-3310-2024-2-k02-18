@@ -1,18 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import Footer from "@/components/ui/footer";
-import { Pencil, Trash, ArrowRight, PlusIcon } from "lucide-react";
+import { Pencil, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import FeedComponent from "@/components/feed-component";
 import { AddPostDialog } from "@/components/add-feed-dialog";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router";
-import { client } from "@/lib/client";
+import { client, queryClient } from "@/lib/client";
 import FadeLoader from "react-spinners/FadeLoader";
 import placeholder from "@/assets/user.png";
+import { EditSkillsDialog } from "@/components/edit-skills-dialog";
+import { EditWorkHistoryDialog } from "@/components/edit-work-history";
+import { EditProfileDialog } from "@/components/edit-profile-dialog";
 
 export default function Profile() {
   const { user } = useAuth();
@@ -28,6 +30,7 @@ export default function Profile() {
         userId: Number.parseInt(param.userId!),
       });
     },
+    retry: false,
     enabled: !!param.userId,
   });
 
@@ -38,13 +41,51 @@ export default function Profile() {
         userId: Number.parseInt(param.userId!),
       });
     },
-    enabled: !!param.userId && !!user && user.id !== Number.parseInt(param.userId),
+    retry: false,
+    enabled:
+      !!param.userId && !!user && user.id !== Number.parseInt(param.userId),
+  });
+
+  const connect = useMutation({
+    mutationFn: client.connection.makeConnection.bind(client.connection),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["check-conn"] });
+    },
+  });
+  const unconnect = useMutation({
+    mutationFn: client.connection.deleteConnection.bind(client.connection),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["check-conn"] });
+    },
   });
 
   const [addPostModalOpen, setAddPostModalOpen] = useState(false);
+  const [skillModalOpen, setSkillModalOpen] = useState(false);
+  const [workModalOpen, setWorkModalOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
 
-  const onAddPostClick = () => {
-    setAddPostModalOpen(true);
+  const handleConnect = async () => {
+    try {
+      if (getProfile.data) {
+        await connect.mutateAsync({
+          requestBody: {
+            conn_user_id: getProfile.data.body.id,
+          },
+        });
+      }
+    } catch (err) {}
+  };
+
+  const handleUnconnect = async () => {
+    try {
+      if (getProfile.data) {
+        await unconnect.mutateAsync({
+          requestBody: {
+            conn_user_id: getProfile.data.body.id,
+          },
+        });
+      }
+    } catch (err) {}
   };
 
   if (getProfile.isPending && checkConn.isPending) {
@@ -67,6 +108,41 @@ export default function Profile() {
 
   return (
     <div className="w-full space-y-4 mb-5">
+      {user &&
+        param.userId &&
+        user.id === Number.parseInt(param.userId) &&
+        getProfile.data && (
+          <EditSkillsDialog
+            open={skillModalOpen}
+            setOpen={setSkillModalOpen}
+            user={user}
+            oldData={getProfile.data.body}
+          />
+        )}
+
+      {user &&
+        param.userId &&
+        user.id === Number.parseInt(param.userId) &&
+        getProfile.data && (
+          <EditWorkHistoryDialog
+            open={workModalOpen}
+            setOpen={setWorkModalOpen}
+            user={user}
+            oldData={getProfile.data.body}
+          />
+        )}
+
+      {user &&
+        param.userId &&
+        user.id === Number.parseInt(param.userId) &&
+        getProfile.data && (
+          <EditProfileDialog
+            open={profileModalOpen}
+            setOpen={setProfileModalOpen}
+            user={user}
+            oldData={getProfile.data.body}
+          />
+        )}
       {getProfile.isSuccess && (
         <AddPostDialog
           user={{
@@ -80,7 +156,7 @@ export default function Profile() {
           setOpen={setAddPostModalOpen}
         />
       )}
-      <Card>
+      <Card className="flex flex-col pb-6">
         <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
           {getProfile.isSuccess && (
             <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
@@ -89,14 +165,24 @@ export default function Profile() {
                 alt="Profile picture"
               />
               <AvatarFallback>
-                {getProfile.data.body.username?.slice(2).toUpperCase() || "UN"}
+                {getProfile.data.body.username?.slice(0, 2).toUpperCase() || "UN"}
               </AvatarFallback>
             </Avatar>
           )}
         </div>
 
         {getProfile.isSuccess && (
-          <CardHeader className="pt-16 pb-4">
+          <CardHeader className="relative pt-16 pb-4">
+            {user &&
+              param.userId &&
+              user.id === Number.parseInt(param.userId) && (
+                <div
+                  className="cursor-pointer absolute right-5 top-5"
+                  onClick={() => setProfileModalOpen(true)}
+                >
+                  <Pencil className="h-5 w-5" />
+                </div>
+              )}
             <div className="space-y-1">
               <h2 className="text-2xl font-bold">
                 {getProfile.data.body.fullName}
@@ -110,13 +196,48 @@ export default function Profile() {
 
         {getProfile.isSuccess && (
           <CardContent>
-            <div>
-              <span className="font-medium text-linkedinBlue">
-                {getProfile.data.body.connection_count}
-              </span>
-              <span className="text-linkedinBlue"> Connections</span>
-            </div>
+            <span className="font-medium text-linkedinBlue">
+              {getProfile.data.body.connection_count}
+            </span>
+            <span className="font-bold text-linkedinBlue"> Connections</span>
           </CardContent>
+        )}
+        {user && (
+          <div className="flex px-6 flex-row items-center gap-4">
+            {checkConn.isSuccess && checkConn.data.body === "CONNECT" && (
+              <>
+                <Button
+                  onClick={handleUnconnect}
+                  className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
+                >
+                  Unconnect
+                </Button>
+                <Button
+                  onClick={() => navigate(`/messaging/${param.userId}`)}
+                  className="text-linkedinBlue  text-md border bg-transparent border-linkedinBlue hover:border-linkedinBlueHover hover:text-linkedinBlueHover hover:bg-[#ebf4fd] rounded-full"
+                >
+                  Message
+                </Button>
+              </>
+            )}
+            {checkConn.isSuccess && checkConn.data.body === "UNCONNECT" && (
+              <>
+                <Button
+                  onClick={handleConnect}
+                  className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
+                >
+                  Connect
+                </Button>
+              </>
+            )}
+            {checkConn.isSuccess && checkConn.data.body === "PENDING" && (
+              <>
+                <p className="text-black font-bold text-md">
+                  Connection Request Has Beed Sent
+                </p>
+              </>
+            )}
+          </div>
         )}
       </Card>
 
@@ -124,14 +245,14 @@ export default function Profile() {
         ((checkConn.isSuccess && checkConn.data.body === "CONNECT") ||
           user?.id === getProfile.data.body.id) && (
           <Card>
-            <CardHeader>
+            <CardHeader className="border-b">
               <div className="flex">
                 <h3 className="text-xl font-semibold flex-1">Recent Posts</h3>
                 <Button
-                  className="flex-2"
+                  className="cursor-pointer flex-2"
                   size="icon"
                   variant="ghost"
-                  onClick={onAddPostClick}
+                  onClick={() => setAddPostModalOpen(true)}
                 >
                   <PlusIcon className="h-4 w-4" />
                 </Button>
@@ -163,14 +284,18 @@ export default function Profile() {
         <CardHeader>
           <div className="flex">
             <h3 className="text-xl font-semibold flex-1">Work History</h3>
-            <Button
-              className="flex-2"
-              size="icon"
-              variant="ghost"
-              onClick={() => onAddPostClick()}
-            >
-              <Pencil className="h-4 w-4" />
-            </Button>
+            {user &&
+              param.userId &&
+              user.id === Number.parseInt(param.userId) && (
+                <Button
+                  className="cursor-pointer flex-2"
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => setWorkModalOpen(true)}
+                >
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
           </div>
         </CardHeader>
         <CardContent>
@@ -186,14 +311,18 @@ export default function Profile() {
         <CardHeader>
           <div className="flex">
             <h3 className="text-xl font-semibold flex-1">Skills</h3>
-            <Button
-              className="flex-2"
-              size="icon"
-              variant="ghost"
-              onClick={() => onAddPostClick()}
-            >
-              <PlusIcon className="h-4 w-4" />
-            </Button>
+            {user &&
+              param.userId &&
+              user.id === Number.parseInt(param.userId) && (
+                <Button
+                  className="flex-2"
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => setSkillModalOpen(true)}
+                >
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

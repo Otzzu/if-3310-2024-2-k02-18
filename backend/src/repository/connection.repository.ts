@@ -1,6 +1,6 @@
 import { and, count, eq, or } from "drizzle-orm";
 import type { Database } from "../db/index.js";
-import { connection } from "../db/schema.js";
+import { chat, connection } from "../db/schema.js";
 import type { InsertConnReqSchema } from "../schema/connection.schema.js";
 
 export class ConnectionRepository {
@@ -47,13 +47,24 @@ export class ConnectionRepository {
 
   public async delete(fromId: number, toId: number) {
     try {
-      await this.db
-        .delete(connection)
-        .where(and(eq(connection.fromId, fromId), eq(connection.toId, toId)));
+      await this.db.transaction(async (tx) => {
+        await tx
+          .delete(connection)
+          .where(and(eq(connection.fromId, fromId), eq(connection.toId, toId)));
 
-      await this.db
-        .delete(connection)
-        .where(and(eq(connection.fromId, toId), eq(connection.toId, fromId)));
+        await tx
+          .delete(connection)
+          .where(and(eq(connection.fromId, toId), eq(connection.toId, fromId)));
+
+        await tx
+          .delete(chat)
+          .where(
+            or(
+              and(eq(chat.fromId, fromId), eq(chat.toId, toId)),
+              and(eq(chat.fromId, toId), eq(chat.toId, fromId))
+            )
+          );
+      });
 
       return true;
     } catch (err) {

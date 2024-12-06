@@ -45,7 +45,7 @@ export class ConnectionService {
     requestBody,
   }: {
     requestBody?: {
-      from_id: number;
+      conn_user_id: number;
     },
   }): CancelablePromise<{
     success: boolean;
