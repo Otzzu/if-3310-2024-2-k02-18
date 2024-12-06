@@ -5,8 +5,8 @@ import { cn, formatTime } from "@/lib/utils";
 import { NavLink, Outlet } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import userTemplate from "@/assets/user.png";
-import { ChatHistoryBodyRes, GetUserConnBodyRes, ListChatBodyRes } from "@/api";
-import { client, queryClient } from "@/lib/client";
+import { ChatHistoryBodyRes, ListChatBodyRes } from "@/api";
+import { client } from "@/lib/client";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { Input } from "@/components/ui/input";
@@ -36,10 +36,13 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (user) {
-      const socketCr = io("ws://localhost:3000", {
-        auth: { id: user.id!.toString() },
-        withCredentials: true,
-      });
+      const socketCr = io(
+        import.meta.env.VITE_BASE_SOCKET_URL || "ws://localhost:3000",
+        {
+          auth: { id: user.id!.toString() },
+          withCredentials: true,
+        }
+      );
 
       setSocket(socketCr);
     }

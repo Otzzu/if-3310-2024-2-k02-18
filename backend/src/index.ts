@@ -66,7 +66,7 @@ app.get("/", (c) => {
   return c.text("Hello Hono!");
 });
 
-const port = 3000;
+const port = process.env.PORT ? Number.parseInt(process.env.PORT) : 3000;
 console.log(`Server is running on http://localhost:${port}`);
 // console.log("jwt", process.env);
 
@@ -75,6 +75,4 @@ const httpServer = serve({
   port,
 });
 
-
-
-setupWebsocket(httpServer)
+setupWebsocket(httpServer);

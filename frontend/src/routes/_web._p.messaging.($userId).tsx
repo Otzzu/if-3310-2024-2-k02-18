@@ -5,13 +5,7 @@ import { useNavigate, useOutletContext, useParams } from "react-router";
 import userTemplate from "@/assets/user.png";
 import { useQuery } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
-import {
-  MouseEventHandler,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { MouseEventHandler, useEffect, useRef, useState } from "react";
 import { Socket } from "socket.io-client";
 import { ChatHistoryBodyRes } from "@/api";
 import { ScrollArea } from "@/components/ui/scroll-area";

@@ -1,5 +1,5 @@
 import { UsersRepository } from "../repository/users.repository.js";
-import * as bycrypt from "bcrypt";
+import * as bcrypt from "bcrypt";
 import { sign } from "hono/jwt";
 import "dotenv/config";
 
@@ -19,7 +19,7 @@ export class AuthService {
       user = await this.userRepo.findByUsername(identifier);
     }
 
-    if (!user || !(await bycrypt.compare(password, user.passwordHash))) {
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return undefined;
     }
 
@@ -75,7 +75,7 @@ export class AuthService {
       };
     }
 
-    const passwordHash = await bycrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, 10);
 
     const userCreated = await this.userRepo.create({
       email,
