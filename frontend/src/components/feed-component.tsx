@@ -58,6 +58,10 @@ export default function FeedComponent({
             setOpen={setModalOpen}
           />
           <DeleteConfirmationDialog
+            title="Delete this post?"
+            desc="Are you sure you want to delete this post? This action cannot be
+            undone."
+            buttonText="Delete"
             onDelete={handleOnDelete}
             open={modalConOpen}
             setOpen={setModalConOpen}

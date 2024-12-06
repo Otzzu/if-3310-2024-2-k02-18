@@ -2,7 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { GetUserBodyRes } from '../models/GetUserBodyRes';
 import type { GetUserConnBodyRes } from '../models/GetUserConnBodyRes';
+import type { GetUserConnReqBodyRes } from '../models/GetUserConnReqBodyRes';
 import type { SelfBodyRes } from '../models/SelfBodyRes';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import type { BaseHttpRequest } from '../core/BaseHttpRequest';
@@ -31,24 +33,14 @@ export class UsersService {
     });
   }
   /**
-   * @returns any Success get users data
+   * @returns GetUserBodyRes Success get users data
    * @throws ApiError
    */
   public getUsers({
     query,
   }: {
     query?: string,
-  }): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: Array<{
-      id: number;
-      username: string;
-      email: string;
-      fullName: string | null;
-      profilePhotoPath: string;
-    }>;
-  }> {
+  }): CancelablePromise<GetUserBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/user',
@@ -61,27 +53,10 @@ export class UsersService {
     });
   }
   /**
-   * @returns any Success get connection request data
+   * @returns GetUserConnReqBodyRes Success get connection request data
    * @throws ApiError
    */
-  public getUserConnectionReqs(): CancelablePromise<{
-    success: boolean;
-    message: string;
-    body: {
-      connection_req: Array<{
-        id: number;
-        username: string;
-        email: string;
-        fullName: string | null;
-        profilePhotoPath: string;
-      }>;
-      id: number;
-      username: string;
-      email: string;
-      fullName: string | null;
-      profilePhotoPath: string;
-    };
-  }> {
+  public getUserConnectionReqs(): CancelablePromise<GetUserConnReqBodyRes> {
     return this.httpRequest.request({
       method: 'GET',
       url: '/api/user/connection_req',

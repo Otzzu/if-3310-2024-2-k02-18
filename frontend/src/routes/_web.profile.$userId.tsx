@@ -3,12 +3,12 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Footer from "@/components/ui/footer";
 import { Pencil, PlusIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FeedComponent from "@/components/feed-component";
 import { AddPostDialog } from "@/components/add-feed-dialog";
 import { useAuth } from "@/hooks/useAuth";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useNavigate, useParams } from "react-router";
+import { NavLink, useNavigate, useParams } from "react-router";
 import { client, queryClient } from "@/lib/client";
 import FadeLoader from "react-spinners/FadeLoader";
 import placeholder from "@/assets/user.png";
@@ -30,7 +30,7 @@ export default function Profile() {
         userId: Number.parseInt(param.userId!),
       });
     },
-    retry: false,
+    retry: 2,
     enabled: !!param.userId,
   });
 
@@ -41,7 +41,7 @@ export default function Profile() {
         userId: Number.parseInt(param.userId!),
       });
     },
-    retry: false,
+    retry: 2,
     enabled:
       !!param.userId && !!user && user.id !== Number.parseInt(param.userId),
   });
@@ -96,15 +96,17 @@ export default function Profile() {
     );
   }
 
-  if (getProfile.isError) {
-    navigate("/");
-    return;
-  }
+  useEffect(() => {
+    if (getProfile.isError) {
+      navigate("/");
+      return;
+    }
 
-  if (checkConn.isError) {
-    navigate("/");
-    return;
-  }
+    if (checkConn.isError) {
+      navigate("/");
+      return;
+    }
+  }, [getProfile.status, checkConn.status]);
 
   return (
     <div className="w-full space-y-4 mb-5">
@@ -165,7 +167,8 @@ export default function Profile() {
                 alt="Profile picture"
               />
               <AvatarFallback>
-                {getProfile.data.body.username?.slice(0, 2).toUpperCase() || "UN"}
+                {getProfile.data.body.username?.slice(0, 2).toUpperCase() ||
+                  "UN"}
               </AvatarFallback>
             </Avatar>
           )}
@@ -237,6 +240,24 @@ export default function Profile() {
                 </p>
               </>
             )}
+            {param.userId &&
+              user.id === Number.parseInt(param.userId) &&
+              getProfile.data && (
+                <>
+                  <NavLink
+                    to="/connectionreq"
+                    className="text-white px-4 py-2 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
+                  >
+                    Connection Request
+                  </NavLink>
+                  <NavLink
+                    to={`/connection/${user.id}`}
+                    className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
+                  >
+                    My Connection
+                  </NavLink>
+                </>
+              )}
           </div>
         )}
       </Card>

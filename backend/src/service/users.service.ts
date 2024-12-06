@@ -111,7 +111,7 @@ export class UsersService {
       type: 0,
       data: {
         ...userDataMap,
-        connection_req: data.map((d) => {
+        connection_req: data.map((d, index) => {
           const {
             createdAt,
             updatedAt,
@@ -120,7 +120,7 @@ export class UsersService {
             passwordHash,
             ...res
           } = d.user_fromId;
-          return { ...res };
+          return { ...res, connReqCreatedAt: data[index].createdAt };
         }),
       },
     };

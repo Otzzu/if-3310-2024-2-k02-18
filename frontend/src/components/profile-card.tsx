@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { User } from "@/hooks/useAuth";
+import placeholder from "@/assets/user.png"
 
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export default function ProfileCard({
             "bg-gray-300 rounded-full border-2 border-white mx-auto mt-6"
           )}
         >
-          <AvatarImage src={profilePhotoPath} alt="user photo" />
+          <AvatarImage src={profilePhotoPath || placeholder} alt="user photo" />
           <AvatarFallback>
             {username.slice(0, 2).toUpperCase() || "UN"}
           </AvatarFallback>

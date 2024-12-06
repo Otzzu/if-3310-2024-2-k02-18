@@ -1,4 +1,3 @@
-import * as React from "react";
 import { AlertTriangle } from "lucide-react";
 import {
   Dialog,
@@ -14,10 +13,16 @@ export function DeleteConfirmationDialog({
   onDelete,
   open,
   setOpen,
+  title,
+  desc,
+  buttonText,
 }: {
   onDelete: () => void;
   open: boolean;
   setOpen: (open: boolean) => void;
+  title: string;
+  desc: string;
+  buttonText: string;
 }) {
   const handleDelete = async () => {
     await onDelete();
@@ -28,17 +33,16 @@ export function DeleteConfirmationDialog({
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-gray-900">
-            Delete this post?
+            {title}
           </DialogTitle>
         </DialogHeader>
         <div className="flex items-center gap-3 py-3">
           <AlertTriangle className="h-10 w-10 text-red-500" />
           <DialogDescription className="text-base text-gray-600">
-            Are you sure you want to delete this post? This action cannot be
-            undone.
+            {desc}
           </DialogDescription>
         </div>
-        <DialogFooter className="sm:justify-start">
+        <DialogFooter className="items-center">
           <Button
             type="button"
             variant="outline"
@@ -52,7 +56,7 @@ export function DeleteConfirmationDialog({
             onClick={handleDelete}
             className="w-full bg-red-600 text-white hover:bg-red-700 sm:w-auto"
           >
-            Delete
+            {buttonText}
           </Button>
         </DialogFooter>
       </DialogContent>

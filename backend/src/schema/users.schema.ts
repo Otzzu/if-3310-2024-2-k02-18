@@ -33,19 +33,21 @@ export type UserUpdateSchema = Omit<
   "id" | "createdAt" | "updatedAt" | "email" | "passwordHash"
 >;
 
-export const GetUsersSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  body: z.array(
-    z.object({
-      id: z.number(),
-      username: z.string(),
-      email: z.string(),
-      fullName: z.string().nullable(),
-      profilePhotoPath: z.string(),
-    })
-  ),
-});
+export const GetUsersSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.array(
+      z.object({
+        id: z.number(),
+        username: z.string(),
+        email: z.string(),
+        fullName: z.string().nullable(),
+        profilePhotoPath: z.string(),
+      })
+    ),
+  })
+  .openapi("GetUserBodyRes");
 
 export const GetUsersParamsSchema = z.object({
   query: z
@@ -100,23 +102,26 @@ export const GetUserConnResSchema = z
   })
   .openapi("GetUserConnBodyRes");
 
-export const GetUserConnReqResSchema = z.object({
-  success: z.boolean(),
-  message: z.string(),
-  body: z.object({
-    connection_req: z.array(
-      z.object({
-        id: z.number(),
-        username: z.string(),
-        email: z.string(),
-        fullName: z.string().nullable(),
-        profilePhotoPath: z.string(),
-      })
-    ),
-    id: z.number(),
-    username: z.string(),
-    email: z.string(),
-    fullName: z.string().nullable(),
-    profilePhotoPath: z.string(),
-  }),
-});
+export const GetUserConnReqResSchema = z
+  .object({
+    success: z.boolean(),
+    message: z.string(),
+    body: z.object({
+      connection_req: z.array(
+        z.object({
+          id: z.number(),
+          username: z.string(),
+          email: z.string(),
+          fullName: z.string().nullable(),
+          profilePhotoPath: z.string(),
+          connReqCreatedAt: z.string(),
+        })
+      ),
+      id: z.number(),
+      username: z.string(),
+      email: z.string(),
+      fullName: z.string().nullable(),
+      profilePhotoPath: z.string(),
+    }),
+  })
+  .openapi("GetUserConnReqBodyRes");

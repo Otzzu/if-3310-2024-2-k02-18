@@ -246,6 +246,7 @@ export const getUsersConnectionReqRoute = createRoute({
                   email: "john@example.com",
                   fullName: "John Doe",
                   profilePhotoPath: "/images/profiles/john.jpg",
+                  connReqCreatedAt: "2023-11-23T15:00:00.000Z",
                 },
                 {
                   id: 2,
@@ -253,6 +254,7 @@ export const getUsersConnectionReqRoute = createRoute({
                   email: "jane@example.com",
                   fullName: null,
                   profilePhotoPath: "/images/profiles/jane.jpg",
+                  connReqCreatedAt: "2023-11-23T15:00:00.000Z",
                 },
               ],
               id: 10,
