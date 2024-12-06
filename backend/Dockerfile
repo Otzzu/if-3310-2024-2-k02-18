@@ -33,7 +33,7 @@ RUN npm ci && \
     npm prune --production
 
 FROM base AS runner
-WORKDIR /app
+WORKDIR /home/node/app
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 hono
@@ -50,4 +50,4 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["node", "/app/dist/index.js"]
+CMD ["node", "/home/node/app/dist/index.js"]
