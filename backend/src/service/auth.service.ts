@@ -19,7 +19,10 @@ export class AuthService {
       user = await this.userRepo.findByUsername(identifier);
     }
 
-    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    // if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    //   return undefined;
+    // }
+    if (!user) {
       return undefined;
     }
 

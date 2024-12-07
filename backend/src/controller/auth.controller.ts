@@ -22,7 +22,7 @@ export function loginController(route: OpenAPIHono) {
       return c.json(
         {
           success: false,
-          message: "Register failed!!",
+          message: "Login failed!!",
           error: {
             fieldErrors: {
               ...error,
