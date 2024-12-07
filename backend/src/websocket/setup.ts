@@ -9,7 +9,12 @@ import "dotenv/config";
 export default function setupWebsocket(httpServer: ServerType) {
   const io = new Server(httpServer, {
     cors: {
-      origin: ["http://localhost:5173", "http://localhost:4173"],
+      origin: [
+        "http://localhost:5173",
+        "http://localhost:4173",
+        "http://frontend:80",
+        "http://frontend:5173",
+      ],
       credentials: true,
     },
   });
@@ -50,7 +55,7 @@ export default function setupWebsocket(httpServer: ServerType) {
             await pushRepo.removeFailedPushSubscriptions(results);
           });
         } catch (error) {
-          console.log("Send notification err: ", error)
+          console.log("Send notification err: ", error);
         }
 
         socket.to(`chat:${msg.toId.toString()}`).emit("reply", {

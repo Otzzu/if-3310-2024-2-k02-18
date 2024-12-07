@@ -11,10 +11,15 @@ self.addEventListener("push", (e) => {
 
   let isOk = true;
 
-  fetch(`${import.meta.env.VITE_BASE_BE_URL}/api/user/self`, {
-    credentials: "include",
-    method: "GET",
-  })
+  fetch(
+    `${
+      import.meta.env.VITE_BASE_BE_URL || "http://localhost:3000"
+    }/api/user/self`,
+    {
+      credentials: "include",
+      method: "GET",
+    }
+  )
     .then((res) => {
       if (!res.ok) {
         isOk = false;
@@ -30,7 +35,7 @@ self.addEventListener("push", (e) => {
   }
   try {
     const message = e.data.json();
-    
+
     // console.log("mess", message);
     e.waitUntil(
       self.clients.matchAll({ includeUncontrolled: true }).then((clients) => {
@@ -49,8 +54,6 @@ self.addEventListener("push", (e) => {
         if (isTabFocused) {
           return;
         }
-
-        
 
         return self.registration.showNotification(message.title, {
           icon: "/favicon.svg",
