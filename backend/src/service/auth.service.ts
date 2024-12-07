@@ -19,12 +19,12 @@ export class AuthService {
       user = await this.userRepo.findByUsername(identifier);
     }
 
-    // if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-    //   return undefined;
-    // }
-    if (!user) {
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return undefined;
     }
+    // if (!user) {
+    //   return undefined;
+    // }
 
     const currentTime = Math.floor(Date.now() / 1000);
     const payload = {
