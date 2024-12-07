@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const LoginReqSchema = z.object({
   identifier: z.string().min(1, "identifier is required"),
-  password: z.string().min(8).max(10),
+  password: z.string().min(8).max(20),
 }).openapi("LoginBodyReq");
 
 export const LoginResSchema = z.object({
@@ -24,7 +24,7 @@ export const RegisterReqSchema = z.object({
   username: z.string().min(1, "Username is required"),
   email: z.string().email("Invalid email address"),
   name: z.string().min(1, "Name is required"),
-  password: z.string().min(8).max(10),
+  password: z.string().min(8).max(20),
 }).openapi("RegisterBodyReq");
 
 

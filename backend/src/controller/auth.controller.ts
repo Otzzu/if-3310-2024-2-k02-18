@@ -14,8 +14,8 @@ export function loginController(route: OpenAPIHono) {
       error.identifier = "Identifier is required";
     }
 
-    if (!password || password.length < 8 || password.length > 10) {
-      error.password = "Password must be between 8-10";
+    if (!password || password.length < 8 || password.length > 20) {
+      error.password = "Password must be between 8-20";
     }
 
     if (Object.keys(error).length !== 0) {
@@ -82,8 +82,8 @@ export function registerController(route: OpenAPIHono) {
       error.username = "Username is required";
     }
 
-    if (!password || password.length < 8 || password.length > 10) {
-      error.password = "Password must be between 8-10";
+    if (!password || password.length < 8 || password.length > 20) {
+      error.password = "Password must be between 8-20";
     }
 
     if (Object.keys(error).length !== 0) {
