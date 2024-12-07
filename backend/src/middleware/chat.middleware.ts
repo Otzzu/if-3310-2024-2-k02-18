@@ -11,7 +11,11 @@ export const authenticateSocket = async (socket: Socket, next: Function) => {
   }
 
   try {
-    const payload = await verify(token, process.env.JWT_SECRET, "HS512");
+    const payload = await verify(
+      token,
+      process.env.JWT_SECRET ,
+      "HS512"
+    );
     socket.data = payload;
     next();
   } catch (err) {
