@@ -1,7 +1,54 @@
 services:
   backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - ./backend/.env
+    networks:
+      - wbd-network
   frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - wbd-network
+    env_file:
+      - ./frontend/.env
   db:
-    image: postgres:latest
+    image: postgres:alpine
+    restart: always
+    ports:
+      - "5433:5432" 
+    environment:
+      POSTGRES_USER: dbuser
+      POSTGRES_PASSWORD: dbpassword
+      POSTGRES_DB: maindb
+    volumes:
+      - wbd-volume:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - wbd-network
   redis:
-    image: redis:latest
+    image: redis:alpine
+    restart: always
+    ports:
+      - "6379:6379" 
+    networks:
+      - wbd-network
+
+networks:
+  wbd-network:
+
+
+volumes:
+  wbd-volume: 
