@@ -1,5 +1,5 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
-import { authRouter } from "./auth.route.js";
+import { authRouter, protectedAuthRouter } from "./auth.route.js";
 import { jwt } from "hono/jwt";
 import { feedRouter } from "./feed.route.js";
 import { getProfileRouter, updateProfileRouter } from "./profile.route.js";
@@ -32,6 +32,7 @@ export function apiRouter() {
   unprotectedRoute.route("/profile", getProfileRouter());
   unprotectedRoute.route("/user", publicUserRouter());
 
+  protectedRoute.route("/", protectedAuthRouter());
   protectedRoute.route("/feed", feedRouter());
   protectedRoute.route("/profile", updateProfileRouter());
   protectedRoute.route("/user", userRouter());

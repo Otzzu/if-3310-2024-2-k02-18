@@ -197,6 +197,13 @@ export function authRouter() {
 
   loginController(authRoute);
   registerController(authRoute);
+
+  return authRoute;
+}
+
+export function protectedAuthRouter() {
+  const authRoute = new OpenAPIHono();
+
   logoutController(authRoute);
 
   return authRoute;

@@ -8,7 +8,7 @@ export default function Protected() {
 
   useEffect(() => {
     if (!user) {
-      navigate("/");
+      navigate("/users");
     }
   }, []);
   return <Outlet />;

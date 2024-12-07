@@ -2,6 +2,7 @@ import type { OpenAPIHono } from "@hono/zod-openapi";
 import { profileRoute, updateProfileRoute } from "../route/profile.route.js";
 import { profileService } from "../lib/container.js";
 import type { Variables } from "../index.js";
+import { redis } from "../db/index.js";
 
 export function getProfileController(
   route: OpenAPIHono<{ Variables: Variables }>
@@ -23,6 +24,11 @@ export function getProfileController(
         },
         400
       );
+    }
+
+    const cacheData = await redis.get(`profile/${user_id}/${levelAccess}`);
+    if (cacheData) {
+      return c.json({ ...JSON.parse(cacheData) }, 200);
     }
 
     const data = await profileService.getWithLevelAccess(
@@ -67,23 +73,27 @@ export function getProfileController(
       updatedAt: string;
     } = data.data!;
 
-    return c.json(
-      {
-        success: true,
-        message: "Get profile data successfull",
-        body: {
-          id: resData.id,
-          username: resData.username,
-          fullName: resData.fullName,
-          work_history: resData.workHistory,
-          skills: resData.skills,
-          connection_count: resData.connection_count,
-          profile_photo: resData.profilePhotoPath,
-          relevant_posts: resData.feeds,
-        },
+    const returnResData = {
+      success: true,
+      message: "Get profile data successfull",
+      body: {
+        id: resData.id,
+        username: resData.username,
+        fullName: resData.fullName,
+        work_history: resData.workHistory,
+        skills: resData.skills,
+        connection_count: resData.connection_count,
+        profile_photo: resData.profilePhotoPath,
+        relevant_posts: resData.feeds,
       },
-      200
+    };
+
+    await redis.set(
+      `profile/${user_id}/${levelAccess}`,
+      JSON.stringify(returnResData)
     );
+
+    return c.json(returnResData, 200);
   });
 }
 
@@ -106,6 +116,9 @@ export function updateProfileController(route: OpenAPIHono) {
       );
     }
 
+    const keys = await redis.keys(`profile/${user_id}/*`);
+    await redis.del([...keys]);
+
     // console.log(payload.userId, Number.parseInt(user_id))
     if (payload.userId !== Number.parseInt(user_id)) {
       return c.json(
@@ -123,8 +136,6 @@ export function updateProfileController(route: OpenAPIHono) {
       !body["profile_photo"] &&
       !body["work_history"] &&
       !body["skills"]
-      // !body["description"]
-      // !body["email"]
     ) {
       return c.json(
         {

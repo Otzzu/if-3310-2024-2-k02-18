@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "./schema.js";
+import { Redis } from "ioredis";
 
 // console.log(process.env);
 export const db = drizzle({
@@ -14,5 +15,12 @@ export const db = drizzle({
   },
   schema,
 });
+
+export const redis = new Redis(process.env.REDIS_URL!);
+
+redis.on("connect", () => console.log("Redis connected"));
+redis.on("error", (err) => console.error("Redis error:", err));
+
+export type Cache = typeof redis;
 
 export type Database = typeof db;
