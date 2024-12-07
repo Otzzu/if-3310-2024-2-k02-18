@@ -18,7 +18,7 @@ export default function HomePage() {
 
   return (
     <div className="w-full">
-      <div className="w-full flex flex-row gap-4">
+      <div className="w-full flex flex-col md:flex-row gap-4">
         {user && <ProfileCard {...user} />}
         <div className="flex-1">
           <Card>

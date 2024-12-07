@@ -12,7 +12,7 @@ export default function ProfileCard({
   username,
 }: User) {
   return (
-    <Card className="max-w-[270px] w-full h-fit">
+    <Card className="w-full md:w-[270px] h-fit">
       <CardHeader className="relative pb-0">
         <div
           className={cn(
