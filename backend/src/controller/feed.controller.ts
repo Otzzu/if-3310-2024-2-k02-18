@@ -162,8 +162,8 @@ export function updateFeedController(route: OpenAPIHono) {
       }
     }
 
-    const keys = await redis.keys(`feeds/${payload.userId}/*`);
-    await redis.del([`feed/${post_id}`, ...keys]);
+    // const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    // await redis.del([`feed/${post_id}`, ...keys]);
 
     return c.json(
       {
@@ -228,8 +228,8 @@ export function deleteFeedController(route: OpenAPIHono) {
       }
     }
 
-    const keys = await redis.keys(`feeds/${payload.userId}/*`);
-    await redis.del([`feed/${post_id}`, ...keys]);
+    // const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    // await redis.del([`feed/${post_id}`, ...keys]);
     
     return c.json(
       {
@@ -261,11 +261,11 @@ export function getFeedController(route: OpenAPIHono) {
       );
     }
 
-    const cachedData = await redis.get(`feed/${post_id}`);
+    // const cachedData = await redis.get(`feed/${post_id}`);
 
-    if (cachedData) {
-      return c.json({ ...JSON.parse(cachedData) }, 200);
-    }
+    // if (cachedData) {
+    //   return c.json({ ...JSON.parse(cachedData) }, 200);
+    // }
 
     const data = await feedService.getByIdWithUser(Number.parseInt(post_id));
     if (data.type !== 0) {
@@ -293,7 +293,7 @@ export function getFeedController(route: OpenAPIHono) {
       },
     };
 
-    await redis.set(`feed/${post_id}`, JSON.stringify(returnData));
+    // await redis.set(`feed/${post_id}`, JSON.stringify(returnData));
 
     return c.json(returnData, 200);
   });
@@ -321,13 +321,13 @@ export function getFeedsController(route: OpenAPIHono) {
       }
     }
 
-    const cachedData = await redis.get(
-      `feeds/${payload.userId}/${limit}/${cursor}`
-    );
+    // const cachedData = await redis.get(
+    //   `feeds/${payload.userId}/${limit}/${cursor}`
+    // );
 
-    if (cachedData) {
-      return c.json({ ...JSON.parse(cachedData) }, 200);
-    }
+    // if (cachedData) {
+    //   return c.json({ ...JSON.parse(cachedData) }, 200);
+    // }
 
     const feeds = await feedService.getByUserIdAndConnection(
       payload.userId,
@@ -357,10 +357,10 @@ export function getFeedsController(route: OpenAPIHono) {
       },
     };
 
-    await redis.set(
-      `feeds/${payload.userId}/${limit}/${cursor}`,
-      JSON.stringify(returnData)
-    );
+    // await redis.set(
+    //   `feeds/${payload.userId}/${limit}/${cursor}`,
+    //   JSON.stringify(returnData)
+    // );
 
     return c.json(returnData, 200);
   });
