@@ -26,10 +26,10 @@ export function getProfileController(
       );
     }
 
-    // const cacheData = await redis.get(`profile/${user_id}/${levelAccess}`);
-    // if (cacheData) {
-    //   return c.json({ ...JSON.parse(cacheData) }, 200);
-    // }
+    const cacheData = await redis.get(`profile/${user_id}/${levelAccess}`);
+    if (cacheData) {
+      return c.json({ ...JSON.parse(cacheData) }, 200);
+    }
 
     const data = await profileService.getWithLevelAccess(
       levelAccess,
@@ -88,10 +88,10 @@ export function getProfileController(
       },
     };
 
-    // await redis.set(
-    //   `profile/${user_id}/${levelAccess}`,
-    //   JSON.stringify(returnResData)
-    // );
+    await redis.set(
+      `profile/${user_id}/${levelAccess}`,
+      JSON.stringify(returnResData)
+    );
 
     return c.json(returnResData, 200);
   });
@@ -209,8 +209,8 @@ export function updateProfileController(route: OpenAPIHono) {
       }
     }
 
-    // const keys = await redis.keys(`profile/${user_id}/*`);
-    // await redis.del([...keys]);
+    const keys = await redis.keys(`profile/${user_id}/*`);
+    await redis.del([...keys]);
 
     return c.json(
       {
