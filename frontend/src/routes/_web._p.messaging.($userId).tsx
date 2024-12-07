@@ -215,7 +215,7 @@ export default function ChatPageDetail() {
                               {formatTime(c.timestamp)}
                             </span>
                           </div>
-                          <div className="mt-1 p-3 bg-white border border-[#e0e0e0] w-fit">
+                          <div className="mt-1 p-3 bg-white border border-[#e0e0e0] w-fit rounded-lg rounded-tl-none">
                             {c.message}
                           </div>
                         </div>
@@ -235,7 +235,7 @@ export default function ChatPageDetail() {
                           <span className="text-xs text-[#666666]">
                             {formatTime(c.timestamp)}
                           </span>
-                          <div className="mt-1 p-3 bg-[#e3f1fd] border-none w-fit text-[#191919]">
+                          <div className="mt-1 p-3 bg-[#e3f1fd] border-[#e3f1fd] w-fit text-[#191919] rounded-lg rounded-tr-none">
                             {c.message}
                           </div>
                         </div>
@@ -271,7 +271,7 @@ export default function ChatPageDetail() {
                 </Button>
                 <Button
                   onClick={handleSubmit}
-                  className="bg-[#0a66c2] hover:bg-[#004182] text-white"
+                  className="bg-[#0a66c2] hover:bg-[#004182] text-white rounded-full"
                 >
                   Send
                 </Button>

@@ -92,7 +92,7 @@ const LoginForm: React.FC = () => {
       <header className="mb-8">
         <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
-          <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
+          <span className="text-white bg-linkedinBlue rounded-md px-2">Purry</span>
         </Link>
       </header>
       <main className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">

@@ -49,7 +49,7 @@ export function ConnCard({
             <NavLink
               onClick={closeModal ? setClose : undefined}
               to={`/messaging/${id}`}
-              className="text-linkedinBlue border border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-linkedinBlue hover:text-white transition font-medium"
+              className="text-linkedinBlue border border-linkedinBlue py-2 px-4 rounded-full hover:bg-linkedinBlue hover:text-white transition font-medium"
             >
               Message
             </NavLink>

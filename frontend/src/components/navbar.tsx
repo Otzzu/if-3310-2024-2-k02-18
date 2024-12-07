@@ -144,12 +144,12 @@ export default function Navbar() {
       <div className="max-w-[1100px] w-full flex items-center justify-between px-4 py-2 mx-auto">
         <a
           href="#"
-          className="text-white bg-linkedinBlue font-bold text-[24px] px-1 py-0 rounded-md"
+          className="text-white bg-linkedinBlue font-bold text-[24px] px-2 py-0 rounded-md"
         >
           ur
         </a>
 
-        <div className="flex-row hidden md:flex items-center gap-2">
+        <div className="flex-row hidden md:flex items-center gap-5">
           {NavItems.map((item) => (
             <NavLink
               key={item.label}
