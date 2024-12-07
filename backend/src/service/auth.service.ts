@@ -32,8 +32,13 @@ export class AuthService {
       nbf: currentTime,
     };
 
-    // console.log("jwt", process.env.JWT_SECRET);
-    const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
+    console.log("jwt", process.env.JWT_SECRET);
+    const jwtToken = await sign(
+      payload,
+      process.env.JWT_SECRET ||
+        "m3tY3BdcjpSIS0LjDFvIOGyxA3Hz1o_NVBh2uFfXVtHAb8IBzDFmbz2EI1gQKfpaRTkA1DjvOxsMkS99ZAFr_w",
+      "HS512"
+    );
 
     return jwtToken;
   }
@@ -94,7 +99,12 @@ export class AuthService {
         nbf: currentTime,
       };
 
-      const jwtToken = await sign(payload, process.env.JWT_SECRET!, "HS512");
+      const jwtToken = await sign(
+        payload,
+        process.env.JWT_SECRET ||
+          "m3tY3BdcjpSIS0LjDFvIOGyxA3Hz1o_NVBh2uFfXVtHAb8IBzDFmbz2EI1gQKfpaRTkA1DjvOxsMkS99ZAFr_w",
+        "HS512"
+      );
       return {
         success: true,
         data: jwtToken,

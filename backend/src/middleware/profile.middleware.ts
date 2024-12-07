@@ -19,7 +19,12 @@ export const getProfileMiddleware = async (
     levelAccess = 1;
   } else {
     try {
-      payload = await verify(headerAuth, process.env.JWT_SECRET, "HS512");
+      payload = await verify(
+        headerAuth,
+        process.env.JWT_SECRET ||
+          "m3tY3BdcjpSIS0LjDFvIOGyxA3Hz1o_NVBh2uFfXVtHAb8IBzDFmbz2EI1gQKfpaRTkA1DjvOxsMkS99ZAFr_w",
+        "HS512"
+      );
     } catch (error) {
       return c.json(
         {
