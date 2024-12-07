@@ -31,12 +31,12 @@ export function apiRouter() {
   unprotectedRoute.route("/", authRouter());
   unprotectedRoute.route("/profile", getProfileRouter());
   unprotectedRoute.route("/user", publicUserRouter());
-  
+
   protectedRoute.route("/feed", feedRouter());
   protectedRoute.route("/profile", updateProfileRouter());
   protectedRoute.route("/user", userRouter());
   protectedRoute.route("/connection", connectionRouter());
-  protectedRoute.route("/chat", chatRouter())
+  protectedRoute.route("/chat", chatRouter());
   protectedRoute.route("/push", pushRouter());
 
   apiRoute.route("/", unprotectedRoute);

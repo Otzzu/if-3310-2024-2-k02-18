@@ -1,10 +1,11 @@
 import { serve } from "@hono/node-server";
 import { swaggerUI } from "@hono/swagger-ui";
-import { OpenAPIHono } from "@hono/zod-openapi";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { apiRouter } from "./route/api.route.js";
 import "dotenv/config";
 import { cors } from "hono/cors";
 import setupWebsocket from "./websocket/setup.js";
+import { db } from "./db/index.js";
 
 export type Variables = {
   levelAccess: number;
@@ -61,6 +62,56 @@ app.openAPIRegistry.registerComponent("securitySchemes", "CookieAuth", {
   type: "apiKey",
   in: "cookie",
   name: "auth_token",
+});
+
+// const healthRoute = createRoute({
+//   method: "get",
+//   path: "/health",
+//   operationId: "healthCheck",
+//   responses: {
+//     200: {
+//       description: "service healthy",
+//       content: {
+//         "application/json": {
+//           schema: z.object({
+//             success: z.boolean(),
+//             message: z.string(),
+//           }),
+//         },
+//       },
+//     },
+//     500: {
+//       description: "service unhealthy",
+//       content: {
+//         "application/json": {
+//           schema: z.object({
+//             success: z.boolean(),
+//             message: z.string(),
+//           }),
+//         },
+//       },
+//     },
+//   },
+// });
+
+async function checkDatabaseConnection() {
+  try {
+    await db.execute("SELECT 1");
+    return true;
+  } catch (error) {
+    console.error("Database connection check failed:", error);
+    return false;
+  }
+}
+
+app.get("/health", async (c) => {
+  const dbStatus = await checkDatabaseConnection();
+
+  if (dbStatus) {
+    return c.json({ success: true, message: "Service is healthy!" }, 200);
+  } else {
+    return c.json({ success: false, message: "Service is unhealthy!" }, 500);
+  }
 });
 
 app.get("/swagger", swaggerUI({ url: "/doc", withCredentials: true }));
