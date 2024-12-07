@@ -148,11 +148,11 @@ export function EditProfileDialog({
                       <FormItem className="w-full">
                         <FormLabel>Profile Photo</FormLabel>
                         <FormControl>
-                          <div className="flex w-full flex-row gap-3 items-center border-gray-400 rounded-md">
+                          <div className="flex w-full flex-row gap-3 items-center border-gray-400 rounded-lg">
                             {typeof field.value === "string" && (
-                              <div className="group relative w-32 h-32 border border-gray-400 rounded-md">
+                              <div className="group relative w-32 h-32 border border-gray-400 rounded-lg">
                                 <div
-                                  className="absolute cursor-pointer hidden group-hover:flex z-10 inset-0 w-full h-full  bg-gray-500/30 rounded-md justify-center items-center"
+                                  className="absolute cursor-pointer hidden group-hover:flex z-10 inset-0 w-full h-full  bg-gray-500/30 rounded-lg justify-center items-center"
                                   onClick={() => field.onChange("")}
                                 >
                                   Delete
@@ -165,9 +165,9 @@ export function EditProfileDialog({
                               </div>
                             )}
                             {field.value instanceof File && (
-                              <div className="relative w-32 h-32 border border-gray-400 rounded-md">
+                              <div className="relative w-32 h-32 border border-gray-400 rounded-lg">
                                 <div
-                                  className="absolute cursor-pointer hidden group-hover:flex z-10 inset-0 w-full h-full  bg-gray-500/30 rounded-md justify-center items-center"
+                                  className="absolute cursor-pointer hidden group-hover:flex z-10 inset-0 w-full h-full  bg-gray-500/30 rounded-lg justify-center items-center"
                                   onClick={() => field.onChange("")}
                                 >
                                   Delete
