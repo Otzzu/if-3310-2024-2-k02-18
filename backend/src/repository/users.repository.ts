@@ -1,6 +1,6 @@
-import { asc, desc, eq, ilike, or } from "drizzle-orm";
+import { asc, desc, eq, ilike, or, sql } from "drizzle-orm";
 import type { Database } from "../db/index.js";
-import { feed, users } from "../db/schema.js";
+import { connection, feed, users } from "../db/schema.js";
 import type {
   UserInsertSchema,
   UserUpdateSchema,
@@ -57,6 +57,8 @@ export class UsersRepository {
           updatedAt: date.toISOString(),
           profilePhotoPath: "",
           fullName: newUser.fullName,
+          workHistory: "",
+          skills: "",
         })
         .returning()
         .then((d) => d[0]);
@@ -142,6 +144,11 @@ export class UsersRepository {
                 orderBy: desc(feed.createdAt),
               }
             : undefined,
+          connections_fromId: {
+            columns: {
+              toId: true,
+            },
+          },
         },
       });
     } catch (err) {

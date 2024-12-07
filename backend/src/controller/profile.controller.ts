@@ -116,8 +116,8 @@ export function updateProfileController(route: OpenAPIHono) {
       );
     }
 
-    const keys = await redis.keys(`profile/${user_id}/*`);
-    await redis.del([...keys]);
+    const keys = await redis.keys(`profile/${user_id}/*`)
+    await redis.del([...keys])
 
     // console.log(payload.userId, Number.parseInt(user_id))
     if (payload.userId !== Number.parseInt(user_id)) {
