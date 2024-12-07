@@ -104,7 +104,7 @@ async function checkDatabaseConnection() {
   }
 }
 
-app.get("/health", async (c) => {
+app.get("/healthcheck", async (c) => {
   const dbStatus = await checkDatabaseConnection();
 
   if (dbStatus) {

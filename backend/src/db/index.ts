@@ -10,7 +10,7 @@ export const db = drizzle({
     database: process.env.POSTGRES_DB!,
     password: process.env.POSTGRES_PASSWORD!,
     user: process.env.POSTGRES_USER!,
-    port: process.env.POSTGRES_HOST! === "localhost" ? 5433 : 5432,
+    port: Number.parseInt(process.env.POSTGRES_PORT!),
   },
   schema,
 });
