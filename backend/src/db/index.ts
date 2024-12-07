@@ -2,8 +2,10 @@ import "dotenv/config";
 import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "./schema.js";
 import { Redis } from "ioredis";
+import { Pool } from "pg";
 
 // console.log(process.env);
+
 export const db = drizzle({
   connection: {
     // connectionString: process.env.DATABASE_URL!,
@@ -12,6 +14,8 @@ export const db = drizzle({
     password: process.env.POSTGRES_PASSWORD!,
     user: process.env.POSTGRES_USER!,
     port: Number.parseInt(process.env.POSTGRES_PORT!),
+    min: 5,
+    max: 20,
   },
   schema,
 });
