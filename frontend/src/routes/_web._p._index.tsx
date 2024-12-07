@@ -68,7 +68,7 @@ export default function HomePage() {
     <div className="w-full">
       {user && <AddPostDialog user={user} open={open} setOpen={setOpen} />}
 
-      <div className="w-full flex flex-row gap-5">
+      <div className="w-full flex flex-col md:flex-row gap-5">
         {user && <ProfileCard {...user} />}
 
         <div className="flex flex-col w-full gap-4">

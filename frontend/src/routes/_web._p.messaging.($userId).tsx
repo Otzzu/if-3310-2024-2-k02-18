@@ -281,7 +281,7 @@ export default function ChatPageDetail() {
         </>
       ) : (
         <div className="w-full h-full flex justify-center items-center">
-          <h1 className="text-2xl font-bold text-[#000000]/60">
+          <h1 className="text-xl font-bold text-gray-500">
             Choose People to Message
           </h1>
         </div>
