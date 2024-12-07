@@ -7,6 +7,7 @@ import {
   updateFeedRoute,
 } from "../route/feed.route.js";
 import { feedService } from "../lib/container.js";
+import { redis } from "../db/index.js";
 
 export function createFeedController(route: OpenAPIHono) {
   route.openapi(createFeedRoute, async (c) => {
@@ -64,8 +65,6 @@ export function createFeedController(route: OpenAPIHono) {
         );
       }
     }
-
-   
 
     return c.json(
       {
@@ -163,6 +162,9 @@ export function updateFeedController(route: OpenAPIHono) {
       }
     }
 
+    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    await redis.del([`feed/${post_id}`, ...keys]);
+
     return c.json(
       {
         success: true,
@@ -226,6 +228,9 @@ export function deleteFeedController(route: OpenAPIHono) {
       }
     }
 
+    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    await redis.del([`feed/${post_id}`, ...keys]);
+    
     return c.json(
       {
         success: true,
@@ -256,6 +261,12 @@ export function getFeedController(route: OpenAPIHono) {
       );
     }
 
+    const cachedData = await redis.get(`feed/${post_id}`);
+
+    if (cachedData) {
+      return c.json({ ...JSON.parse(cachedData) }, 200);
+    }
+
     const data = await feedService.getByIdWithUser(Number.parseInt(post_id));
     if (data.type !== 0) {
       if (data.type === 1) {
@@ -270,21 +281,21 @@ export function getFeedController(route: OpenAPIHono) {
     }
 
     const { user, ...resData } = data.data!;
-
-    return c.json(
-      {
-        success: true,
-        message: "Get feed successfull",
-        body: {
-          ...resData,
-          userEmail: user.email,
-          userFullName: user.fullName,
-          userProfile: user.profilePhotoPath,
-          userUsername: user.username,
-        },
+    const returnData = {
+      success: true,
+      message: "Get feed successfull",
+      body: {
+        ...resData,
+        userEmail: user.email,
+        userFullName: user.fullName,
+        userProfile: user.profilePhotoPath,
+        userUsername: user.username,
       },
-      200
-    );
+    };
+
+    await redis.set(`feed/${post_id}`, JSON.stringify(returnData));
+
+    return c.json(returnData, 200);
   });
 }
 
@@ -310,6 +321,14 @@ export function getFeedsController(route: OpenAPIHono) {
       }
     }
 
+    const cachedData = await redis.get(
+      `feeds/${payload.userId}/${limit}/${cursor}`
+    );
+
+    if (cachedData) {
+      return c.json({ ...JSON.parse(cachedData) }, 200);
+    }
+
     const feeds = await feedService.getByUserIdAndConnection(
       payload.userId,
       Number.parseInt(limit),
@@ -326,19 +345,23 @@ export function getFeedsController(route: OpenAPIHono) {
       );
     }
 
-    return c.json(
-      {
-        success: true,
-        message: "Get feed successfull",
-        body: {
-          data: feeds,
-          cursor:
-            feeds.length === Number.parseInt(limit)
-              ? feeds[feeds.length - 1].id!
-              : null,
-        },
+    const returnData = {
+      success: true,
+      message: "Get feed successfull",
+      body: {
+        data: feeds,
+        cursor:
+          feeds.length === Number.parseInt(limit)
+            ? feeds[feeds.length - 1].id!
+            : null,
       },
-      200
+    };
+
+    await redis.set(
+      `feeds/${payload.userId}/${limit}/${cursor}`,
+      JSON.stringify(returnData)
     );
+
+    return c.json(returnData, 200);
   });
 }
