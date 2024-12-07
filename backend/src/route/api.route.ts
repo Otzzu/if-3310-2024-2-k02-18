@@ -23,7 +23,7 @@ export function apiRouter() {
     changeResJWTAuth,
     jwt({
       secret: process.env.JWT_SECRET,
-      cookie: "auth_token",
+      cookie: "token",
       alg: "HS512",
     })
   );

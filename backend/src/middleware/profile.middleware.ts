@@ -11,7 +11,7 @@ export const getProfileMiddleware = async (
 ) => {
   const userId = c.req.param("user_id")!;
 
-  const headerAuth = getCookie(c, "auth_token");
+  const headerAuth = getCookie(c, "token");
 
   let levelAccess = -1;
   let payload: JWTPayload | undefined = undefined;

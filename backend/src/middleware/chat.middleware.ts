@@ -4,7 +4,7 @@ import { verify } from "hono/jwt";
 
 export const authenticateSocket = async (socket: Socket, next: Function) => {
   const cookies = cookie.parse(socket.request.headers.cookie || "");
-  const token = cookies.auth_token;
+  const token = cookies.token;
 
   if (!token) {
     return next(new Error("Authentication error: No token provided"));

@@ -16,7 +16,7 @@ export const LoginResSchema = z.object({
 export const HeaderSetCookieSchema = z.object({
   "set-cookie": z.string().openapi({
     example:
-      "auth_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InVzZXIiLCJpYXQiOjE2NzQ0MDQwNjAsImV4cCI6MTY3NDQwNzY2MH0.m0FjKPrtbHJmQW8MSF5BGLOHkh6XqkfhXtFP5IwPXzI; SameSite=Strict; Max-Age=3600",
+      "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InVzZXIiLCJpYXQiOjE2NzQ0MDQwNjAsImV4cCI6MTY3NDQwNzY2MH0.m0FjKPrtbHJmQW8MSF5BGLOHkh6XqkfhXtFP5IwPXzI; SameSite=Strict; Max-Age=3600",
   }),
 }).openapi("HeaderSetCookie");
 

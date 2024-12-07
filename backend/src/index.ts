@@ -61,7 +61,7 @@ app.doc("/doc", {
 app.openAPIRegistry.registerComponent("securitySchemes", "CookieAuth", {
   type: "apiKey",
   in: "cookie",
-  name: "auth_token",
+  name: "token",
 });
 
 // const healthRoute = createRoute({

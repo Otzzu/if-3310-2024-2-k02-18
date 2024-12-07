@@ -45,7 +45,7 @@ export function loginController(route: OpenAPIHono) {
       );
     }
 
-    setCookie(c, "auth_token", token, {
+    setCookie(c, "token", token, {
       maxAge: 3600,
       sameSite: "strict",
       httpOnly: true,
@@ -128,7 +128,7 @@ export function registerController(route: OpenAPIHono) {
       }
     }
 
-    setCookie(c, "auth_token", res.data!, {
+    setCookie(c, "token", res.data!, {
       maxAge: 3600,
       sameSite: "strict",
       httpOnly: true,
@@ -149,7 +149,7 @@ export function registerController(route: OpenAPIHono) {
 
 export function logoutController(route: OpenAPIHono) {
   route.openapi(logoutRoute, async (c) => {
-    deleteCookie(c, "auth_token");
+    deleteCookie(c, "token");
     return c.json(
       {
         success: true,
