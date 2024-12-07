@@ -159,6 +159,7 @@ export function EditProfileDialog({
                                 </div>
                                 <img
                                   src={field.value || placeholderImg}
+                                  alt="User's profile photo"
                                   className="w-full h-full z-0"
                                 />
                               </div>
@@ -173,6 +174,7 @@ export function EditProfileDialog({
                                 </div>
                                 <img
                                   src={URL.createObjectURL(field.value)}
+                                  alt="Uploaded profile photo preview"
                                   className="w-full h-full"
                                 />
                               </div>
