@@ -21,8 +21,7 @@ export const getProfileMiddleware = async (
     try {
       payload = await verify(
         headerAuth,
-        process.env.JWT_SECRET ||
-          "m3tY3BdcjpSIS0LjDFvIOGyxA3Hz1o_NVBh2uFfXVtHAb8IBzDFmbz2EI1gQKfpaRTkA1DjvOxsMkS99ZAFr_w",
+        process.env.JWT_SECRET!,
         "HS512"
       );
     } catch (error) {

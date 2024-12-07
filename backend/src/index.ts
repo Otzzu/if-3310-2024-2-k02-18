@@ -105,7 +105,7 @@ async function checkDatabaseConnection() {
 }
 
 app.get("/health", async (c) => {
-  const dbStatus = true;
+  const dbStatus = await checkDatabaseConnection();
 
   if (dbStatus) {
     return c.json({ success: true, message: "Service is healthy!" }, 200);
