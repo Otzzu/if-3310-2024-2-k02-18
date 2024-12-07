@@ -99,7 +99,7 @@ export default function ChatPage() {
       {user && (
         <ConnDialog open={openModal} setOpen={setOpenModal} userId={user.id} />
       )}
-      <div className="flex shadow-md h-[calc(100vh-80px)] flex-[0.7] flex-col w-96 bg-white border-r">
+      <div className="flex shadow-md h-[calc(100vh-80px)] flex-[0.7] flex-col w-96 bg-white border-r rounded-tl-lg">
         <div className="p-4 border-b">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-xl font-semibold text-[#191919]">Messaging</h1>
@@ -176,7 +176,7 @@ export default function ChatPage() {
 
       <Outlet context={{ socket: socket }} />
 
-      <aside className="flex flex-col w-80 bg-[#f3f2ef] px-4 gap-4">
+      <aside className="hidden lg:flex flex-col w-80 bg-[#f3f2ef] px-4 gap-4">
         <div className="bg-white rounded-lg shadow-md p-4">
           <h2 className="text-lg font-bold mb-2">Job seeker guidance</h2>
           <p className="text-sm text-gray-600 mb-3">

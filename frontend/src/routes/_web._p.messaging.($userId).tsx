@@ -126,7 +126,7 @@ export default function ChatPageDetail() {
   }, [user, param.userId, ctx.socket]);
 
   return (
-    <div className="flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white">
+    <div className="flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white rounded-r-lg">
       {param.userId ? (
         <>
           <div className="p-4 border-b bg-white flex items-center justify-between">
@@ -282,7 +282,7 @@ export default function ChatPageDetail() {
       ) : (
         <div className="w-full h-full flex justify-center items-center">
           <h1 className="text-2xl font-bold text-[#000000]/60">
-            Choose People to mesage
+            Choose People to Message
           </h1>
         </div>
       )}
