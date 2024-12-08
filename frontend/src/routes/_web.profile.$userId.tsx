@@ -98,12 +98,12 @@ export default function Profile() {
 
   useEffect(() => {
     if (getProfile.isError) {
-      navigate("/");
+      navigate("/users");
       return;
     }
 
     if (checkConn.isError) {
-      navigate("/");
+      navigate("/users");
       return;
     }
   }, [getProfile.status, checkConn.status]);

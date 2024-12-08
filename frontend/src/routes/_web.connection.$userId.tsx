@@ -23,7 +23,7 @@ export default function ConnectionPage() {
 
   useEffect(() => {
     if (getUserConn.isError) {
-      navigate("/");
+      navigate("/users");
       return;
     }
   }, [getUserConn.status]);
