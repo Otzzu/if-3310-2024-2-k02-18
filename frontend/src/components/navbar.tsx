@@ -17,6 +17,7 @@ import { useMutation } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
 import { useAuth } from "@/hooks/useAuth";
 import { setupNotification } from "@/lib/push";
+import { useState } from "react";
 
 export default function Navbar() {
   const { user, setUser } = useAuth();
@@ -114,6 +115,7 @@ export default function Navbar() {
       href: "/users",
     },
   ];
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const logout = useMutation({
     mutationFn: async () => {
@@ -136,6 +138,9 @@ export default function Navbar() {
   const handleLogout = async () => {
     try {
       await logout.mutateAsync();
+      if (open) {
+        setOpen(false);
+      }
       navigate("/users");
     } catch (err) {}
   };
@@ -232,7 +237,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <Sheet>
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button
               variant="ghost"
@@ -255,6 +260,7 @@ export default function Navbar() {
                 }
                 return (
                   <NavLink
+                    onClick={() => setOpen(false)}
                     key={item.label}
                     to={item.href}
                     className="w-full justify-start py-2 text-[#00000099] flex flex-row items-center gap-5 hover:text-[#000000e6]"
@@ -267,6 +273,7 @@ export default function Navbar() {
               {user && (
                 <>
                   <NavLink
+                    onClick={() => setOpen(false)}
                     to={`/profile/${user.id}`}
                     className="w-full justify-start flex flex-row items-center gap-5 text-[#00000099] hover:text-[#000000e6]"
                   >
@@ -292,12 +299,14 @@ export default function Navbar() {
               {!user && (
                 <>
                   <NavLink
+                    onClick={() => setOpen(false)}
                     to="/login"
                     className="text-linkedinBlue text-center border border-linkedinBlue px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-100"
                   >
                     Sign In
                   </NavLink>
                   <NavLink
+                    onClick={() => setOpen(false)}
                     to="/register"
                     className="bg-linkedinBlue text-center text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-linkedinBlueHover"
                   >
