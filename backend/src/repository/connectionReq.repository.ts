@@ -112,9 +112,15 @@ export class ConnectionRequestRepository {
         await tx
           .delete(connectionRequest)
           .where(
-            and(
-              eq(connectionRequest.fromId, fromId),
-              eq(connectionRequest.toId, toId)
+            or(
+              and(
+                eq(connectionRequest.fromId, fromId),
+                eq(connectionRequest.toId, toId)
+              ),
+              and(
+                eq(connectionRequest.toId, fromId),
+                eq(connectionRequest.fromId, toId)
+              )
             )
           );
       });

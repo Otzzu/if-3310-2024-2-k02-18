@@ -237,7 +237,7 @@ export default function Profile() {
                     </Button>
                   </>
                 )}
-              {user &&
+              {param.userId && user && user.id !== Number.parseInt(param.userId) &&
                 checkConn.isSuccess &&
                 checkConn.data.body === "PENDING" && (
                   <>
