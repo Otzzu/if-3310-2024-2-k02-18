@@ -25,7 +25,7 @@ export function ConnDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[600px] bg-[#F3F2EF]">
+      <DialogContent className="sm:max-w-[600px] bg-white">
         <DialogHeader className="flex flex-row items-start justify-between border-b-2 pb-4">
           <div className="flex items-start gap-3">
             <h1 className="text-black font-bold text-lg">My Connection</h1>

@@ -206,7 +206,7 @@ export default function Profile() {
                 </span>
               </CardContent>
             )}
-            <div className="flex px-6 flex-row items-center gap-4">
+            <div className="flex px-6 flex-wrap items-center gap-4">
               {user &&
                 checkConn.isSuccess &&
                 checkConn.data.body === "CONNECT" && (

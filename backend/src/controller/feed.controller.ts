@@ -66,6 +66,12 @@ export function createFeedController(route: OpenAPIHono) {
       }
     }
 
+    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    if (keys.length > 0) await redis.del([...keys]);
+
+    const keys2 = await redis.keys(`profile/${payload.userId}/*`);
+    if (keys2.length > 0) await redis.del([...keys2]);
+
     return c.json(
       {
         success: true,
@@ -163,7 +169,10 @@ export function updateFeedController(route: OpenAPIHono) {
     }
 
     const keys = await redis.keys(`feeds/${payload.userId}/*`);
-    await redis.del([`feed/${post_id}`, ...keys]);
+    if (keys.length > 0)  await redis.del([`feed/${post_id}`, ...keys]);
+
+    const keys2 = await redis.keys(`profile/${payload.userId}/*`);
+    if (keys2.length > 0)  await redis.del([...keys2]);
 
     return c.json(
       {
@@ -229,8 +238,11 @@ export function deleteFeedController(route: OpenAPIHono) {
     }
 
     const keys = await redis.keys(`feeds/${payload.userId}/*`);
-    await redis.del([`feed/${post_id}`, ...keys]);
-    
+    if (keys.length > 0)  await redis.del([`feed/${post_id}`, ...keys]);
+
+    const keys2 = await redis.keys(`profile/${payload.userId}/*`);
+    if (keys2.length > 0)  await redis.del([...keys2]);
+
     return c.json(
       {
         success: true,
@@ -326,6 +338,7 @@ export function getFeedsController(route: OpenAPIHono) {
     );
 
     if (cachedData) {
+      console.log("tes");
       return c.json({ ...JSON.parse(cachedData) }, 200);
     }
 

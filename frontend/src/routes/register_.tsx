@@ -120,7 +120,7 @@ const RegisterPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f2ef] flex flex-col justify-center items-center">
+    <div className="min-h-screen bg-[#f3f2ef] px-4 sm:px-0 flex flex-col justify-center items-center">
       <header className="mb-8">
         <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin

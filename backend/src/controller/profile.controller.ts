@@ -210,7 +210,7 @@ export function updateProfileController(route: OpenAPIHono) {
     }
 
     const keys = await redis.keys(`profile/${user_id}/*`);
-    await redis.del([...keys]);
+    if (keys.length > 0) await redis.del([...keys]);
 
     return c.json(
       {

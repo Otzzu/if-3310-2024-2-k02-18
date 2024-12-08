@@ -141,10 +141,10 @@ export default function Navbar() {
   };
   return (
     <nav className="border-b border-[#00000020] bg-white fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 mx-auto">
+      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 sm:px-0 mx-auto">
         <NavLink
           to="/"
-          className="text-white bg-linkedinBlue font-bold text-[24px] px-2 rounded-md"
+          className="text-white bg-linkedinBlue font-bold text-[16px] sm:text-[24px] px-1 sm:px-2 rounded-md"
         >
           ur
         </NavLink>
@@ -236,8 +236,7 @@ export default function Navbar() {
           <SheetTrigger asChild>
             <Button
               variant="ghost"
-              size="icon"
-              className="md:hidden text-[#00000099] border-none outline-none"
+              className="md:hidden text-[#00000099] border-none outline-none p-0"
             >
               <Menu className="h-5 w-5" />
               <span className="sr-only">Toggle menu</span>
@@ -268,7 +267,7 @@ export default function Navbar() {
               {user && (
                 <>
                   <NavLink
-                    to="/profile"
+                    to={`/profile/${user.id}`}
                     className="w-full justify-start flex flex-row items-center gap-5 text-[#00000099] hover:text-[#000000e6]"
                   >
                     <Avatar className="h-6 w-6">
@@ -288,6 +287,22 @@ export default function Navbar() {
                   >
                     Logout
                   </Button>
+                </>
+              )}
+              {!user && (
+                <>
+                  <NavLink
+                    to="/login"
+                    className="text-linkedinBlue text-center border border-linkedinBlue px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-100"
+                  >
+                    Sign In
+                  </NavLink>
+                  <NavLink
+                    to="/register"
+                    className="bg-linkedinBlue text-center text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-linkedinBlueHover"
+                  >
+                    Join Now
+                  </NavLink>
                 </>
               )}
             </nav>

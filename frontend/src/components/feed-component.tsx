@@ -80,9 +80,12 @@ export default function FeedComponent({
             </AvatarFallback>
           </Avatar>
           <div className="cursor-pointer">
-            <h3 className="font-semibold  hover:text-linkedinBlue hover:underline">
+            <NavLink
+              to={`/profile/${userId}`}
+              className="font-semibold text-md cursor-pointer hover:text-linkedinBlue hover:underline"
+            >
               {userFullName}
-            </h3>
+            </NavLink>
             <p className="text-sm text-gray-500">
               {!updatedAt
                 ? formatDateTime(createdAt!)
@@ -137,7 +140,7 @@ export default function FeedComponent({
         <div className="flex flex-row items-center justify-end">
           <NavLink
             to={`/feed/${id}`}
-            className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
+            className="text-linkedinBlue sm:text-base text-sm border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
           >
             See More
           </NavLink>

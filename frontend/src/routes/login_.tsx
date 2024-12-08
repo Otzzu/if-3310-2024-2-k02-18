@@ -88,7 +88,7 @@ const LoginForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#f3f2ef]">
+    <div className="min-h-screen flex flex-col items-center px-4 sm:px-0 justify-center bg-[#f3f2ef]">
       <header className="mb-8">
         <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
