@@ -97,10 +97,19 @@ export default function HomePage() {
             <div className="w-full flex flex-col px-8 gap-4 pb-0">
               {getFeed.isSuccess &&
                 getFeed.data &&
+                getFeed.data.pages.length > 0 &&
                 getFeed.data.pages
                   .map((d) => d.body.data)
                   .flat()
                   .map((feed) => <FeedComponent key={feed.id!} {...feed} />)}
+              {getFeed.isSuccess &&
+                getFeed.data &&
+                getFeed.data.pages.map((d) => d.body.data).flat().length ===
+                  0 && (
+                  <div className="w-full h-32 text-gray-500 text-lg font-semibold flex justify-center items-center">
+                    No post
+                  </div>
+                )}
               {getFeed.isSuccess &&
                 getFeed.data &&
                 getFeed.data.pages.map((d) => d.body.data).flat().length >

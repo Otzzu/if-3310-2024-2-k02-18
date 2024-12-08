@@ -88,14 +88,6 @@ export default function Profile() {
     } catch (err) {}
   };
 
-  if (getProfile.isPending && checkConn.isPending) {
-    return (
-      <div className="w-full min-h-screen flex justify-center items-center">
-        <FadeLoader />
-      </div>
-    );
-  }
-
   useEffect(() => {
     if (getProfile.isError) {
       navigate("/users");
@@ -109,253 +101,274 @@ export default function Profile() {
   }, [getProfile.status, checkConn.status]);
 
   return (
-    <div className="w-full space-y-4 mb-5">
-      {user &&
-        param.userId &&
-        user.id === Number.parseInt(param.userId) &&
-        getProfile.data && (
-          <EditSkillsDialog
-            open={skillModalOpen}
-            setOpen={setSkillModalOpen}
-            user={user}
-            oldData={getProfile.data.body}
-          />
-        )}
-
-      {user &&
-        param.userId &&
-        user.id === Number.parseInt(param.userId) &&
-        getProfile.data && (
-          <EditWorkHistoryDialog
-            open={workModalOpen}
-            setOpen={setWorkModalOpen}
-            user={user}
-            oldData={getProfile.data.body}
-          />
-        )}
-
-      {user &&
-        param.userId &&
-        user.id === Number.parseInt(param.userId) &&
-        getProfile.data && (
-          <EditProfileDialog
-            open={profileModalOpen}
-            setOpen={setProfileModalOpen}
-            user={user}
-            oldData={getProfile.data.body}
-          />
-        )}
-      {getProfile.isSuccess && (
-        <AddPostDialog
-          user={{
-            email: "",
-            fullName: getProfile.data.body.fullName || "",
-            id: getProfile.data.body.id,
-            profilePhotoPath: getProfile.data.body.profile_photo || "",
-            username: getProfile.data.body.username || "",
-          }}
-          open={addPostModalOpen}
-          setOpen={setAddPostModalOpen}
-        />
-      )}
-      <Card className="flex flex-col pb-6">
-        <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
-          {getProfile.isSuccess && (
-            <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
-              <AvatarImage
-                src={getProfile.data.body.profile_photo || placeholder}
-                alt="Profile picture"
-              />
-              <AvatarFallback>
-                {getProfile.data.body.username?.slice(0, 2).toUpperCase() ||
-                  "UN"}
-              </AvatarFallback>
-            </Avatar>
-          )}
+    <>
+      {getProfile.isPending && checkConn.isPending ? (
+        <div className="w-full min-h-screen flex justify-center items-center">
+          <FadeLoader />
         </div>
+      ) : (
+        <div className="w-full space-y-4 mb-5">
+          {user &&
+            param.userId &&
+            user.id === Number.parseInt(param.userId) &&
+            getProfile.data && (
+              <EditSkillsDialog
+                open={skillModalOpen}
+                setOpen={setSkillModalOpen}
+                user={user}
+                oldData={getProfile.data.body}
+              />
+            )}
 
-        {getProfile.isSuccess && (
-          <CardHeader className="relative pt-16 pb-4">
-            {user &&
-              param.userId &&
-              user.id === Number.parseInt(param.userId) && (
-                <div
-                  className="cursor-pointer absolute right-5 top-5"
-                  onClick={() => setProfileModalOpen(true)}
-                >
-                  <Pencil className="h-5 w-5" />
-                </div>
+          {user &&
+            param.userId &&
+            user.id === Number.parseInt(param.userId) &&
+            getProfile.data && (
+              <EditWorkHistoryDialog
+                open={workModalOpen}
+                setOpen={setWorkModalOpen}
+                user={user}
+                oldData={getProfile.data.body}
+              />
+            )}
+
+          {user &&
+            param.userId &&
+            user.id === Number.parseInt(param.userId) &&
+            getProfile.data && (
+              <EditProfileDialog
+                open={profileModalOpen}
+                setOpen={setProfileModalOpen}
+                user={user}
+                oldData={getProfile.data.body}
+              />
+            )}
+          {getProfile.isSuccess && (
+            <AddPostDialog
+              user={{
+                email: "",
+                fullName: getProfile.data.body.fullName || "",
+                id: getProfile.data.body.id,
+                profilePhotoPath: getProfile.data.body.profile_photo || "",
+                username: getProfile.data.body.username || "",
+              }}
+              open={addPostModalOpen}
+              setOpen={setAddPostModalOpen}
+            />
+          )}
+          <Card className="flex flex-col pb-6">
+            <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
+              {getProfile.isSuccess && (
+                <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
+                  <AvatarImage
+                    src={getProfile.data.body.profile_photo || placeholder}
+                    alt="Profile picture"
+                  />
+                  <AvatarFallback>
+                    {getProfile.data.body.username?.slice(0, 2).toUpperCase() ||
+                      "UN"}
+                  </AvatarFallback>
+                </Avatar>
               )}
-            <div className="space-y-1">
-              <h2 className="text-2xl font-bold">
-                {getProfile.data.body.fullName}
-              </h2>
-              <p className="text-muted-foreground">
-                {getProfile.data.body.username}
-              </p>
             </div>
-          </CardHeader>
-        )}
 
-        {getProfile.isSuccess && (
-          <CardContent>
-            <span className="font-medium text-linkedinBlue">
-              {getProfile.data.body.connection_count}
-            </span>
-            <span className="font-bold text-linkedinBlue"> Connections</span>
-          </CardContent>
-        )}
-        {user && (
-          <div className="flex px-6 flex-row items-center gap-4">
-            {checkConn.isSuccess && checkConn.data.body === "CONNECT" && (
-              <>
-                <Button
-                  onClick={handleUnconnect}
-                  className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
-                >
-                  Unconnect
-                </Button>
-                <Button
-                  onClick={() => navigate(`/messaging/${param.userId}`)}
-                  className="text-linkedinBlue  text-md border bg-transparent border-linkedinBlue hover:border-linkedinBlueHover hover:text-linkedinBlueHover hover:bg-[#ebf4fd] rounded-full"
-                >
-                  Message
-                </Button>
-              </>
+            {getProfile.isSuccess && (
+              <CardHeader className="relative pt-16 pb-4">
+                {user &&
+                  param.userId &&
+                  user.id === Number.parseInt(param.userId) && (
+                    <div
+                      className="cursor-pointer absolute right-5 top-5"
+                      onClick={() => setProfileModalOpen(true)}
+                    >
+                      <Pencil className="h-5 w-5" />
+                    </div>
+                  )}
+                <div className="space-y-1">
+                  <h2 className="text-2xl font-bold">
+                    {getProfile.data.body.fullName}
+                  </h2>
+                  <p className="text-muted-foreground">
+                    {getProfile.data.body.username}
+                  </p>
+                </div>
+              </CardHeader>
             )}
-            {checkConn.isSuccess && checkConn.data.body === "UNCONNECT" && (
-              <>
-                <Button
-                  onClick={handleConnect}
-                  className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
+
+            {getProfile.isSuccess && (
+              <CardContent>
+                <span className="font-medium text-linkedinBlue">
+                  {getProfile.data.body.connection_count}
+                </span>
+                <span className="font-bold text-linkedinBlue">
+                  {" "}
+                  Connections
+                </span>
+              </CardContent>
+            )}
+            <div className="flex px-6 flex-row items-center gap-4">
+              {user &&
+                checkConn.isSuccess &&
+                checkConn.data.body === "CONNECT" && (
+                  <>
+                    <Button
+                      onClick={handleUnconnect}
+                      className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
+                    >
+                      Unconnect
+                    </Button>
+                    <Button
+                      onClick={() => navigate(`/messaging/${param.userId}`)}
+                      className="text-linkedinBlue  text-md border bg-transparent border-linkedinBlue hover:border-linkedinBlueHover hover:text-linkedinBlueHover hover:bg-[#ebf4fd] rounded-full"
+                    >
+                      Message
+                    </Button>
+                  </>
+                )}
+              {user &&
+                checkConn.isSuccess &&
+                checkConn.data.body === "UNCONNECT" && (
+                  <>
+                    <Button
+                      onClick={handleConnect}
+                      className="text-white text-md bg-linkedinBlue hover:bg-linkedinBlueHover rounded-full"
+                    >
+                      Connect
+                    </Button>
+                  </>
+                )}
+              {user &&
+                checkConn.isSuccess &&
+                checkConn.data.body === "PENDING" && (
+                  <>
+                    <p className="text-black font-bold text-md">
+                      Connection Request Has Beed Sent
+                    </p>
+                  </>
+                )}
+              {user &&
+                param.userId &&
+                user.id === Number.parseInt(param.userId) &&
+                getProfile.data && (
+                  <>
+                    <NavLink
+                      to="/connectionreq"
+                      className="text-white px-4 py-2 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
+                    >
+                      Connection Request
+                    </NavLink>
+                  </>
+                )}
+              {param.userId && (
+                <NavLink
+                  to={`/connection/${param.userId}`}
+                  className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
                 >
-                  Connect
-                </Button>
-              </>
-            )}
-            {checkConn.isSuccess && checkConn.data.body === "PENDING" && (
-              <>
-                <p className="text-black font-bold text-md">
-                  Connection Request Has Beed Sent
-                </p>
-              </>
-            )}
-            {param.userId &&
-              user.id === Number.parseInt(param.userId) &&
-              getProfile.data && (
-                <>
-                  <NavLink
-                    to="/connectionreq"
-                    className="text-white px-4 py-2 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
-                  >
-                    Connection Request
-                  </NavLink>
-                  <NavLink
-                    to={`/connection/${user.id}`}
-                    className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
-                  >
-                    My Connection
-                  </NavLink>
-                </>
+                  {user?.id === Number.parseInt(param.userId) && "My"}{" "}
+                  Connections
+                </NavLink>
               )}
-          </div>
-        )}
-      </Card>
+            </div>
+          </Card>
 
-      {getProfile.isSuccess &&
-        ((checkConn.isSuccess && checkConn.data.body === "CONNECT") ||
-          user?.id === getProfile.data.body.id) && (
+          {getProfile.isSuccess &&
+            ((checkConn.isSuccess && checkConn.data.body === "CONNECT") ||
+              user?.id === getProfile.data.body.id) && (
+              <Card>
+                <CardHeader className="border-b">
+                  <div className="flex">
+                    <h3 className="text-xl font-semibold flex-1">
+                      Recent Posts
+                    </h3>
+                    <Button
+                      className="cursor-pointer flex-2"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => setAddPostModalOpen(true)}
+                    >
+                      <PlusIcon className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-2 pb-0">
+                  <div className="space-y-4">
+                    {getProfile.data?.body?.relevant_posts?.map((post) => (
+                      <FeedComponent
+                        key={post.id}
+                        {...{
+                          id: post.id,
+                          content: post.content,
+                          createdAt: post.createdAt,
+                          updatedAt: post.updatedAt,
+                          userId: post.userId,
+                          userEmail: "",
+                          userFullName: getProfile.data.body.fullName || "",
+                          userProfile: getProfile.data.body.profile_photo || "",
+                          userUsername: getProfile.data.body.username || "",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
           <Card>
-            <CardHeader className="border-b">
+            <CardHeader>
               <div className="flex">
-                <h3 className="text-xl font-semibold flex-1">Recent Posts</h3>
-                <Button
-                  className="cursor-pointer flex-2"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setAddPostModalOpen(true)}
-                >
-                  <PlusIcon className="h-4 w-4" />
-                </Button>
+                <h3 className="text-xl font-semibold flex-1">Work History</h3>
+                {user &&
+                  param.userId &&
+                  user.id === Number.parseInt(param.userId) && (
+                    <Button
+                      className="cursor-pointer flex-2"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => setWorkModalOpen(true)}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  )}
               </div>
             </CardHeader>
-            <CardContent className="space-y-2 pb-0">
-              <div className="space-y-4">
-                {getProfile.data.body.relevant_posts.map((post) => (
-                  <FeedComponent
-                    key={post.id}
-                    {...{
-                      id: post.id,
-                      content: post.content,
-                      createdAt: post.createdAt,
-                      updatedAt: post.updatedAt,
-                      userId: post.userId,
-                      userEmail: "",
-                      userFullName: getProfile.data.body.fullName || "",
-                      userProfile: getProfile.data.body.profile_photo || "",
-                      userUsername: getProfile.data.body.username || "",
-                    }}
-                  />
-                ))}
-              </div>
+            <CardContent>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: getProfile.data?.body.work_history || "",
+                }}
+              ></div>
             </CardContent>
           </Card>
-        )}
-      <Card>
-        <CardHeader>
-          <div className="flex">
-            <h3 className="text-xl font-semibold flex-1">Work History</h3>
-            {user &&
-              param.userId &&
-              user.id === Number.parseInt(param.userId) && (
-                <Button
-                  className="cursor-pointer flex-2"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setWorkModalOpen(true)}
-                >
-                  <Pencil className="h-4 w-4" />
-                </Button>
-              )}
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div
-            dangerouslySetInnerHTML={{
-              __html: getProfile.data?.body.work_history || "",
-            }}
-          ></div>
-        </CardContent>
-      </Card>
 
-      <Card>
-        <CardHeader>
-          <div className="flex">
-            <h3 className="text-xl font-semibold flex-1">Skills</h3>
-            {user &&
-              param.userId &&
-              user.id === Number.parseInt(param.userId) && (
-                <Button
-                  className="flex-2"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setSkillModalOpen(true)}
-                >
-                  <Pencil className="h-4 w-4" />
-                </Button>
-              )}
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div
-            dangerouslySetInnerHTML={{
-              __html: getProfile.data?.body.skills || "",
-            }}
-          ></div>
-        </CardContent>
-      </Card>
+          <Card>
+            <CardHeader>
+              <div className="flex">
+                <h3 className="text-xl font-semibold flex-1">Skills</h3>
+                {user &&
+                  param.userId &&
+                  user.id === Number.parseInt(param.userId) && (
+                    <Button
+                      className="flex-2"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => setSkillModalOpen(true)}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  )}
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: getProfile.data?.body.skills || "",
+                }}
+              ></div>
+            </CardContent>
+          </Card>
 
-      <Footer />
-    </div>
+          <Footer />
+        </div>
+      )}
+    </>
   );
 }
