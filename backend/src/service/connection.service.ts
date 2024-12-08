@@ -8,11 +8,17 @@ export class ConnectionService {
     private connRepo: ConnectionRepository,
     private connReqRepo: ConnectionRequestRepository,
     private userRepo: UsersRepository,
-    private chatRepo: ChatRepository
   ) {}
 
   public async makeConnectionReq(fromId: number, toId: number) {
     const fromExist = await this.userRepo.findById(fromId);
+
+    if (fromId === toId) {
+      return {
+        type: 2,
+        error: "Cannot make connection to yourself",
+      };
+    }
     if (!fromExist) {
       return {
         type: 1,
@@ -92,7 +98,7 @@ export class ConnectionService {
 
     const deletedData = await this.connRepo.delete(fromId, toId);
 
-    if (deletedData === undefined ) {
+    if (deletedData === undefined) {
       return {
         type: 3,
         error: "Failed delete connection",
