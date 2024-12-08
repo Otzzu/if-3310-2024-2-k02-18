@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Plus, Search } from "lucide-react";
 import dummy1 from "@/assets/dummy1.gif";
 import { cn, formatTime } from "@/lib/utils";
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useLocation } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import userTemplate from "@/assets/user.png";
 import { ChatHistoryBodyRes, ListChatBodyRes } from "@/api";
@@ -20,6 +20,8 @@ export default function ChatPage() {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<ListChatBodyRes["body"]>([]);
   const [openModal, setOpenModal] = useState(false);
+  const location = useLocation();
+  const [width, setWidth] = useState(window.innerWidth);
 
   const listChat = useQuery({
     queryKey: ["list-chat"],
@@ -94,12 +96,29 @@ export default function ChatPage() {
     }
   }, [socket]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
-    <div className="flex flex-row h-fit bg-[#f3f2ef] w-full">
+    <div className="flex flex-row h-fit  bg-[#f3f2ef] w-full">
       {user && (
         <ConnDialog open={openModal} setOpen={setOpenModal} userId={user.id} />
       )}
-      <div className="flex shadow-md h-[calc(100vh-80px)] flex-[0.7] flex-col w-96 bg-white border-r rounded-tl-lg">
+      <div
+        className={cn(
+          "flex shadow-md h-[calc(100vh-80px)] flex-1 sm:flex-[0.7] flex-col sm:w-96 bg-white border-r rounded-tl-lg",
+          location.pathname !== "/messaging" && width < 640 ? "hidden" : ""
+        )}
+      >
         <div className="p-4 border-b">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-xl font-semibold text-[#191919]">Messaging</h1>

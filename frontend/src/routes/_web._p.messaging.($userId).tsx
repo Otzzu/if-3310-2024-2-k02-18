@@ -1,7 +1,13 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useNavigate, useOutletContext, useParams } from "react-router";
+import {
+  NavLink,
+  useLocation,
+  useNavigate,
+  useOutletContext,
+  useParams,
+} from "react-router";
 import userTemplate from "@/assets/user.png";
 import { useQuery } from "@tanstack/react-query";
 import { client, queryClient } from "@/lib/client";
@@ -11,7 +17,7 @@ import { ChatHistoryBodyRes } from "@/api";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatTime } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft } from "lucide-react";
 
 export default function ChatPageDetail() {
   const ctx: { socket: Socket } = useOutletContext();
@@ -21,6 +27,8 @@ export default function ChatPageDetail() {
   const [message, setMessage] = useState("");
   const bottomChat = useRef<HTMLDivElement | null>(null);
   const chatContainer = useRef<HTMLDivElement | null>(null);
+  const [width, setWidth] = useState(window.innerWidth);
+  const location = useLocation();
 
   const getProfileUser = useQuery({
     queryKey: ["profile", { id: param.userId }],
@@ -91,6 +99,18 @@ export default function ChatPageDetail() {
   };
 
   useEffect(() => {
+    const handleResize = () => {
+      setWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
     if (user && ctx.socket) {
       ctx.socket.on("connect_error", (err) => {
         console.log(err);
@@ -126,11 +146,19 @@ export default function ChatPageDetail() {
   }, [user, param.userId, ctx.socket]);
 
   return (
-    <div className="flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white rounded-r-lg">
+    <div
+      className={cn(
+        "flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white rounded-r-lg",
+        location.pathname === "/messaging" && width < 640 ? "hidden" : ""
+      )}
+    >
       {param.userId ? (
         <>
           <div className="p-4 border-b bg-white flex items-center justify-between">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-row items-center gap-2">
+              <NavLink to="/messaging" className="sm:hidden">
+                <ChevronLeft className="w-6 h-6 cursor-pointer" />
+              </NavLink>
               <Avatar className="h-14 w-14">
                 <AvatarImage
                   src={
