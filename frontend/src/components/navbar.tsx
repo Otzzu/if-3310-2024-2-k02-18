@@ -141,17 +141,22 @@ export default function Navbar() {
   };
   return (
     <nav className="border-b border-[#00000020] bg-white fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 py-2 mx-auto">
-        <a
-          href="#"
-          className="text-white bg-linkedinBlue font-bold text-[24px] px-2 py-0 rounded-md"
+      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 mx-auto">
+        <NavLink
+          to="/"
+          className="text-white bg-linkedinBlue font-bold text-[24px] px-2 rounded-md"
         >
           ur
-        </a>
+        </NavLink>
 
         <div className="flex-row hidden md:flex items-center gap-5">
           {NavItems.map((item) => {
-            if (!user && (item.label === "Connection" || item.label === "Home" || item.label === "Messaging")) {
+            if (
+              !user &&
+              (item.label === "Connection" ||
+                item.label === "Home" ||
+                item.label === "Messaging")
+            ) {
               return <></>;
             }
             return (
@@ -160,8 +165,8 @@ export default function Navbar() {
                 to={item.href}
                 className={({ isActive }) =>
                   cn(
-                    "w-[60px] group flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
-                    isActive && "text-[#000000e6]"
+                    "w-[60px] group flex py-2 flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6]",
+                    isActive && "text-[#000000e6] border-b-[2px] border-black"
                   )
                 }
               >
