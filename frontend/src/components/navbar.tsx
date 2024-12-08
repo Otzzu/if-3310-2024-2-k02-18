@@ -245,23 +245,51 @@ export default function Navbar() {
           </SheetTrigger>
           <SheetContent side="right">
             <nav className="flex flex-col gap-4">
-              {NavItems.map((item) => (
-                <NavLink
-                  key={item.label}
-                  to={item.href}
-                  className="w-full justify-start text-[#00000099] hover:text-[#000000e6]"
-                >
-                  {item.icon}
-                  {item.label}
-                </NavLink>
-              ))}
-              <NavLink
-                to="/profile"
-                className="w-full justify-start text-[#00000099] hover:text-[#000000e6]"
-              >
-                <div className="w-4 h-4 rounded-full bg-[#dce6f1] mr-2" />
-                View Profile
-              </NavLink>
+              {NavItems.map((item) => {
+                if (
+                  !user &&
+                  (item.label === "Connection" ||
+                    item.label === "Home" ||
+                    item.label === "Messaging")
+                ) {
+                  return <></>;
+                }
+                return (
+                  <NavLink
+                    key={item.label}
+                    to={item.href}
+                    className="w-full justify-start py-2 text-[#00000099] flex flex-row items-center gap-5 hover:text-[#000000e6]"
+                  >
+                    {item.icon}
+                    {item.label}
+                  </NavLink>
+                );
+              })}
+              {user && (
+                <>
+                  <NavLink
+                    to="/profile"
+                    className="w-full justify-start flex flex-row items-center gap-5 text-[#00000099] hover:text-[#000000e6]"
+                  >
+                    <Avatar className="h-6 w-6">
+                      <AvatarImage
+                        src={user?.profilePhotoPath || userTemplate}
+                      />
+
+                      <AvatarFallback>
+                        {user.username.slice(0, 2).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    View Profile
+                  </NavLink>
+                  <Button
+                    onClick={handleLogout}
+                    className="text-white mt-5 text-center px-4 py-2 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
+                  >
+                    Logout
+                  </Button>
+                </>
+              )}
             </nav>
           </SheetContent>
         </Sheet>
