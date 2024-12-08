@@ -150,21 +150,26 @@ export default function Navbar() {
         </a>
 
         <div className="flex-row hidden md:flex items-center gap-5">
-          {NavItems.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.href}
-              className={({ isActive }) =>
-                cn(
-                  "w-[60px] group flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
-                  isActive && "text-[#000000e6]"
-                )
-              }
-            >
-              {item.icon}
-              <span className="text-xs">{item.label}</span>
-            </NavLink>
-          ))}
+          {NavItems.map((item) => {
+            if (!user && (item.label === "Connection" || item.label === "Home" || item.label === "Messaging")) {
+              return <></>;
+            }
+            return (
+              <NavLink
+                key={item.label}
+                to={item.href}
+                className={({ isActive }) =>
+                  cn(
+                    "w-[60px] group flex flex-col items-center gap-1 h-full text-[#00000099] hover:text-[#000000e6] ",
+                    isActive && "text-[#000000e6]"
+                  )
+                }
+              >
+                {item.icon}
+                <span className="text-xs">{item.label}</span>
+              </NavLink>
+            );
+          })}
           <Separator orientation="vertical" className="h-[40px] w-[2px] mx-3" />
           {user ? (
             <DropdownMenu>
