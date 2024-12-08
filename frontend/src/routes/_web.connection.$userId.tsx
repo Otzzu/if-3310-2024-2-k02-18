@@ -30,7 +30,7 @@ export default function ConnectionPage() {
 
   return (
     <div className="w-full">
-      <div className="w-full flex flex-row gap-4">
+      <div className="w-full flex flex-col md:flex-row gap-4">
         {!getUserConn.isPending &&
           getUserConn.isSuccess &&
           getUserConn.data && (

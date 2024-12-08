@@ -88,11 +88,11 @@ const LoginForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#f3f2ef]">
       <header className="mb-8">
         <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
-          <span className="text-white bg-linkedinBlue rounded px-2">Purry</span>
+          <span className="text-white bg-linkedinBlue rounded-md px-2">Purry</span>
         </Link>
       </header>
       <main className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">

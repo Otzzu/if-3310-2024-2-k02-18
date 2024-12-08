@@ -82,13 +82,13 @@ export function ConnReqCard({
         <div className="flex gap-2">
           <Button
             onClick={() => setOpen(true)}
-            className="text-gray-600 bg-transparent shadow-none rounded-full py-1 px-4  hover:bg-gray-200 transition font-medium"
+            className="text-gray-600 bg-transparent shadow-none py-2 px-4 rounded-full hover:bg-gray-200 transition font-medium"
           >
             Ignore
           </Button>
           <Button
             onClick={handleAcc}
-            className="text-blue-600 border bg-transparent border-linkedinBlue py-1 px-4 rounded-2xl hover:bg-blue-600 hover:text-white transition font-medium"
+            className="text-blue-600 border bg-transparent border-linkedinBlue py-2 px-4 rounded-full hover:bg-blue-600 hover:text-white transition font-medium"
           >
             Accept
           </Button>

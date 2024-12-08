@@ -68,12 +68,12 @@ export default function HomePage() {
     <div className="w-full">
       {user && <AddPostDialog user={user} open={open} setOpen={setOpen} />}
 
-      <div className="w-full flex flex-row gap-5">
+      <div className="w-full flex flex-col md:flex-row gap-5">
         {user && <ProfileCard {...user} />}
 
         <div className="flex flex-col w-full gap-4">
           {user && (
-            <div className="bg-white flex flex-row gap-4 items-center rounded-md shadow-md p-8">
+            <div className="bg-white flex flex-row gap-4 items-center rounded-lg shadow-md p-8">
               <Avatar className="h-12 w-12 border">
                 <AvatarImage src={user.profilePhotoPath || placeholder} />
                 <AvatarFallback>
@@ -90,7 +90,7 @@ export default function HomePage() {
             </div>
           )}
 
-          <div className="w-full flex-1 bg-white  py-4 rounded-md shadow-md">
+          <div className="w-full flex-1 bg-white  py-4 rounded-lg shadow-md">
             <div className="border-b-2 flex flex-row justify-between items-center py-4">
               <h2 className="text-xl font-semibold px-8">All Feed</h2>
             </div>
