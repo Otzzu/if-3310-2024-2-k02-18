@@ -73,7 +73,7 @@ export default function HomePage() {
 
         <div className="flex flex-col w-full gap-4">
           {user && (
-            <div className="bg-white flex flex-row gap-4 items-center rounded-lg shadow-md p-8">
+            <div className="bg-white flex flex-row gap-4 items-center rounded-lg shadow-md sm:p-8 p-4">
               <Avatar className="h-12 w-12 border">
                 <AvatarImage src={user.profilePhotoPath || placeholder} />
                 <AvatarFallback>
@@ -83,18 +83,18 @@ export default function HomePage() {
               <Button
                 onClick={() => setOpen(true)}
                 variant="outline"
-                className="bg-white w-full flex flex-row items-center justify-start py-6 px-6 text-md hover:bg-gray-100 rounded-full border border-[#aaaaaa]"
+                className="bg-white w-full flex flex-row items-center justify-start py-6  px-6 text-sm sm:text-base hover:bg-gray-100 rounded-full border border-[#aaaaaa]"
               >
                 Start a post
               </Button>
             </div>
           )}
 
-          <div className="w-full flex-1 bg-white  py-4 rounded-lg shadow-md">
-            <div className="border-b-2 flex flex-row justify-between items-center py-4">
-              <h2 className="text-xl font-semibold px-8">All Feed</h2>
+          <div className="w-full flex-1 bg-white py-2 sm:py-4 rounded-lg shadow-md">
+            <div className="border-b-2 flex flex-row justify-between items-center py-2 sm:py-4">
+              <h2 className="text-xl font-semibold px-4 sm:px-8">All Feed</h2>
             </div>
-            <div className="w-full flex flex-col px-8 gap-4 pb-0">
+            <div className="w-full flex flex-col px-4 sm:px-8 gap-4 pb-0">
               {getFeed.isSuccess &&
                 getFeed.data &&
                 getFeed.data.pages.length > 0 &&
@@ -114,7 +114,7 @@ export default function HomePage() {
                 getFeed.data &&
                 getFeed.data.pages.map((d) => d.body.data).flat().length >
                   0 && (
-                  <div ref={loaderRef} className="text-center p-4">
+                  <div ref={loaderRef} className="text-center p-2 sm:p-4">
                     <span className="text-gray-500">Scroll to load more</span>
                   </div>
                 )}
