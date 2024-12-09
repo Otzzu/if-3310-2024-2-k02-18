@@ -129,9 +129,11 @@ export class ProfileService {
     // console.log(access, levelAccess);
 
     const data = await this.userRepo.getWithLevelAccess(access, userId);
-    const dataCount = await this.connectionRepo.countByUserId(userId);
 
-    if (!data || !dataCount) {
+    const dataCount = await this.connectionRepo.countByUserId(userId);
+    console.log(data, dataCount)
+
+    if (!data || dataCount === undefined) {
       return {
         type: 3,
         error: "Error get profile data",
