@@ -19,9 +19,10 @@ import { Link, useNavigate } from "react-router";
 import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
-  identifier: z.string().min(1, { message: "Identifier is required" }).email({
-    message: "Please enter a valid email address.",
-  }),
+  identifier: z.string().min(1, { message: "Identifier is required" }),
+  // .email({
+  //   message: "Please enter a valid email address.",
+  // })
   password: z
     .string()
     .min(8, {
@@ -92,7 +93,9 @@ const LoginForm: React.FC = () => {
       <header className="mb-8">
         <Link to="/" className="text-4xl font-bold text-linkedinBlue">
           Linkin
-          <span className="text-white bg-linkedinBlue rounded-md px-2">Purry</span>
+          <span className="text-white bg-linkedinBlue rounded-md px-2">
+            Purry
+          </span>
         </Link>
       </header>
       <main className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">

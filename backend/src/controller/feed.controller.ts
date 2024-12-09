@@ -338,7 +338,7 @@ export function getFeedsController(route: OpenAPIHono) {
     );
 
     if (cachedData) {
-      console.log("tes");
+      // console.log("tes");
       return c.json({ ...JSON.parse(cachedData) }, 200);
     }
 

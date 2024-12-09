@@ -11,7 +11,7 @@ export class UsersRepository {
 
   public async findByEmail(email: string) {
     try {
-      console.log("tes");
+      // console.log("tes");
       return await this.db.query.users.findFirst({
         where: eq(users.email, email),
       });
@@ -33,7 +33,7 @@ export class UsersRepository {
 
   public async findByUsername(username: string) {
     try {
-      console.log("tes");
+      // console.log("tes");
 
       return await this.db.query.users.findFirst({
         where: eq(users.username, username),
