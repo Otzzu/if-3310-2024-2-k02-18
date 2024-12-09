@@ -22,7 +22,12 @@ import placeholderImg from "@/assets/user.png";
 
 const allowedMimeTypes = ["image/jpeg", "image/png", "image/jpg"];
 const formSchema = z.object({
-  username: z.string().min(1),
+  username: z
+    .string()
+    .min(1)
+    .refine((val) => !isEmail(val), {
+      message: "Username tidak boleh berupa email",
+    }),
   fullName: z.string().min(1),
   photo: z.union([
     z.string(),
@@ -36,6 +41,11 @@ const formSchema = z.object({
       }),
   ]),
 });
+
+const isEmail = (str: string) => {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(str);
+};
 
 export function EditProfileDialog({
   user,
