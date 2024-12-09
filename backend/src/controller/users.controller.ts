@@ -6,6 +6,7 @@ import {
   getUsersRoute,
 } from "../route/users.route.js";
 import { usersService } from "../lib/container.js";
+import { redis } from "../db/index.js";
 
 export function getSelfController(route: OpenAPIHono) {
   route.openapi(getSelfRoute, async (c) => {
@@ -42,6 +43,13 @@ export function getSelfController(route: OpenAPIHono) {
 export function getUsersController(route: OpenAPIHono) {
   route.openapi(getUsersRoute, async (c) => {
     const { query } = c.req.valid("query");
+
+    const cachedData = await redis.get(`users`);
+
+    if (cachedData) {
+      return c.json({ ...JSON.parse(cachedData) }, 200);
+    }
+
     const data = await usersService.findByFilter(query || "");
 
     if (data === undefined) {
@@ -54,14 +62,15 @@ export function getUsersController(route: OpenAPIHono) {
       );
     }
 
-    return c.json(
-      {
-        success: true,
-        message: "Success get users data",
-        body: data,
-      },
-      200
-    );
+    const returnData = {
+      success: true,
+      message: "Success get users data",
+      body: data,
+    };
+
+    await redis.set("users", JSON.stringify(returnData));
+
+    return c.json(returnData, 200);
   });
 }
 

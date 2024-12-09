@@ -66,7 +66,7 @@ export function createFeedController(route: OpenAPIHono) {
       }
     }
 
-    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    const keys = await redis.keys(`feeds/*`);
     if (keys.length > 0) await redis.del([...keys]);
 
     const keys2 = await redis.keys(`profile/${payload.userId}/*`);
@@ -168,7 +168,7 @@ export function updateFeedController(route: OpenAPIHono) {
       }
     }
 
-    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    const keys = await redis.keys(`feeds/*`);
     if (keys.length > 0)  await redis.del([`feed/${post_id}`, ...keys]);
 
     const keys2 = await redis.keys(`profile/${payload.userId}/*`);
@@ -237,7 +237,7 @@ export function deleteFeedController(route: OpenAPIHono) {
       }
     }
 
-    const keys = await redis.keys(`feeds/${payload.userId}/*`);
+    const keys = await redis.keys(`feeds/*`);
     if (keys.length > 0)  await redis.del([`feed/${post_id}`, ...keys]);
 
     const keys2 = await redis.keys(`profile/${payload.userId}/*`);

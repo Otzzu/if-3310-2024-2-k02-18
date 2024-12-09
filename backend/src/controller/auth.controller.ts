@@ -3,6 +3,7 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 import { loginRoute, logoutRoute, registerRoute } from "../route/auth.route.js";
 import { authService } from "../lib/container.js";
 import { deleteCookie, setCookie } from "hono/cookie";
+import { redis } from "../db/index.js";
 
 export function loginController(route: OpenAPIHono) {
   route.openapi(loginRoute, async (c) => {
@@ -133,6 +134,9 @@ export function registerController(route: OpenAPIHono) {
       sameSite: "strict",
       httpOnly: true,
     });
+
+    const keys = await redis.keys("users");
+    if (keys) await redis.del([...keys]);
 
     return c.json(
       {
