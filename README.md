@@ -52,8 +52,15 @@ Untuk menginstal proyek, ikuti langkah-langkah berikut:
 
 3. Setelah kontainer berjalan, aplikasi web dapat diakses di localhost (default pada `http://localhost:3000`).
 
+## Hasil load test local
+### Feed
+![load test feed](<doc/load_feed.png>)
+### Profile
+![load test profile](<doc/load_profile.png>)
 
 ## Dokumentasi API
+
+Saat aplikasi sudah berjalan buka `http://localhost:3000/swagger`
 
 
 ## Pembagian Tugas Tim
