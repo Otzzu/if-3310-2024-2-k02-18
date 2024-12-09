@@ -15,11 +15,32 @@
 
 LinkInPurry menyediakan fitur-fitur berikut:
 - **Autentikasi Pengguna**: Pengguna dapat mendaftar masuk untuk mengakses fitur-fitur yang ada.
+![login](<doc/login.png>)
+![register](<doc/register.png>)
+
 - **Profil Pengguna**:  Pengguna dapat mengubah nama, gambar profil, work history, dan skills
+![profile_1](<doc/profile_1.png>)
+![profile_2](<doc/profile_2.png>)
+![createpost](<doc/createpost.png>)
+
 - **Koneksi antar pengguna**: Pengguna dapat meengajukan permintaan untuk terkoneksi dengan pengguna lain, serta menerima atau menolak permintaan koneksi dari pengguna lain. 
+![userlist](<doc/userlist.png>)
+![connectionrequest](<doc/connectionrequest.png>)
+![connectionrequest_reject](<doc/connectionrequest_reject.png>)
+![connection](<doc/connection.png>)
+
 - **Feed**: Pengguna dapat membuat dan membagikan feed serta melihat feed yang dibagikan oleh pengguna lain.
+
+![feed](<doc/feed.png>)
+![feed_delete](<doc/feed_delete.png>)
+
 - **Chat dan Websocket**: Pengguna dapat melakukan obrolan secara pribadi dengan pengguna lain serta melihat riwayat pesan yang telah mereka kirimkan dan terima.
+![chat](<doc/chat.png>)
+![chat to connection](<doc/chat_myconnection.png>)
+
 - **Notifikasi**: Pengguna dapat menerima notifikasi terkait obrolan dengan orang lain dan pemberitahuan mengenai postingan baru dari pengguna yang terkoneksi dengannya.
+
+![notification](<doc/notification.png>)
 
 ## Requirement
 
@@ -79,14 +100,12 @@ Setiap anggota tim bertanggung jawab atas bagian spesifik proyek ini. Berikut ad
 - Notifikasi : 13522117
 
 ### Client-side
-- Login : 13522083
-- Register : 13522083
-- Profil : 13522083
+- Login : 13522083, 13522069
+- Register : 13522083, 13522069
+- Profil : 13522083, 13522069
 - Feed : 13522083
 - Daftar Pengguna : 13522083, 13522069
 - Permintaan Koneksi : 13522083, 13522069
 - Daftar Koneksi : 13522083, 13522069
-- Chat : 13522117
+- Chat : 13522117, 13522069
 - Notifikasi : 13522117
-
-tambahin sendiri yak kalo ada yg kelewat

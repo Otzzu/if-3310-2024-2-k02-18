@@ -31,7 +31,7 @@ export function ConnDialog({
             <h1 className="text-black font-bold text-lg">My Connection</h1>
           </div>
         </DialogHeader>
-        <div className="py-4 flex flex-col justify-center items-center w-full">
+        <div className="flex flex-col justify-center items-center w-full">
           {getUserConn.isPending && (
             <div className="w-full h-56 flex justify-center items-center bg-white round-md shadow-md">
               <FadeLoader />
