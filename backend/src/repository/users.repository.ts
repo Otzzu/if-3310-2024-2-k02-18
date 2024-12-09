@@ -144,11 +144,11 @@ export class UsersRepository {
                 orderBy: desc(feed.createdAt),
               }
             : undefined,
-          connections_fromId: {
-            columns: {
-              toId: true,
-            },
-          },
+          // connections_fromId: {
+          //   columns: {
+          //     toId: true,
+          //   },
+          // },
         },
       });
     } catch (err) {
