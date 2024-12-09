@@ -1,16 +1,17 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { User } from "@/hooks/useAuth";
+import { NavLink} from "react-router";
+import { cn } from "@/lib/utils";
 import placeholder from "@/assets/user.png"
 import linkedinBG from "@/assets/linkedinBG.svg";
-
-import { cn } from "@/lib/utils";
 
 export default function ProfileCard({
   email,
   fullName,
   profilePhotoPath,
   username,
+  id,
 }: User) {
   return (
     <Card className="w-full md:w-[270px] h-fit">
@@ -35,7 +36,12 @@ export default function ProfileCard({
         </Avatar>
       </CardHeader>
       <CardContent className={cn("text-center", "pt-3")}>
-        <h2 className={cn("font-semibold", "text-lg")}>{fullName}</h2>
+        <NavLink
+          to={`/profile/${id}`}
+          className="font-semibold text-lg cursor-pointer hover:text-linkedinBlue hover:underline"
+        >
+          {fullName}
+        </NavLink>
         <p className={cn("text-sm", "text-gray-600")}>{username}</p>
         <p className={cn("text-sm", "text-gray-600")}>{email}</p>
       </CardContent>
