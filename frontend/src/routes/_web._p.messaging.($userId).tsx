@@ -72,7 +72,7 @@ export default function ChatPageDetail() {
           fromId: user.id,
           toId: Number.parseInt(param.userId),
           message: message,
-          toName: getProfileUser.data?.body.fullName || "",
+          fromName: user.fullName || "",
         };
 
         ctx.socket.emit("message", messageWS);
@@ -89,7 +89,7 @@ export default function ChatPageDetail() {
         fromId: user.id,
         toId: Number.parseInt(param.userId),
         message: message,
-        toName: getProfileUser.data?.body.fullName || "",
+        fromName: user.fullName || "",
       };
 
       ctx.socket.emit("message", messageWS);

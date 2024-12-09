@@ -6,7 +6,7 @@ export interface Message {
   message: string;
   fromId: number;
   toId: number;
-  toName?: string;
+  fromName?: string;
 }
 
 const ChatInsertSchemaZod = createInsertSchema(chat).omit({

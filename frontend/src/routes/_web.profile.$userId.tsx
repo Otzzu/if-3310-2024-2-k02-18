@@ -158,10 +158,15 @@ export default function Profile() {
             />
           )}
           <Card className="flex flex-col pb-6">
-          <div
-            className="h-32 relative rounded-t-lg"
-            style={{ backgroundImage: `url(${linkedinBG})`, backgroundSize: '100%' , backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
-          >              
+            <div
+              className="h-32 relative rounded-t-lg"
+              style={{
+                backgroundImage: `url(${linkedinBG})`,
+                backgroundSize: "100%",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            >
               {getProfile.isSuccess && (
                 <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
                   <AvatarImage
@@ -241,7 +246,9 @@ export default function Profile() {
                     </Button>
                   </>
                 )}
-              {param.userId && user && user.id !== Number.parseInt(param.userId) &&
+              {param.userId &&
+                user &&
+                user.id !== Number.parseInt(param.userId) &&
                 checkConn.isSuccess &&
                 checkConn.data.body === "PENDING" && (
                   <>
@@ -284,14 +291,16 @@ export default function Profile() {
                     <h3 className="text-xl font-semibold flex-1">
                       Recent Posts
                     </h3>
-                    <Button
-                      className="cursor-pointer flex-2"
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => setAddPostModalOpen(true)}
-                    >
-                      <PlusIcon className="h-4 w-4" />
-                    </Button>
+                    {user && param.userId && user.id === Number.parseInt(param.userId) && (
+                      <Button
+                        className="cursor-pointer flex-2"
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => setAddPostModalOpen(true)}
+                      >
+                        <PlusIcon className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-2 pb-0">

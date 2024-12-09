@@ -45,7 +45,7 @@ export default function setupWebsocket(httpServer: ServerType) {
 
             options: {
               timestamp: Date.now(),
-              body: `${msg.toName ? msg.toName + ": " : ""}${msg.message}`,
+              body: `${msg.fromName ? msg.fromName + ": " : ""}${msg.message}`,
               url: `/mesaging/${msg.fromId}`,
               data: {
                 url: `/messaging/${msg.fromId}`,
