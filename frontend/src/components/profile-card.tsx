@@ -15,12 +15,12 @@ export default function ProfileCard({
   return (
     <Card className="w-full md:w-[270px] h-fit">
       <CardHeader className="relative pb-0">
-        <div
+        <img
           className={cn(
             "absolute inset-x-0 top-0",
-            "h-[70%] rounded-t-lg"
+            "h-[70%] rounded-t-lg cover object-cover"
           )}
-          style={{ backgroundImage: `url(${linkedinBG})`, backgroundSize: 'cover' , backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
+          src={linkedinBG}
         />
         <Avatar
           className={cn(
