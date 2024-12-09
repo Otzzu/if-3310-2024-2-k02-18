@@ -142,7 +142,7 @@ export default function FeedComponent({
         <div className="flex flex-row items-center justify-end">
           <NavLink
             to={`/feed/${id}`}
-            className="text-linkedinBlue sm:text-base text-sm border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
+            className="text-linkedinBlue sm:text-base text-sm border border-linkedinBlue hover:border-linkedinBlueHover py-1.5 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
           >
             See More
           </NavLink>

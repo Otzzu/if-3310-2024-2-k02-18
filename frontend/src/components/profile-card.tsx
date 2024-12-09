@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { User } from "@/hooks/useAuth";
 import placeholder from "@/assets/user.png"
+import linkedinBG from "@/assets/linkedinBG.svg";
 
 import { cn } from "@/lib/utils";
 
@@ -17,8 +18,9 @@ export default function ProfileCard({
         <div
           className={cn(
             "absolute inset-x-0 top-0",
-            "h-[70%] bg-gray-200 rounded-t-lg"
+            "h-[70%] rounded-t-lg"
           )}
+          style={{ backgroundImage: `url(${linkedinBG})`, backgroundSize: 'cover' , backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
         />
         <Avatar
           className={cn(

@@ -233,8 +233,8 @@ export default function ChatPageDetail() {
                           </AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col items-start">
-                          <div className="flex items-baseline gap-2">
-                            <span className="font-semibold text-[#191919]">
+                          <div className="flex items-baseline gap-2 ">
+                            <span className="font-semibold text-[#191919] ">
                               {getProfileUser.isSuccess &&
                                 getProfileUser.data &&
                                 getProfileUser.data.body.fullName}
@@ -243,7 +243,14 @@ export default function ChatPageDetail() {
                               {formatTime(c.timestamp)}
                             </span>
                           </div>
-                          <div className="mt-1 p-3 bg-white border border-[#e0e0e0] w-fit rounded-lg rounded-tl-none">
+                          <div
+                            className="mt-1 p-3 bg-white border border-[#e0e0e0] w-fit max-w-[300px] rounded-lg rounded-tl-none overflow-hidden"
+                            style={{
+                              wordWrap: "break-word",
+                              overflowWrap: "break-word",
+                              whiteSpace: "normal",
+                            }}
+                          >
                             {c.message}
                           </div>
                         </div>
@@ -263,7 +270,14 @@ export default function ChatPageDetail() {
                           <span className="text-xs text-[#666666]">
                             {formatTime(c.timestamp)}
                           </span>
-                          <div className="mt-1 p-3 bg-[#e3f1fd] border-[#e3f1fd] w-fit text-[#191919] rounded-lg rounded-tr-none">
+                          <div
+                            className="mt-1 p-3 bg-[#e3f1fd] border-[#e3f1fd] w-fit text-[#191919] rounded-lg rounded-tr-none"
+                            style={{
+                              wordWrap: "break-word",
+                              overflowWrap: "break-word",
+                              whiteSpace: "normal",
+                            }}
+                          >
                             {c.message}
                           </div>
                         </div>
