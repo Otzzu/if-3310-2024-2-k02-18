@@ -148,13 +148,13 @@ export default function ChatPageDetail() {
   return (
     <div
       className={cn(
-        "flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white rounded-r-lg",
+        "flex-1 w-full flex flex-col h-[calc(100vh-80px)] shadow-md bg-white rounded-lg sm:rounded-l-none",
         location.pathname === "/messaging" && width < 640 ? "hidden" : ""
       )}
     >
       {param.userId ? (
         <>
-          <div className="p-4 border-b bg-white flex items-center justify-between">
+          <div className="p-4 border-b bg-white flex items-center justify-between rounded-t-lg">
             <div className="flex flex-row items-center gap-2">
               <NavLink to="/messaging" className="sm:hidden">
                 <ChevronLeft className="w-6 h-6 cursor-pointer" />
@@ -298,7 +298,7 @@ export default function ChatPageDetail() {
               ))}
           </ScrollArea>
 
-          <div className="p-4 bg-white border-t">
+          <div className="p-4 bg-white border-t rounded-lg">
             <div className="flex flex-col gap-2">
               <Textarea
                 placeholder="Write message..."

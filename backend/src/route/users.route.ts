@@ -77,11 +77,6 @@ export const getUsersRoute = createRoute({
   path: "/",
   tags: ["users"],
   operationId: "getUsers",
-  security: [
-    {
-      CookieAuth: [],
-    },
-  ],
   request: {
     query: GetUsersParamsSchema,
   },

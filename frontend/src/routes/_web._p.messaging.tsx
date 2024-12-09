@@ -115,7 +115,7 @@ export default function ChatPage() {
       )}
       <div
         className={cn(
-          "flex shadow-md h-[calc(100vh-80px)] flex-1 sm:flex-[0.7] flex-col sm:w-96 bg-white border-r rounded-tl-lg",
+          "flex shadow-md h-[calc(100vh-80px)] flex-1 sm:flex-[0.7] flex-col sm:w-96 bg-white border-r rounded-t-lg sm:rounded-tr-none",
           location.pathname !== "/messaging" && width < 640 ? "hidden" : ""
         )}
       >
@@ -127,7 +127,7 @@ export default function ChatPage() {
               onClick={() => setOpenModal(true)}
             />
           </div>
-          <div className="relative">
+          <div className="relative rounded-lg">
             <Search className="absolute left-3 top-3 h-4 w-4 text-[#666666]" />
             <Input
               className="pl-9 bg-[#eef3f8] border-none"
@@ -138,7 +138,7 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <ScrollArea className="h-full bg-white relative">
+        <ScrollArea className="h-full bg-white relative rounded-b-lg sm:rounded-br-none">
           {users
             .filter(
               (u) =>
@@ -208,7 +208,7 @@ export default function ChatPage() {
             <img
               alt="dummy img"
               src={dummy1}
-              className="h-14 w-auto rounded-md bg-gray-100"
+              className="h-14 w-auto rounded-lg bg-gray-100"
             />
           </div>
           <p className="text-sm text-gray-600">
