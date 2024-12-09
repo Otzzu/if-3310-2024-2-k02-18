@@ -180,7 +180,7 @@ export default function ChatPage() {
                             {formatTime(conn.timestamp)}
                           </p>
                         </div>
-                        <p className="text-gray-500 text-sm">
+                        <p className="text-gray-500 text-sm line-clamp-2">
                           {user && conn.fromId === user.id && "You: "}
                           {conn.message}
                         </p>

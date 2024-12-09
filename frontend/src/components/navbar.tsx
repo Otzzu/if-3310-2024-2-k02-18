@@ -154,7 +154,7 @@ export default function Navbar() {
           ur
         </NavLink>
 
-        <div className="flex-row hidden md:flex items-center gap-5">
+        <div className="flex-row hidden md:flex items-center gap-2.5 mx-2.5">
           {NavItems.map((item) => {
             if (
               !user &&

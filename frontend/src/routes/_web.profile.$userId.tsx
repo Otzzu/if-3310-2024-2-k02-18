@@ -12,6 +12,7 @@ import { NavLink, useNavigate, useParams } from "react-router";
 import { client, queryClient } from "@/lib/client";
 import FadeLoader from "react-spinners/FadeLoader";
 import placeholder from "@/assets/user.png";
+import linkedinBG from "@/assets/linkedinBG.svg";
 import { EditSkillsDialog } from "@/components/edit-skills-dialog";
 import { EditWorkHistoryDialog } from "@/components/edit-work-history";
 import { EditProfileDialog } from "@/components/edit-profile-dialog";
@@ -157,7 +158,10 @@ export default function Profile() {
             />
           )}
           <Card className="flex flex-col pb-6">
-            <div className="h-32 bg-gradient-to-r from-blue-100 to-blue-50 relative">
+          <div
+            className="h-32 relative rounded-t-lg"
+            style={{ backgroundImage: `url(${linkedinBG})`, backgroundSize: '100%' , backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
+          >              
               {getProfile.isSuccess && (
                 <Avatar className="absolute -bottom-12 left-8 w-24 h-24 border-4 border-white">
                   <AvatarImage
@@ -200,7 +204,7 @@ export default function Profile() {
                 <span className="font-medium text-linkedinBlue">
                   {getProfile.data.body.connection_count}
                 </span>
-                <span className="font-bold text-linkedinBlue">
+                <span className="font-medium text-linkedinBlue">
                   {" "}
                   Connections
                 </span>
@@ -253,7 +257,7 @@ export default function Profile() {
                   <>
                     <NavLink
                       to="/connectionreq"
-                      className="text-white px-4 py-2 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
+                      className="text-white px-4 py-1.5 text-md bg-linkedinBlue hover:bg-linkedinBlueHover transition rounded-full font-medium"
                     >
                       Connection Request
                     </NavLink>
@@ -262,7 +266,7 @@ export default function Profile() {
               {param.userId && (
                 <NavLink
                   to={`/connection/${param.userId}`}
-                  className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-2 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
+                  className="text-linkedinBlue border border-linkedinBlue hover:border-linkedinBlueHover py-1.5 px-4  hover:bg-[#dbeafe] hover:text-linkedinBlueHover rounded-full transition font-medium"
                 >
                   {user?.id === Number.parseInt(param.userId) && "My"}{" "}
                   Connections
