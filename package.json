@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "react-spinners": "^0.14.1",
+    "redis": "^4.7.0"
+  }
+}
