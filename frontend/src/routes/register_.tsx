@@ -18,9 +18,19 @@ import { client, queryClient } from "@/lib/client";
 import { ApiError, ErrBodyRes } from "@/api";
 import { Link, useNavigate } from "react-router";
 
+const isEmail = (str: string) => {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(str);
+};
+
 const formSchema = z
   .object({
-    username: z.string().min(1, { message: "Username is required." }),
+    username: z
+      .string()
+      .min(1, { message: "Username is required." })
+      .refine((val) => !isEmail(val), {
+        message: "Username tidak boleh berupa email",
+      }),
     email: z.string().min(1, { message: "Email is required." }).email({
       message: "Please enter a valid email address.",
     }),
