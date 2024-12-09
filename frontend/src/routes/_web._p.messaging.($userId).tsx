@@ -271,7 +271,7 @@ export default function ChatPageDetail() {
                             {formatTime(c.timestamp)}
                           </span>
                           <div
-                            className="mt-1 p-3 bg-white border border-[#e0e0e0] w-fit max-w-[300px] rounded-lg rounded-tl-none overflow-hidden"
+                            className="mt-1 p-3 bg-[#e3f1fd] border-[#e3f1fd] w-fit text-[#191919] rounded-lg rounded-tr-none"
                             style={{
                               wordWrap: "break-word",
                               overflowWrap: "break-word",
