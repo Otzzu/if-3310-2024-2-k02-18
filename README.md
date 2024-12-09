@@ -22,6 +22,7 @@ LinkInPurry menyediakan fitur-fitur berikut:
 ![profile_1](<doc/profile_1.png>)
 ![profile_2](<doc/profile_2.png>)
 ![createpost](<doc/createpost.png>)
+![editprofile](<doc/editprofile.png>)
 
 - **Koneksi antar pengguna**: Pengguna dapat meengajukan permintaan untuk terkoneksi dengan pengguna lain, serta menerima atau menolak permintaan koneksi dari pengguna lain. 
 ![userlist](<doc/userlist.png>)
