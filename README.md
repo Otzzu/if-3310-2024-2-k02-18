@@ -36,6 +36,7 @@ LinkInPurry menyediakan fitur-fitur berikut:
 
 - **Chat dan Websocket**: Pengguna dapat melakukan obrolan secara pribadi dengan pengguna lain serta melihat riwayat pesan yang telah mereka kirimkan dan terima.
 ![chat](<doc/chat.png>)
+![chat to connection](<doc/chat_myconnection.png>)
 
 - **Notifikasi**: Pengguna dapat menerima notifikasi terkait obrolan dengan orang lain dan pemberitahuan mengenai postingan baru dari pengguna yang terkoneksi dengannya.
 
@@ -108,5 +109,3 @@ Setiap anggota tim bertanggung jawab atas bagian spesifik proyek ini. Berikut ad
 - Daftar Koneksi : 13522083, 13522069
 - Chat : 13522117, 13522069
 - Notifikasi : 13522117
-
-tambahin sendiri yak kalo ada yg kelewat
