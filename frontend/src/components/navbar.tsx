@@ -146,10 +146,10 @@ export default function Navbar() {
   };
   return (
     <nav className="border-b border-[#00000020] bg-white fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 sm:px-0 mx-auto">
+      <div className="max-w-[1100px] w-full flex items-center justify-between px-4 py-3 md:py-0 mx-auto">
         <NavLink
           to="/"
-          className="text-white bg-linkedinBlue font-bold text-[16px] sm:text-[24px] px-1 sm:px-2 rounded-md"
+          className="text-white bg-linkedinBlue font-bold text-[18px] sm:text-[24px] px-1 sm:px-2 rounded-md"
         >
           ur
         </NavLink>
