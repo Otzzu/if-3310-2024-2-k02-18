@@ -38,6 +38,8 @@ export default function FeedComponent({
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["feeds"] });
       queryClient.invalidateQueries({ queryKey: ["feed"] });
+      queryClient.invalidateQueries({ queryKey: ["profile", { id: user?.id }] });
+
     },
   });
 
